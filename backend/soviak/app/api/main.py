@@ -36,9 +36,13 @@ from ..application.policy_service import PolicyService
 from ..application.runtime_metrics import RuntimeMetrics
 from ..application.security import InMemoryRateLimiter, RateLimitExceeded
 from ..application.skill_studio import (
+    SkillCompositionError,
+    SkillHomologationError,
+    SkillStudioDuplicateSkill,
     SkillStudioNotReady,
     SkillStudioService,
     SkillStudioSessionNotFound,
+    policy_from_skill_contract,
 )
 from ..application.tools import ControlledToolExecutor, InMemoryToolRegistry
 from ..application.whatsapp import WhatsAppSkillBridge, render_skill_md
@@ -127,6 +131,12 @@ from .runtime_schemas import (
     WorkflowStartRequest,
 )
 from .skill_schemas import (
+    SkillCompositionRequest,
+    SkillExecutionRequest,
+    SkillExecutionResponse,
+    SkillHomologationRequest,
+    SkillHomologationResponse,
+    SkillLibraryResponse,
     SkillStudioMessageCreate,
     SkillStudioSessionCreate,
     SkillStudioSessionListResponse,
@@ -227,6 +237,42 @@ tool_registry.register(
         capabilities=frozenset({"economic_simulation"}),
         objective_tag="procurement",
         risk=RiskLevel.HIGH,
+    )
+)
+tool_registry.register(
+    ToolDefinition(
+        name="read_inventory",
+        operations=frozenset({"read"}),
+        capabilities=frozenset({"read_inventory"}),
+        objective_tag="operations",
+        risk=RiskLevel.LOW,
+    )
+)
+tool_registry.register(
+    ToolDefinition(
+        name="update_inventory",
+        operations=frozenset({"update"}),
+        capabilities=frozenset({"write_inventory"}),
+        objective_tag="operations",
+        risk=RiskLevel.MEDIUM,
+    )
+)
+tool_registry.register(
+    ToolDefinition(
+        name="delete_record",
+        operations=frozenset({"delete"}),
+        capabilities=frozenset({"delete_data"}),
+        objective_tag="operations",
+        risk=RiskLevel.CRITICAL,
+    )
+)
+tool_registry.register(
+    ToolDefinition(
+        name="read_customer_sensitive_data",
+        operations=frozenset({"read"}),
+        capabilities=frozenset({"read_sensitive_data"}),
+        objective_tag="operations",
+        risk=RiskLevel.CRITICAL,
     )
 )
 audit_repository = AuditRepository()
@@ -342,6 +388,47 @@ def list_skill_studio_sessions() -> SkillStudioSessionListResponse:
     return SkillStudioSessionListResponse(sessions=skill_studio_service.list_sessions())
 
 
+@app.get(
+    "/api/skill-studio/library",
+    response_model=SkillLibraryResponse,
+    tags=["skill-studio"],
+)
+def list_skill_library() -> SkillLibraryResponse:
+    return SkillLibraryResponse(skills=skill_studio_service.list_library())
+
+
+@app.post(
+    "/api/skill-studio/library/{skill_id}/homologate",
+    response_model=SkillHomologationResponse,
+    tags=["skill-studio"],
+)
+def homologate_skill(
+    skill_id: str,
+    payload: SkillHomologationRequest,
+) -> SkillHomologationResponse:
+    try:
+        return skill_studio_service.homologate(skill_id, payload.canonical_skill_id)
+    except SkillHomologationError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.post(
+    "/api/skill-studio/sessions/{session_id}/compose",
+    response_model=SkillStudioSessionResponse,
+    tags=["skill-studio"],
+)
+def compose_skill_studio_session(
+    session_id: str,
+    payload: SkillCompositionRequest,
+) -> SkillStudioSessionResponse:
+    try:
+        return skill_studio_service.compose(session_id, payload.child_skill_ids)
+    except SkillStudioSessionNotFound as exc:
+        raise HTTPException(status_code=404, detail="skill studio session not found") from exc
+    except SkillCompositionError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
 @app.post(
     "/api/skill-studio/sessions/{session_id}/messages",
     response_model=SkillStudioSessionResponse,
@@ -388,10 +475,106 @@ def skill_from_transcript(payload: TranscriptToSkillRequest) -> dict[str, object
 )
 def publish_skill_studio_session(session_id: str) -> SkillStudioSessionResponse:
     try:
-        return skill_studio_service.publish(session_id)
+        published = skill_studio_service.publish(session_id)
+        contract = published.published_versions[-1].draft.contract
+        if contract is None:
+            raise SkillStudioNotReady("skill execution contract was not compiled")
+        policy_repository.save(policy_from_skill_contract(contract))
+        return published
     except SkillStudioSessionNotFound as exc:
         raise HTTPException(status_code=404, detail="skill studio session not found") from exc
     except SkillStudioNotReady as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except SkillStudioDuplicateSkill as exc:
+        raise HTTPException(
+            status_code=409,
+            detail={
+                "code": "skill_exists",
+                "message": str(exc),
+                "recommended_skill": exc.entry.model_dump(mode="json"),
+                "similarity": round(exc.similarity, 3),
+            },
+        ) from exc
+
+
+@app.post(
+    "/api/skill-studio/sessions/{session_id}/execute",
+    response_model=SkillExecutionResponse,
+    tags=["skill-studio"],
+)
+def execute_published_skill(
+    session_id: str,
+    payload: SkillExecutionRequest,
+) -> SkillExecutionResponse:
+    try:
+        session = skill_studio_service.get_session(session_id)
+    except SkillStudioSessionNotFound as exc:
+        raise HTTPException(status_code=404, detail="skill studio session not found") from exc
+    if not session.published_versions:
+        raise HTTPException(status_code=409, detail="publish the skill before execution")
+    contract = session.published_versions[-1].draft.contract
+    if contract is None:
+        raise HTTPException(status_code=409, detail="published skill has no execution contract")
+    workflow = execution_gateway.start_workflow(
+        agent_id=contract.agent_id,
+        organization_id=contract.organization_id,
+        business_objective=session.draft.objective,
+    )
+    try:
+        result = execution_gateway.execute_action(
+            workflow.workflow_id,
+            ActionRequest(
+                agent_id=contract.agent_id,
+                tool=payload.tool,
+                operation=payload.operation,
+                arguments=payload.arguments,
+            ),
+            contract.policy_id,
+            trusted_cost=payload.trusted_cost,
+        )
+    except WorkflowExecutionError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    return SkillExecutionResponse(
+        contract=contract,
+        workflow_id=str(workflow.workflow_id),
+        result=result.model_dump(mode="json"),
+    )
+
+
+@app.get("/api/skill-studio/workflows/{workflow_id}/activity", tags=["skill-studio"])
+def skill_workflow_activity(workflow_id: UUID) -> dict[str, object]:
+    try:
+        workflow = execution_gateway.get_workflow(workflow_id)
+    except WorkflowNotFound as exc:
+        raise HTTPException(status_code=404, detail="workflow not found") from exc
+    return {
+        "workflow_id": str(workflow.workflow_id),
+        "state": workflow.state,
+        "activity": [
+            {
+                "action_id": str(action.action_id),
+                "tool": action.requested_tool,
+                "operation": action.operation,
+                "decision": action.decision.outcome,
+                "status": action.execution_status,
+                "created_at": action.created_at,
+            }
+            for action in workflow.actions
+        ],
+    }
+
+
+@app.post(
+    "/api/skill-studio/workflows/{workflow_id}/approve",
+    response_model=ActionExecutionResponse,
+    tags=["skill-studio"],
+)
+def approve_skill_workflow(workflow_id: UUID) -> ActionExecutionResponse:
+    try:
+        return ActionExecutionResponse(result=execution_gateway.approve_workflow(workflow_id))
+    except WorkflowNotFound as exc:
+        raise HTTPException(status_code=404, detail="workflow not found") from exc
+    except WorkflowExecutionError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
