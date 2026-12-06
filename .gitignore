@@ -5,6 +5,7 @@ __pycache__/
 .coverage
 coverage.xml
 .env
+backend/soviak/app/static/voice/
 *.sqlite3
 dist/
 build/

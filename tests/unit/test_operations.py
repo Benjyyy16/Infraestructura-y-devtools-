@@ -3,7 +3,12 @@ from soviak.app.application.operations import (
     DeterministicInvestigator,
     ReviewOnlyResolver,
 )
-from soviak.app.domain.connect import ConnectionDefinition, ConnectorKind, MockConnector
+from soviak.app.domain.connect import (
+    ConnectionDefinition,
+    ConnectorKind,
+    EvidenceBundle,
+    MockConnector,
+)
 from soviak.app.domain.operational import OperationalEvent, OperationalEventType
 from soviak.app.infrastructure.operational_store import InMemoryOperationalStore
 
@@ -47,3 +52,28 @@ def test_connect_investigate_and_resolve_are_review_only() -> None:
     proposal = ReviewOnlyResolver().propose(investigation)
     assert proposal["status"] == "REVIEW_REQUIRED"
     assert proposal["applied"] is False
+
+
+def test_investigator_preserves_external_sources_without_authorizing() -> None:
+    event = OperationalEvent(
+        organization_id="org-a",
+        service="api",
+        event_type=OperationalEventType.UNAVAILABLE,
+        fingerprint="api-down",
+        summary="API unavailable",
+    )
+    incident = InMemoryOperationalStore().ingest(event)
+    bundle = EvidenceBundle(
+        organization_id="org-a",
+        source="firecrawl",
+        items=(
+            {
+                "url": "https://www.cisa.gov/advisory",
+                "evidence_hash": "abc",
+                "authorization": False,
+            },
+        ),
+    )
+    report = DeterministicInvestigator().investigate(incident, (bundle,))
+    assert report.evidence[-1]["url"] == "https://www.cisa.gov/advisory"
+    assert report.evidence[-1]["authorization"] is False

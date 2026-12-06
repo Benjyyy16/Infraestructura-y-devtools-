@@ -9,6 +9,41 @@ def test_health() -> None:
     assert response.json()["status"] == "ok"
 
 
+def test_frontend_operational_actions_use_real_policy_engine() -> None:
+    client = TestClient(app)
+    allowed = client.post(
+        "/api/evaluate",
+        json={"tool": "read_inventory", "arguments": {"sku": "SKU-1042"}},
+    )
+    review = client.post(
+        "/api/evaluate",
+        json={"tool": "update_inventory", "arguments": {"sku": "SKU-1042", "quantity": 24}},
+    )
+    blocked = client.post(
+        "/api/evaluate",
+        json={"tool": "delete_record", "arguments": {"record_id": "REC-001"}},
+    )
+
+    assert allowed.json()["decision"] == "PERMITIR"
+    assert review.json()["decision"] == "REVISAR"
+    assert blocked.json()["decision"] == "BLOQUEAR"
+    assert client.get("/api/summary").json()["total"] >= 3
+
+
+def test_playground_fails_closed_when_velum_is_not_configured() -> None:
+    response = TestClient(app).post(
+        "/v1/playground/run",
+        json={
+            "instruction": "synthetic risk scenario",
+            "mode": "instruction",
+            "agents": [{"agent_id": "risk-agent", "role": "risk"}],
+            "synthetic_data_confirmed": True,
+        },
+    )
+    assert response.status_code == 503
+    assert response.json()["detail"] == "Velum is not configured"
+
+
 def test_providers_only_expose_local_mock() -> None:
     response = TestClient(app).get("/v1/providers")
     assert response.status_code == 200
@@ -165,3 +200,36 @@ def test_runtime_api_executes_local_vertical_slice() -> None:
     assert completed.status_code == 200
     assert completed.json()["workflow"]["state"] == "COMPLETED"
     assert client.get("/v1/runtime/metrics").status_code == 200
+
+
+def test_skill_studio_api_flow() -> None:
+    client = TestClient(app)
+    created = client.post("/api/skill-studio/sessions", json={"channel": "web"})
+    assert created.status_code == 201
+    session_id = created.json()["session_id"]
+    assert client.post(f"/api/skill-studio/sessions/{session_id}/publish").status_code == 409
+    messages = (
+        "Preparar el relevo de turno",
+        "SAP, WhatsApp",
+        "Aprobación para incidentes críticos",
+    )
+    for content in messages:
+        response = client.post(
+            f"/api/skill-studio/sessions/{session_id}/messages",
+            json={"content": content},
+        )
+        assert response.status_code == 200
+    published = client.post(f"/api/skill-studio/sessions/{session_id}/publish")
+    assert published.status_code == 200
+    assert published.json()["published_versions"][0]["version"] == 1
+    assert client.get("/api/skill-studio/sessions").status_code == 200
+
+
+def test_skill_studio_rejects_invalid_requests() -> None:
+    client = TestClient(app)
+    assert client.post(
+        "/api/skill-studio/sessions/missing/messages", json={"content": "hola"}
+    ).status_code == 404
+    assert client.post(
+        "/api/skill-studio/sessions/missing/messages", json={"content": ""}
+    ).status_code == 422

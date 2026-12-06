@@ -9,16 +9,16 @@ from ..domain.operational import Incident, InvestigationReport
 class DeterministicInvestigator:
     """Builds bounded hypotheses from evidence; it does not execute fixes."""
 
-    def investigate(self, incident: Incident) -> InvestigationReport:
-        evidence = incident.evidence
+    def investigate(
+        self,
+        incident: Incident,
+        external_evidence: tuple[EvidenceBundle, ...] = (),
+    ) -> InvestigationReport:
+        evidence = incident.evidence + tuple(
+            item for bundle in external_evidence for item in bundle.items
+        )
         services = tuple(
-            sorted(
-                {
-                    str(item["service"])
-                    for item in evidence
-                    if item.get("service") is not None
-                }
-            )
+            sorted({str(item["service"]) for item in evidence if item.get("service") is not None})
         )
         return InvestigationReport(
             incident_id=incident.incident_id,
@@ -28,8 +28,7 @@ class DeterministicInvestigator:
             confidence=0.5 if evidence else 0.0,
             affected_services=services,
             proposed_correction=(
-                "collect authorized repository and deployment evidence "
-                "before proposing a change"
+                "collect authorized repository and deployment evidence before proposing a change"
             ),
             risks=("evidence is synthetic or incomplete",),
         )

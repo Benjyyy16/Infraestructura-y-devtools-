@@ -21,7 +21,7 @@ from ..infrastructure.auth_provider import AuthenticationNotConfigured, TokenVer
 from ..infrastructure.identity_store import (
     IdentityConflict,
     IdentityNotFound,
-    InMemoryIdentityRepository,
+    IdentityRepository,
 )
 
 
@@ -36,7 +36,7 @@ class AuthorizationError(RuntimeError):
 class IdentityService:
     def __init__(
         self,
-        repository: InMemoryIdentityRepository,
+        repository: IdentityRepository,
         token_verifier: TokenVerifier,
         audit: AuditRepository,
     ) -> None:
@@ -47,22 +47,22 @@ class IdentityService:
     def authenticate(self, id_token: str) -> IdentitySession:
         try:
             principal = self.token_verifier.verify(id_token)
-            user = self.repository.users.get(principal.user_id)
-            if user is None:
+            try:
+                user = self.repository.get_user(principal.user_id)
+            except IdentityNotFound:
                 user = User(
                     user_id=principal.user_id,
                     email=principal.email,
                     display_name=principal.display_name,
                 )
-            elif user.disabled:
+            if user.disabled:
                 raise AuthenticationError("user is disabled")
-            else:
-                user = user.model_copy(
-                    update={
-                        "email": principal.email or user.email,
-                        "display_name": principal.display_name or user.display_name,
-                    }
-                )
+            user = user.model_copy(
+                update={
+                    "email": principal.email or user.email,
+                    "display_name": principal.display_name or user.display_name,
+                }
+            )
             self.repository.save_user(user)
             self._audit("auth.user_authenticated", user.user_id, {})
             return IdentitySession(principal=principal, user=user)

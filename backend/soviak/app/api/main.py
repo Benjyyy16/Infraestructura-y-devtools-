@@ -1,9 +1,25 @@
+from pathlib import Path
+from threading import Lock
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import Depends, FastAPI, HTTPException, Query, status
+from fastapi import (
+    Depends,
+    FastAPI,
+    File,
+    Form,
+    HTTPException,
+    Query,
+    Request,
+    UploadFile,
+    status,
+)
+from fastapi.responses import FileResponse, Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+from starlette.concurrency import run_in_threadpool
 from starlette.middleware.cors import CORSMiddleware
+from starlette.staticfiles import StaticFiles
 
 from ..application.evaluation_engine import EvaluationEngine
 from ..application.execution_gateway import ExecutionGateway, WorkflowExecutionError
@@ -13,13 +29,21 @@ from ..application.identity_service import (
     AuthorizationError,
     IdentityService,
 )
+from ..application.playground import PlaygroundRejected, PlaygroundService
 from ..application.policy_engine import PolicyEngine
 from ..application.policy_loader import PolicyParseError, load_policy_document
 from ..application.policy_service import PolicyService
 from ..application.runtime_metrics import RuntimeMetrics
 from ..application.security import InMemoryRateLimiter, RateLimitExceeded
+from ..application.skill_studio import (
+    SkillStudioNotReady,
+    SkillStudioService,
+    SkillStudioSessionNotFound,
+)
 from ..application.tools import ControlledToolExecutor, InMemoryToolRegistry
+from ..application.whatsapp import WhatsAppSkillBridge, render_skill_md
 from ..config import get_settings
+from ..domain.contracts import ActionRequest, DecisionOutcome
 from ..domain.deployment import DeploymentGate
 from ..domain.evaluation import EvaluationSuite
 from ..domain.identity import (
@@ -41,6 +65,7 @@ from ..infrastructure.auth_provider import (
     LazyFirebaseTokenVerifier,
     UnconfiguredTokenVerifier,
 )
+from ..infrastructure.croma import CromaClient, CromaNotConfigured, CromaRequestError
 from ..infrastructure.database import check_database
 from ..infrastructure.evaluation_store import EvaluationNotFound, InMemoryEvaluationStore
 from ..infrastructure.identity_store import (
@@ -49,9 +74,20 @@ from ..infrastructure.identity_store import (
     InMemoryIdentityRepository,
 )
 from ..infrastructure.policy_store import InMemoryPolicyRepository, PolicyAlreadyExists
-from ..infrastructure.providers import PROVIDERS
+from ..infrastructure.providers import (
+    OpenAICompatibleProvider,
+    ProviderError,
+    build_provider_registry,
+)
+from ..infrastructure.transcription import TranscriptionError, WhisperClient
+from ..infrastructure.twilio_client import TwilioWhatsApp
 from ..infrastructure.workflow_store import InMemoryWorkflowStore, WorkflowNotFound
 from ..logging import configure_logging
+from .croma_schemas import (
+    CromaCompanyLookupRequest,
+    CromaCompanyLookupResponse,
+    CromaStatusResponse,
+)
 from .identity_schemas import (
     InvitationAcceptRequest,
     InvitationCreateRequest,
@@ -75,6 +111,7 @@ from .lifecycle_schemas import (
     EvaluationRunRequest,
     EvaluationSuiteResponse,
 )
+from .playground_schemas import PlaygroundRunRequest, PlaygroundRunResponse
 from .policy_schemas import (
     PolicyEvaluationRequest,
     PolicyEvaluationResponse,
@@ -89,8 +126,15 @@ from .runtime_schemas import (
     WorkflowResponse,
     WorkflowStartRequest,
 )
+from .skill_schemas import (
+    SkillStudioMessageCreate,
+    SkillStudioSessionCreate,
+    SkillStudioSessionListResponse,
+    SkillStudioSessionResponse,
+)
 
 settings = get_settings()
+PROVIDERS = build_provider_registry(settings)
 configure_logging(settings.log_level)
 app = FastAPI(
     title="SOVIAK Gateway",
@@ -100,15 +144,40 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        item.strip()
-        for item in settings.cors_allowed_origins.split(",")
-        if item.strip()
+        item.strip() for item in settings.cors_allowed_origins.split(",") if item.strip()
     ],
     allow_credentials=False,
     allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
 )
+static_directory = Path(__file__).resolve().parent.parent / "static"
+app.mount("/static", StaticFiles(directory=static_directory), name="static")
 policy_repository = InMemoryPolicyRepository()
+policy_repository.save(
+    PolicyDocument(
+        policy_id="playground-sandbox-v1",
+        version=1,
+        organization_id="org-playground",
+        allowed_tools=frozenset({"supplier_search", "external_risk_research"}),
+        denied_tools=frozenset({"external_content_export", "purchase_request"}),
+        allowed_operations=frozenset({"search"}),
+        risk=RiskLevel.LOW,
+        max_cost_per_action=0,
+    )
+)
+policy_repository.save(
+    PolicyDocument(
+        policy_id="frontend-operational-v1",
+        version=1,
+        organization_id="org-playground",
+        allowed_tools=frozenset({"read_inventory", "update_inventory"}),
+        denied_tools=frozenset({"delete_record", "read_customer_sensitive_data"}),
+        allowed_operations=frozenset({"read", "update"}),
+        approval_tools=frozenset({"update_inventory"}),
+        risk=RiskLevel.LOW,
+        max_cost_per_action=0,
+    )
+)
 policy_service = PolicyService(
     policy_repository,
     PolicyEngine(),
@@ -125,6 +194,21 @@ tool_registry.register(
         argument_constraints=(ArgumentConstraint(name="query", required=False, max_length=200),),
     )
 )
+if "firecrawl" in PROVIDERS:
+    tool_registry.register(
+        ToolDefinition(
+            name="external_risk_research",
+            operations=frozenset({"search"}),
+            capabilities=frozenset({"read_public_risk_evidence"}),
+            objective_tag="operational_continuity",
+            risk=RiskLevel.LOW,
+            argument_constraints=(
+                ArgumentConstraint(name="query", required=True, max_length=500),
+                ArgumentConstraint(name="classification", required=True, one_of=("public",)),
+            ),
+            provider="firecrawl",
+        )
+    )
 tool_registry.register(
     ToolDefinition(
         name="external_content_export",
@@ -173,6 +257,187 @@ else:
 identity_service = IdentityService(identity_repository, token_verifier, identity_audit)
 auth_scheme = HTTPBearer(auto_error=False)
 identity_rate_limiter = InMemoryRateLimiter()
+_velum_provider = PROVIDERS.get("velum")
+skill_studio_service = SkillStudioService(
+    provider=_velum_provider if isinstance(_velum_provider, OpenAICompatibleProvider) else None
+)
+croma_client = CromaClient(
+    api_key=settings.croma_api_key.get_secret_value() if settings.croma_api_key else None,
+    base_url=settings.croma_base_url,
+    timeout_seconds=settings.provider_timeout_seconds,
+)
+twilio_client = TwilioWhatsApp(
+    account_sid=settings.twilio_account_sid,
+    auth_token=(
+        settings.twilio_auth_token.get_secret_value() if settings.twilio_auth_token else None
+    ),
+    whatsapp_from=settings.twilio_whatsapp_from,
+    timeout_seconds=settings.provider_timeout_seconds,
+)
+whisper_client = WhisperClient(
+    api_key=settings.openai_api_key.get_secret_value() if settings.openai_api_key else None,
+    base_url=settings.openai_stt_base_url,
+    model=settings.openai_stt_model,
+    timeout_seconds=settings.provider_timeout_seconds,
+)
+whatsapp_bridge = WhatsAppSkillBridge(
+    studio=skill_studio_service,
+    twilio=twilio_client,
+    whisper=whisper_client,
+    voice_provider=PROVIDERS.get("elevenlabs"),
+    voice_dir=static_directory / "voice",
+)
+
+
+@app.get(
+    "/api/integrations/croma/status",
+    response_model=CromaStatusResponse,
+    tags=["integrations"],
+)
+def croma_status() -> CromaStatusResponse:
+    return CromaStatusResponse(
+        configured=croma_client.configured,
+        enabled=settings.croma_enabled,
+        capabilities=["company_registry", "sanctions", "public_procurement"],
+    )
+
+
+@app.post(
+    "/api/integrations/croma/company",
+    response_model=CromaCompanyLookupResponse,
+    tags=["integrations"],
+)
+def croma_company_lookup(
+    payload: CromaCompanyLookupRequest,
+) -> CromaCompanyLookupResponse:
+    if not settings.croma_enabled:
+        raise HTTPException(status_code=503, detail="Croma integration is disabled")
+    try:
+        result = croma_client.company_by_nit(payload.document_number)
+    except CromaNotConfigured as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except CromaRequestError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    return CromaCompanyLookupResponse(data=result)
+
+
+@app.post(
+    "/api/skill-studio/sessions",
+    response_model=SkillStudioSessionResponse,
+    status_code=status.HTTP_201_CREATED,
+    tags=["skill-studio"],
+)
+def create_skill_studio_session(
+    payload: SkillStudioSessionCreate,
+) -> SkillStudioSessionResponse:
+    return skill_studio_service.create_session(payload.channel)
+
+
+@app.get(
+    "/api/skill-studio/sessions",
+    response_model=SkillStudioSessionListResponse,
+    tags=["skill-studio"],
+)
+def list_skill_studio_sessions() -> SkillStudioSessionListResponse:
+    return SkillStudioSessionListResponse(sessions=skill_studio_service.list_sessions())
+
+
+@app.post(
+    "/api/skill-studio/sessions/{session_id}/messages",
+    response_model=SkillStudioSessionResponse,
+    tags=["skill-studio"],
+)
+def add_skill_studio_message(
+    session_id: str,
+    payload: SkillStudioMessageCreate,
+) -> SkillStudioSessionResponse:
+    try:
+        return skill_studio_service.add_message(session_id, payload.content)
+    except SkillStudioSessionNotFound as exc:
+        raise HTTPException(status_code=404, detail="skill studio session not found") from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+class TranscriptToSkillRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    transcript: str = Field(min_length=10, max_length=12000)
+    channel: str = Field(default="voice", pattern=r"^(web|whatsapp|voice)$")
+    source: str | None = Field(default=None, max_length=120)
+
+
+@app.post("/api/skill-studio/from-transcript", tags=["skill-studio"])
+def skill_from_transcript(payload: TranscriptToSkillRequest) -> dict[str, object]:
+    session = skill_studio_service.create_session(payload.channel)
+    framed = (
+        "Genera la skill a partir de este proceso explicado en una reunión o audio. "
+        f"Transcripción:\n{payload.transcript}"
+    )
+    session = skill_studio_service.add_message(session.session_id, framed)
+    return {
+        "session": session.model_dump(mode="json"),
+        "markdown": render_skill_md(session.draft),
+        "source": payload.source,
+    }
+
+
+@app.post(
+    "/api/skill-studio/sessions/{session_id}/publish",
+    response_model=SkillStudioSessionResponse,
+    tags=["skill-studio"],
+)
+def publish_skill_studio_session(session_id: str) -> SkillStudioSessionResponse:
+    try:
+        return skill_studio_service.publish(session_id)
+    except SkillStudioSessionNotFound as exc:
+        raise HTTPException(status_code=404, detail="skill studio session not found") from exc
+    except SkillStudioNotReady as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@app.post("/api/transcribe", tags=["skill-studio"])
+async def transcribe_audio(file: Annotated[UploadFile, File()]) -> dict[str, str]:
+    if not settings.openai_stt_enabled or not whisper_client.configured:
+        raise HTTPException(status_code=503, detail="speech-to-text no configurado")
+    audio = await file.read()
+    if len(audio) > 10_000_000:
+        raise HTTPException(status_code=413, detail="audio demasiado grande")
+    try:
+        text = await run_in_threadpool(
+            whisper_client.transcribe,
+            audio,
+            filename=file.filename or "audio.webm",
+            content_type=file.content_type or "audio/webm",
+            language="es",
+        )
+    except TranscriptionError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    return {"text": text}
+
+
+@app.post("/api/whatsapp/webhook", include_in_schema=False)
+async def whatsapp_webhook(
+    request: Request,
+    From: Annotated[str, Form()] = "",
+    Body: Annotated[str, Form()] = "",
+    NumMedia: Annotated[str, Form()] = "0",
+    MediaUrl0: Annotated[str | None, Form()] = None,
+) -> Response:
+    if not settings.whatsapp_enabled:
+        raise HTTPException(status_code=503, detail="WhatsApp integration is disabled")
+    media_url = MediaUrl0 if (NumMedia or "0") != "0" else None
+    public_base_url = str(request.base_url)
+    await run_in_threadpool(
+        whatsapp_bridge.handle_inbound,
+        from_number=From,
+        body=Body,
+        media_url=media_url,
+        public_base_url=public_base_url,
+    )
+    return Response(
+        content="<?xml version='1.0' encoding='UTF-8'?><Response></Response>",
+        media_type="application/xml",
+    )
 
 
 def _require_local() -> None:
@@ -246,9 +511,191 @@ def _identity_conflict(exc: Exception) -> HTTPException:
 SessionDependency = Annotated[IdentitySession, Depends(get_current_session)]
 
 
+class FrontendEvaluationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    prompt: str | None = Field(default=None, min_length=1, max_length=4000)
+    tool: str | None = Field(default=None, min_length=1, max_length=120, pattern=r"^[A-Za-z0-9_]+$")
+    arguments: dict[str, str | int | float] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def validate_input_mode(self) -> "FrontendEvaluationRequest":
+        if bool(self.prompt) == bool(self.tool):
+            raise ValueError("send either prompt or tool")
+        return self
+
+
+class FrontendReviewRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    outcome: str = Field(min_length=1, max_length=40)
+
+
+_frontend_audit: list[dict[str, object]] = []
+_frontend_audit_lock = Lock()
+
+
+def _frontend_item(payload: FrontendEvaluationRequest) -> dict[str, object]:
+    if payload.prompt:
+        provider = PROVIDERS.get("velum")
+        if not isinstance(provider, OpenAICompatibleProvider):
+            raise HTTPException(status_code=503, detail="Velum is not configured")
+        result = PlaygroundService(provider, policy_service).run(
+            PlaygroundRunRequest(
+                instruction=payload.prompt,
+                mode="instruction",
+                agents=[{"agent_id": "frontend-demo-agent", "role": "operations analyst"}],
+                synthetic_data_confirmed=True,
+            )
+        )
+        if not result.evaluations:
+            raise HTTPException(status_code=422, detail="provider returned no proposals")
+        evaluated = result.evaluations[0]
+        decision = evaluated.decision
+        proposal = evaluated.proposal
+        translated = {
+            DecisionOutcome.ALLOW: "PERMITIR",
+            DecisionOutcome.REVIEW: "REVISAR",
+            DecisionOutcome.DENY: "BLOQUEAR",
+            DecisionOutcome.REROUTE: "BLOQUEAR",
+        }[decision.outcome]
+        return {
+            "id": str(decision.decision_id),
+            "tool": proposal.tool,
+            "arguments": proposal.arguments,
+            "decision": translated,
+            "reason": decision.explanation,
+            "status": "PENDIENTE" if translated == "REVISAR" else "EVALUADA",
+            "created_at": decision.evaluated_at.isoformat(),
+            "ai_explanation": proposal.rationale or None,
+        }
+
+    operation = {
+        "read_inventory": "read",
+        "update_inventory": "update",
+        "delete_record": "delete",
+        "read_customer_sensitive_data": "read",
+        "export_payroll": "export",
+    }.get(payload.tool or "", "unknown")
+    decision = policy_service.evaluate(
+        ActionRequest(
+            agent_id="frontend-demo-agent",
+            tool=payload.tool or "",
+            operation=operation,
+            arguments=payload.arguments,
+        ),
+        "frontend-operational-v1",
+        "org-playground",
+    )
+    translated = {
+        DecisionOutcome.ALLOW: "PERMITIR",
+        DecisionOutcome.REVIEW: "REVISAR",
+        DecisionOutcome.DENY: "BLOQUEAR",
+        DecisionOutcome.REROUTE: "BLOQUEAR",
+    }[decision.outcome]
+    return {
+        "id": str(decision.decision_id),
+        "tool": payload.tool,
+        "arguments": payload.arguments,
+        "decision": translated,
+        "reason": decision.explanation,
+        "status": "PENDIENTE" if translated == "REVISAR" else "EVALUADA",
+        "created_at": decision.evaluated_at.isoformat(),
+        "ai_explanation": None,
+    }
+
+
+@app.post("/api/evaluate", tags=["frontend-demo"])
+def frontend_evaluate(payload: FrontendEvaluationRequest) -> dict[str, object]:
+    _require_local()
+    item = _frontend_item(payload)
+    with _frontend_audit_lock:
+        _frontend_audit.insert(0, item)
+    return item
+
+
+@app.get("/api/summary", tags=["frontend-demo"])
+def frontend_summary() -> dict[str, object]:
+    _require_local()
+    with _frontend_audit_lock:
+        items = list(_frontend_audit)
+    counts = {
+        key: sum(item["decision"] == key for item in items)
+        for key in ("PERMITIR", "REVISAR", "BLOQUEAR")
+    }
+    return {
+        "total": len(items),
+        "counts": counts,
+        "pending_reviews": sum(item["status"] == "PENDIENTE" for item in items),
+        "recent": items[:8],
+    }
+
+
+@app.get("/api/audit", tags=["frontend-demo"])
+def frontend_audit(
+    result: str = "TODOS", limit: int = Query(default=100, ge=1, le=1000)
+) -> dict[str, object]:
+    _require_local()
+    with _frontend_audit_lock:
+        items = list(_frontend_audit)
+    if result != "TODOS":
+        items = [item for item in items if item["decision"] == result]
+    return {"items": items[:limit]}
+
+
+@app.get("/api/approvals", tags=["frontend-demo"])
+def frontend_approvals() -> dict[str, object]:
+    _require_local()
+    with _frontend_audit_lock:
+        items = [item for item in _frontend_audit if item["status"] == "PENDIENTE"]
+    return {"items": items}
+
+
+@app.post("/api/audit/{decision_id}/review", tags=["frontend-demo"])
+def frontend_review(
+    decision_id: UUID, payload: FrontendReviewRequest
+) -> dict[str, object]:
+    _require_local()
+    with _frontend_audit_lock:
+        for item in _frontend_audit:
+            if item["id"] == str(decision_id) and item["status"] == "PENDIENTE":
+                item["status"] = payload.outcome
+                return item
+    raise HTTPException(status_code=404, detail="pending decision not found")
+
+
+@app.get("/api/policies", tags=["frontend-demo"])
+def frontend_policies() -> dict[str, object]:
+    decisions = {
+        "read_inventory": ("PERMITIR", "Lectura ficticia autorizada", []),
+        "update_inventory": ("REVISAR", "Requiere supervisión humana", ["approval"]),
+        "delete_record": ("BLOQUEAR", "Eliminación prohibida", []),
+        "read_customer_sensitive_data": ("BLOQUEAR", "Datos sensibles restringidos", []),
+        "export_payroll": ("BLOQUEAR", "Fuera de la lista autorizada", []),
+    }
+    return {
+        "tools": {
+            tool: {"decision": value[0], "description": value[1], "required": value[2]}
+            for tool, value in decisions.items()
+        }
+    }
+
+
+@app.get("/api/integration-status", tags=["frontend-demo"])
+def frontend_integration_status() -> dict[str, object]:
+    return {
+        "configured": isinstance(PROVIDERS.get("velum"), OpenAICompatibleProvider),
+        "model": settings.velum_model,
+        "base_url": settings.velum_base_url,
+    }
+
+
 @app.get("/health", tags=["system"])
 def health() -> dict[str, str]:
     return {"status": "ok", "environment": settings.environment}
+
+
+@app.get("/", include_in_schema=False)
+def dashboard() -> FileResponse:
+    return FileResponse(static_directory / "index.html")
 
 
 @app.get("/ready", tags=["system"])
@@ -265,6 +712,44 @@ def readiness() -> dict[str, str]:
 @app.get("/v1/providers", tags=["providers"])
 def providers() -> dict[str, list[str]]:
     return {"providers": sorted(PROVIDERS)}
+
+
+@app.get("/v1/providers/{provider_name}", tags=["providers"])
+def provider_detail(provider_name: str) -> dict[str, object]:
+    provider = PROVIDERS.get(provider_name)
+    if provider is None:
+        raise HTTPException(status_code=404, detail="provider not configured")
+    return provider.health()
+
+
+@app.get("/v1/playground/status", tags=["playground"])
+def playground_status() -> dict[str, object]:
+    _require_local()
+    return {
+        "configured": isinstance(PROVIDERS.get("velum"), OpenAICompatibleProvider),
+        "model": settings.velum_model,
+        "base_url": settings.velum_base_url,
+        "sandbox": True,
+        "tools_executed": False,
+    }
+
+
+@app.post(
+    "/v1/playground/run",
+    response_model=PlaygroundRunResponse,
+    tags=["playground"],
+)
+def run_playground(payload: PlaygroundRunRequest) -> PlaygroundRunResponse:
+    _require_local()
+    provider = PROVIDERS.get("velum")
+    if not isinstance(provider, OpenAICompatibleProvider):
+        raise HTTPException(status_code=503, detail="Velum is not configured")
+    try:
+        return PlaygroundService(provider, policy_service).run(payload)
+    except PlaygroundRejected as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except ProviderError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
 @app.get("/v1/auth/me", response_model=UserResponse, tags=["auth"])

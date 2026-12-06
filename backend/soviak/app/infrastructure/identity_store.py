@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from threading import Lock
+from typing import Protocol
 from uuid import UUID
 
 from ..domain.identity import (
@@ -22,8 +23,42 @@ class IdentityNotFound(KeyError):
     pass
 
 
-class IdentityRepository:
+class IdentityRepository(Protocol):
     def save_user(self, user: User) -> User: ...
+
+    def get_user(self, user_id: str) -> User: ...
+
+    def save_organization(self, organization: Organization) -> Organization: ...
+
+    def get_organization(self, organization_id: str) -> Organization: ...
+
+    def list_organizations(self, user_id: str) -> tuple[Organization, ...]: ...
+
+    def add_membership(self, membership: OrganizationMembership) -> OrganizationMembership: ...
+
+    def get_membership(self, organization_id: str, user_id: str) -> OrganizationMembership: ...
+
+    def list_members(self, organization_id: str) -> tuple[OrganizationMembership, ...]: ...
+
+    def update_role(
+        self, organization_id: str, user_id: str, role: Role
+    ) -> OrganizationMembership: ...
+
+    def remove_membership(self, organization_id: str, user_id: str) -> None: ...
+
+    def save_invitation(self, invitation: Invitation) -> Invitation: ...
+
+    def get_invitation_by_hash(self, token_hash: str) -> Invitation: ...
+
+    def redeem_invitation(
+        self,
+        token_hash: str,
+        user_id: str,
+        email: str,
+        now: datetime,
+    ) -> OrganizationMembership: ...
+
+    def save_verified_domain(self, domain: VerifiedDomain) -> VerifiedDomain: ...
 
 
 class InMemoryIdentityRepository:
@@ -75,8 +110,7 @@ class InMemoryIdentityRepository:
                 and self.memberships[(organization_id, member_user_id)].active
             }
             return tuple(
-                self.organizations[organization_id]
-                for organization_id in sorted(organization_ids)
+                self.organizations[organization_id] for organization_id in sorted(organization_ids)
             )
 
     def add_membership(self, membership: OrganizationMembership) -> OrganizationMembership:
@@ -167,11 +201,7 @@ class InMemoryIdentityRepository:
     ) -> OrganizationMembership:
         with self._lock:
             invitation = next(
-                (
-                    item
-                    for item in self.invitations.values()
-                    if item.token_hash == token_hash
-                ),
+                (item for item in self.invitations.values() if item.token_hash == token_hash),
                 None,
             )
             if invitation is None:
