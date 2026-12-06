@@ -1,0 +1,14 @@
+policy_id: policy-search-v1
+version: 1
+organization_id: org-demo
+agent_id: agent-demo
+allowed_tools:
+  - search
+allowed_operations:
+  - read
+denied_tools: []
+denied_operations: []
+risk: low
+max_cost_per_action: "0.00"
+requires_human_approval: false
+alternatives: []
