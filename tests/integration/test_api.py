@@ -222,6 +222,68 @@ def test_skill_studio_api_flow() -> None:
     published = client.post(f"/api/skill-studio/sessions/{session_id}/publish")
     assert published.status_code == 200
     assert published.json()["published_versions"][0]["version"] == 1
+    contract = published.json()["published_versions"][0]["draft"]["contract"]
+    assert contract["enforcement"] == "soviak.execution_gateway"
+    assert "gateway_execution" in contract["engineering_structure"]
+    assert "audit_event_created" in contract["verification_checks"]
+
+    review = client.post(
+        f"/api/skill-studio/sessions/{session_id}/execute",
+        json={"tool": "update_inventory", "operation": "update"},
+    )
+    assert review.status_code == 200
+    workflow_id = review.json()["workflow_id"]
+    assert review.json()["result"]["workflow"]["state"] == "WAITING_APPROVAL"
+    activity = client.get(f"/api/skill-studio/workflows/{workflow_id}/activity")
+    assert activity.status_code == 200
+    assert activity.json()["activity"][0]["status"] == "waiting_approval"
+    approved = client.post(f"/api/skill-studio/workflows/{workflow_id}/approve")
+    assert approved.status_code == 200
+    assert approved.json()["result"]["action"]["execution_status"] == "executed"
+
+    blocked = client.post(
+        f"/api/skill-studio/sessions/{session_id}/execute",
+        json={"tool": "delete_record", "operation": "delete"},
+    )
+    assert blocked.status_code == 200
+    assert blocked.json()["result"]["workflow"]["state"] == "BLOCKED"
+    library = client.get("/api/skill-studio/library")
+    assert library.status_code == 200
+    child_skill_id = library.json()["skills"][0]["skill_id"]
+    composed = client.post("/api/skill-studio/sessions", json={"channel": "web"})
+    composed_id = composed.json()["session_id"]
+    for content in ("Coordinar continuidad operativa", "ERP", "Aprobar incidentes críticos"):
+        assert client.post(
+            f"/api/skill-studio/sessions/{composed_id}/messages",
+            json={"content": content},
+        ).status_code == 200
+    composition = client.post(
+        f"/api/skill-studio/sessions/{composed_id}/compose",
+        json={"child_skill_ids": [child_skill_id]},
+    )
+    assert composition.status_code == 200
+    assert composition.json()["draft"]["child_skill_ids"] == [child_skill_id]
+    assert client.post(f"/api/skill-studio/sessions/{composed_id}/publish").status_code == 200
+    library = client.get("/api/skill-studio/library").json()["skills"]
+    canonical_id = next(item["skill_id"] for item in library if item["skill_id"] != child_skill_id)
+    homologated = client.post(
+        f"/api/skill-studio/library/{child_skill_id}/homologate",
+        json={"canonical_skill_id": canonical_id},
+    )
+    assert homologated.status_code == 200
+    assert homologated.json()["source"]["status"] == "homologated"
+    assert homologated.json()["canonical"]["skill_id"] == canonical_id
+    duplicate = client.post("/api/skill-studio/sessions", json={"channel": "web"})
+    duplicate_id = duplicate.json()["session_id"]
+    for content in messages:
+        assert client.post(
+            f"/api/skill-studio/sessions/{duplicate_id}/messages",
+            json={"content": content},
+        ).status_code == 200
+    duplicate_publish = client.post(f"/api/skill-studio/sessions/{duplicate_id}/publish")
+    assert duplicate_publish.status_code == 409
+    assert duplicate_publish.json()["detail"]["code"] == "skill_exists"
+    assert "Reutilízala" in duplicate_publish.json()["detail"]["message"]
     assert client.get("/api/skill-studio/sessions").status_code == 200
 
 
