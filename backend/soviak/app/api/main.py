@@ -2,6 +2,7 @@ from pathlib import Path
 from threading import Lock
 from typing import Annotated
 from uuid import UUID
+from xml.sax import saxutils
 
 from fastapi import (
     Depends,
@@ -610,15 +611,21 @@ async def whatsapp_webhook(
         raise HTTPException(status_code=503, detail="WhatsApp integration is disabled")
     media_url = MediaUrl0 if (NumMedia or "0") != "0" else None
     public_base_url = str(request.base_url)
-    await run_in_threadpool(
+    reply_text, reply_media = await run_in_threadpool(
         whatsapp_bridge.handle_inbound,
         from_number=From,
         body=Body,
         media_url=media_url,
         public_base_url=public_base_url,
     )
+    safe_text = saxutils.escape(reply_text or "")
+    media_tag = f"<Media>{saxutils.escape(reply_media)}</Media>" if reply_media else ""
     return Response(
-        content="<?xml version='1.0' encoding='UTF-8'?><Response></Response>",
+        content=(
+            "<?xml version='1.0' encoding='UTF-8'?><Response>"
+            f"<Message><Body>{safe_text}</Body>{media_tag}</Message>"
+            "</Response>"
+        ),
         media_type="application/xml",
     )
 

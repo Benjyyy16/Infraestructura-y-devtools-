@@ -82,18 +82,21 @@ class WhatsAppSkillBridge:
         body: str,
         media_url: str | None,
         public_base_url: str,
-    ) -> str:
+    ) -> tuple[str, str | None]:
+        """Process an inbound message and return (reply_text, media_url).
+
+        The caller replies via TwiML so free-form text works on Twilio trial
+        accounts (the REST API requires approved templates there).
+        """
         text = (body or "").strip()
         if media_url:
             try:
                 audio, content_type = self._twilio.fetch_media(media_url)
                 text = self._whisper.transcribe(audio, content_type=content_type, language="es")
             except (TwilioError, TranscriptionError):
-                self._reply(from_number, "No pude procesar el audio. Intenta de nuevo.", None)
-                return "audio_failed"
+                return "No pude procesar el audio. Intenta de nuevo.", None
         if not text:
-            self._reply(from_number, "Envíame un audio o texto describiendo el proceso.", None)
-            return "empty"
+            return "Envíame un audio o texto describiendo el proceso.", None
 
         session_id = self._session_for(from_number)
         session: SkillStudioSessionResponse = self._studio.add_message(session_id, text)
@@ -102,14 +105,12 @@ class WhatsAppSkillBridge:
         )
 
         if not session.draft.ready:
-            self._reply(from_number, assistant, None)
-            return "teaching"
+            return assistant, None
 
         md = render_skill_md(session.draft)
         voice_name = self._save_voice(_voice_summary(session.draft))
         media = f"{public_base_url.rstrip('/')}/static/voice/{voice_name}" if voice_name else None
-        self._reply(from_number, f"{assistant}\n\n{md}", media)
-        return "ready"
+        return f"{assistant}\n\n{md}", media
 
     def _reply(self, to: str, body: str, media_url: str | None) -> None:
         try:

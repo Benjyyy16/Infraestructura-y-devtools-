@@ -34,40 +34,32 @@ def _bridge(tmp_path: Path) -> tuple[WhatsAppSkillBridge, FakeTwilio]:
 
 
 def test_text_conversation_reaches_ready_and_sends_md(tmp_path: Path) -> None:
-    bridge, twilio = _bridge(tmp_path)
+    bridge, _twilio = _bridge(tmp_path)
     phone = "whatsapp:+51927684674"
-    assert (
-        bridge.handle_inbound(
-            from_number=phone, body="Validar facturas", media_url=None, public_base_url="https://x"
-        )
-        == "teaching"
+    reply, _media = bridge.handle_inbound(
+        from_number=phone, body="Validar facturas", media_url=None, public_base_url="https://x"
     )
-    assert (
-        bridge.handle_inbound(
-            from_number=phone, body="ERP y correo", media_url=None, public_base_url="https://x"
-        )
-        == "teaching"
+    assert reply
+    reply, _media = bridge.handle_inbound(
+        from_number=phone, body="ERP y correo", media_url=None, public_base_url="https://x"
     )
-    result = bridge.handle_inbound(
+    assert reply
+    reply, _media = bridge.handle_inbound(
         from_number=phone,
         body="Nunca pagar sin aprobación",
         media_url=None,
         public_base_url="https://x",
     )
-    assert result == "ready"
-    assert "# " in twilio.sent[-1]["body"]
-    assert "## Flujo" in twilio.sent[-1]["body"]
+    assert "# " in reply
+    assert "## Flujo" in reply
 
 
 def test_empty_message_prompts_user(tmp_path: Path) -> None:
-    bridge, twilio = _bridge(tmp_path)
-    assert (
-        bridge.handle_inbound(
-            from_number="whatsapp:+1", body="", media_url=None, public_base_url="https://x"
-        )
-        == "empty"
+    bridge, _twilio = _bridge(tmp_path)
+    reply, _media = bridge.handle_inbound(
+        from_number="whatsapp:+1", body="", media_url=None, public_base_url="https://x"
     )
-    assert twilio.sent
+    assert "audio o texto" in reply
 
 
 def test_render_skill_md_has_sections() -> None:
