@@ -8,7 +8,6 @@ from pydantic import BaseModel, ConfigDict, Field
 
 class SkillChannel(StrEnum):
     WEB = "web"
-    WHATSAPP = "whatsapp"
     VOICE = "voice"
 
 

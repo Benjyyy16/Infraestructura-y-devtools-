@@ -2,20 +2,17 @@ from pathlib import Path
 from threading import Lock
 from typing import Annotated
 from uuid import UUID
-from xml.sax import saxutils
 
 from fastapi import (
     Depends,
     FastAPI,
     File,
-    Form,
     HTTPException,
     Query,
-    Request,
     UploadFile,
     status,
 )
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from starlette.concurrency import run_in_threadpool
@@ -44,9 +41,9 @@ from ..application.skill_studio import (
     SkillStudioService,
     SkillStudioSessionNotFound,
     policy_from_skill_contract,
+    render_skill_md,
 )
 from ..application.tools import ControlledToolExecutor, InMemoryToolRegistry
-from ..application.whatsapp import WhatsAppSkillBridge, render_skill_md
 from ..config import get_settings
 from ..domain.contracts import ActionRequest, DecisionOutcome
 from ..domain.deployment import DeploymentGate
@@ -85,7 +82,6 @@ from ..infrastructure.providers import (
     build_provider_registry,
 )
 from ..infrastructure.transcription import TranscriptionError, WhisperClient
-from ..infrastructure.twilio_client import TwilioWhatsApp
 from ..infrastructure.workflow_store import InMemoryWorkflowStore, WorkflowNotFound
 from ..logging import configure_logging
 from .croma_schemas import (
@@ -313,26 +309,11 @@ croma_client = CromaClient(
     base_url=settings.croma_base_url,
     timeout_seconds=settings.provider_timeout_seconds,
 )
-twilio_client = TwilioWhatsApp(
-    account_sid=settings.twilio_account_sid,
-    auth_token=(
-        settings.twilio_auth_token.get_secret_value() if settings.twilio_auth_token else None
-    ),
-    whatsapp_from=settings.twilio_whatsapp_from,
-    timeout_seconds=settings.provider_timeout_seconds,
-)
 whisper_client = WhisperClient(
     api_key=settings.openai_api_key.get_secret_value() if settings.openai_api_key else None,
     base_url=settings.openai_stt_base_url,
     model=settings.openai_stt_model,
     timeout_seconds=settings.provider_timeout_seconds,
-)
-whatsapp_bridge = WhatsAppSkillBridge(
-    studio=skill_studio_service,
-    twilio=twilio_client,
-    whisper=whisper_client,
-    voice_provider=PROVIDERS.get("elevenlabs"),
-    voice_dir=static_directory / "voice",
 )
 
 
@@ -450,7 +431,7 @@ def add_skill_studio_message(
 class TranscriptToSkillRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     transcript: str = Field(min_length=10, max_length=12000)
-    channel: str = Field(default="voice", pattern=r"^(web|whatsapp|voice)$")
+    channel: str = Field(default="voice", pattern=r"^(web|voice)$")
     source: str | None = Field(default=None, max_length=120)
 
 
@@ -597,37 +578,6 @@ async def transcribe_audio(file: Annotated[UploadFile, File()]) -> dict[str, str
     except TranscriptionError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
     return {"text": text}
-
-
-@app.post("/api/whatsapp/webhook", include_in_schema=False)
-async def whatsapp_webhook(
-    request: Request,
-    From: Annotated[str, Form()] = "",
-    Body: Annotated[str, Form()] = "",
-    NumMedia: Annotated[str, Form()] = "0",
-    MediaUrl0: Annotated[str | None, Form()] = None,
-) -> Response:
-    if not settings.whatsapp_enabled:
-        raise HTTPException(status_code=503, detail="WhatsApp integration is disabled")
-    media_url = MediaUrl0 if (NumMedia or "0") != "0" else None
-    public_base_url = str(request.base_url)
-    reply_text, reply_media = await run_in_threadpool(
-        whatsapp_bridge.handle_inbound,
-        from_number=From,
-        body=Body,
-        media_url=media_url,
-        public_base_url=public_base_url,
-    )
-    safe_text = saxutils.escape(reply_text or "")
-    media_tag = f"<Media>{saxutils.escape(reply_media)}</Media>" if reply_media else ""
-    return Response(
-        content=(
-            "<?xml version='1.0' encoding='UTF-8'?><Response>"
-            f"<Message><Body>{safe_text}</Body>{media_tag}</Message>"
-            "</Response>"
-        ),
-        media_type="application/xml",
-    )
 
 
 def _require_local() -> None:

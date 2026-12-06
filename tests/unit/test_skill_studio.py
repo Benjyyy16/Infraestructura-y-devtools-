@@ -13,8 +13,8 @@ from soviak.app.application.skill_studio import (
 
 def test_new_session_starts_with_empty_draft() -> None:
     service = SkillStudioService()
-    session = service.create_session(SkillChannel.WHATSAPP)
-    assert session.channel == SkillChannel.WHATSAPP
+    session = service.create_session(SkillChannel.VOICE)
+    assert session.channel == SkillChannel.VOICE
     assert session.draft.readiness == 0
     assert session.messages[0].role == "assistant"
 

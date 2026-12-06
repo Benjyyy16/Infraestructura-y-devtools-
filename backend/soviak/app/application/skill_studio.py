@@ -58,6 +58,19 @@ _ENGINEERING_STRUCTURE = (
 )
 
 
+def render_skill_md(draft: SkillDraftResponse) -> str:
+    """Render a skill draft as portable Markdown."""
+    lines = [f"# {draft.name}", "", f"**Objetivo:** {draft.objective}", "", "## Sistemas"]
+    lines += [f"- {item}" for item in draft.systems] or ["- (sin definir)"]
+    lines += ["", "## Flujo"]
+    lines += [f"{index}. {step}" for index, step in enumerate(draft.steps, 1)] or [
+        "1. (sin definir)"
+    ]
+    lines += ["", "## Reglas de seguridad"]
+    lines += [f"- {rail}" for rail in draft.guardrails] or ["- (sin definir)"]
+    return "\n".join(lines) + "\n"
+
+
 class SkillStudioSessionNotFound(LookupError):
     pass
 

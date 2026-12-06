@@ -66,10 +66,6 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices("SOVIAK_CROMA_API_KEY", "CROMA_API_KEY"),
     )
     croma_base_url: str = "https://api.croma.run"
-    whatsapp_enabled: bool = False
-    twilio_account_sid: OptionalNonEmptyStr = Field(default=None, max_length=100)
-    twilio_auth_token: SecretStr | None = None
-    twilio_whatsapp_from: OptionalNonEmptyStr = Field(default=None, max_length=40)
     openai_stt_enabled: bool = False
     openai_api_key: SecretStr | None = Field(
         default=None,

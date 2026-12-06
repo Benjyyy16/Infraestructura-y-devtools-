@@ -1,5 +1,4 @@
 import httpx
-
 from soviak.app.infrastructure.croma import CromaClient
 
 
