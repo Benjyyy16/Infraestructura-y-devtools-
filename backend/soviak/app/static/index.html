@@ -76,9 +76,24 @@
       next.searchParams.set('screen', name);
       history.replaceState({}, '', next);
     }
+    window.soviakNavigate = navigate;
 
     function navigateFromHref(href) {
-      if (!href || href.startsWith('#') || href.startsWith('http')) return;
+      if (!href || href.startsWith('http')) return;
+      if (href.startsWith('#')) {
+        const anchors = {
+          '#assistant': 'employee-assistant',
+          '#explore': 'employee-skills',
+          '#tasks': 'employee-tasks',
+          '#activity': 'activity',
+          '#favorites': 'employee-skills',
+          '#help': 'developer-docs',
+          '#notifications': 'activity',
+          '#profile': 'settings'
+        };
+        if (anchors[href]) navigate(anchors[href]);
+        return;
+      }
       const match = href.match(/\.\.\/([^/]+)\//);
       if (match && aliases[match[1]]) navigate(match[1]);
     }
@@ -438,7 +453,7 @@
           const anchor = event.target.closest('a');
           if (!anchor) return;
           const href = anchor.getAttribute('href');
-          if (href && href.startsWith('../')) {
+          if (href && (href.startsWith('../') || href.startsWith('#'))) {
             event.preventDefault();
             navigateFromHref(href);
           }

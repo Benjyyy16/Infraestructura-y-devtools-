@@ -786,6 +786,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) lucide.createIcons();
+      document.getElementById('btn-create-skill')?.addEventListener('click', () => {
+        if (window.parent.soviakNavigate) window.parent.soviakNavigate('skill-studio');
+      });
+      document.getElementById('btn-import-skill')?.addEventListener('click', () => {
+        showToast('La importación requiere un contrato verificable; usa Estudio para crear una skill.');
+      });
 
       // Mobile sidebar drawer
       const sidebar = document.getElementById('app-sidebar');

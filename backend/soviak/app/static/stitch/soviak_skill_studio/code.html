@@ -831,7 +831,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (!studioSession) return showToast('La sesión aún no está disponible.');
         setBusy(true);
         try {
-          renderSession(await api(`/api/skill-studio/sessions/${studioSession.session_id}/publish`, { method: 'POST' }));
+          const published = await api(`/api/skill-studio/sessions/${studioSession.session_id}/publish`, { method: 'POST' });
+          localStorage.setItem('soviak.publishedSessionId', published.session_id);
+          localStorage.setItem('soviak.publishedSkillName', published.draft?.name || 'Skill publicada');
+          renderSession(published);
           showToast('Skill publicada con contrato ejecutable.');
         } catch (error) {
           if (error.status === 409 && error.payload?.detail?.code === 'skill_exists') {

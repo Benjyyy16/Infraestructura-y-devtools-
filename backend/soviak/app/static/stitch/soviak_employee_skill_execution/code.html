@@ -350,6 +350,65 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       };
 
+      const pending = JSON.parse(localStorage.getItem('soviak.pendingExecution') || 'null');
+      const resultLive = document.getElementById('res-live');
+      const resultEdge = document.getElementById('res-edge');
+      const runButton = [...document.querySelectorAll('button')].find((button) => button.textContent.trim() === 'Run Skill');
+      const runSkill = async () => {
+        if (!pending?.decision) {
+          document.getElementById('res-edge-title').textContent = 'Sesión no disponible';
+          document.getElementById('res-edge-desc').textContent = 'Vuelve al espacio de trabajo y crea una tarea real.';
+          resultLive.classList.add('hidden'); resultEdge.classList.remove('hidden');
+          return;
+        }
+        runButton.disabled = true;
+        runButton.textContent = 'Evaluando…';
+        resultLive.classList.add('hidden'); resultEdge.classList.remove('hidden');
+        document.getElementById('res-edge-title').textContent = 'Gateway SOVIAK evaluando';
+        document.getElementById('res-edge-desc').textContent = 'Aplicando contrato, permisos y auditoría…';
+        try {
+          const outcome = pending.execution?.result?.action?.decision?.outcome
+            || (pending.decision.decision === 'PERMITIR' ? 'ALLOW' : pending.decision.decision === 'REVISAR' ? 'REVIEW' : 'DENY');
+          const badge = resultLive.querySelector('.rounded-full');
+          badge.textContent = outcome === 'REVIEW' ? 'Revisión requerida' : outcome === 'DENY' ? 'Bloqueada' : 'Permitida';
+          badge.className = `rounded-full px-2.5 py-0.5 text-label-sm ${outcome === 'ALLOW' ? 'bg-allow-surface border border-allow-border text-allow-text' : outcome === 'REVIEW' ? 'bg-review-surface border border-review-border text-review-text' : 'bg-deny-surface border border-deny-border text-deny-text'}`;
+          resultLive.querySelector('.text-title-sm').textContent = `Decisión: ${pending.decision.decision}`;
+          const workflowId = pending.execution?.workflow_id;
+          const reason = pending.decision.reason || 'Decisión registrada por el gateway.';
+          resultLive.querySelector('p.text-body-sm')?.replaceChildren(document.createTextNode(workflowId ? `${reason} Flujo: ${workflowId}` : reason));
+          resultEdge.classList.add('hidden'); resultLive.classList.remove('hidden');
+          localStorage.removeItem('soviak.pendingExecution');
+        } catch (error) {
+          document.getElementById('res-edge-title').textContent = 'Ejecución no completada';
+          document.getElementById('res-edge-desc').textContent = error.message;
+        } finally { runButton.disabled = false; runButton.textContent = 'Run Skill'; }
+      };
+      runButton?.addEventListener('click', runSkill);
+
+      const attachButton = [...document.querySelectorAll('button')].find((button) => button.textContent.includes('Attach packing slip'));
+      const fileInput = document.createElement('input');
+      fileInput.type = 'file'; fileInput.accept = '.pdf,.csv'; fileInput.hidden = true;
+      document.body.appendChild(fileInput);
+      attachButton?.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files?.[0] && attachButton) attachButton.lastElementChild.textContent = fileInput.files[0].name;
+      });
+
+      const copyButton = [...document.querySelectorAll('button')].find((button) => button.textContent.trim() === 'Copy Summary');
+      copyButton?.addEventListener('click', async () => {
+        const summary = resultLive.innerText;
+        await navigator.clipboard?.writeText(summary);
+        copyButton.textContent = 'Copied';
+        setTimeout(() => { copyButton.textContent = 'Copy Summary'; }, 1500);
+      });
+      const exportButton = [...document.querySelectorAll('button')].find((button) => button.textContent.trim() === 'Export CSV');
+      exportButton?.addEventListener('click', () => {
+        const csv = `resultado,${JSON.stringify(resultLive.innerText)}\n`;
+        const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+        const link = document.createElement('a'); link.href = url; link.download = 'soviak-resultados.csv'; link.click();
+        URL.revokeObjectURL(url);
+      });
+
       document.querySelectorAll('.step-btn').forEach((b) => {
         b.addEventListener('click', () => window.goToStep(Number(b.dataset.step)));
       });

@@ -128,7 +128,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1.5 text-text-secondary hover:text-on-surface">
+        <button id="global-search-btn" type="button" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1.5 text-text-secondary hover:text-on-surface">
           <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span data-design-text-token="body-sm" class="font-body text-body-sm">Search skills or tasks...</span>
           <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
@@ -180,7 +180,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex items-center gap-2">
               <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border-subtle hover:border-border px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface">
                 <i data-lucide="paperclip" class="w-3.5 h-3.5" aria-hidden="true"></i>
-                <span>Attach file (PDF, CSV)</span>
+                <span>Adjuntar archivo (PDF, CSV)</span>
               </button>
               <button type="button" title="Voice input coming soon" class="inline-flex items-center gap-1.5 rounded-full bg-background border border-border-subtle px-2.5 py-1 text-label-sm text-text-secondary">
                 <i data-lucide="mic" class="w-3.5 h-3.5" aria-hidden="true"></i>
@@ -377,11 +377,82 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         window.lucide.createIcons();
       }
 
+      const input = document.getElementById('emp-ai-input');
+      const form = document.getElementById('emp-ai-form');
+      document.getElementById('global-search-btn')?.addEventListener('click', () => {
+        if (window.parent.soviakNavigate) window.parent.soviakNavigate('employee-skills');
+      });
+      const attach = form?.querySelector('button[type="button"]');
+      const fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.accept = '.pdf,.csv,application/pdf,text/csv';
+      fileInput.hidden = true;
+      form?.appendChild(fileInput);
+      attach?.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files?.[0]) {
+          input.value = `${input.value} Archivo adjunto: ${fileInput.files[0].name}`.trim();
+          input.focus();
+        }
+      });
+
+      const startExecution = async (objective) => {
+        const remove = /elimina|borra|borrar|eliminar/i.test(objective);
+        const update = /aumenta|actualiza|modifica|cambia|incrementa|reduce/i.test(objective);
+        const tool = remove ? 'delete_record' : update ? 'update_inventory' : 'read_inventory';
+        const operation = remove ? 'delete' : update ? 'update' : 'read';
+        const publishedSessionId = localStorage.getItem('soviak.publishedSessionId');
+        const endpoint = publishedSessionId
+          ? `/api/skill-studio/sessions/${encodeURIComponent(publishedSessionId)}/execute`
+          : '/api/evaluate';
+        const response = await fetch(endpoint, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(publishedSessionId
+            ? { tool, operation, arguments: { objective } }
+            : { tool, arguments: { objective } })
+        });
+        const execution = await response.json();
+        if (!response.ok) throw new Error(execution.detail || 'No se pudo evaluar la tarea');
+        const action = execution.result?.action;
+        const outcome = action?.decision?.outcome;
+        const decision = outcome
+          ? { decision: outcome === 'ALLOW' ? 'PERMITIR' : outcome === 'REVIEW' ? 'REVISAR' : 'BLOQUEAR', reason: action.decision.explanation }
+          : execution;
+        localStorage.setItem('soviak.pendingExecution', JSON.stringify({ objective, decision, execution }));
+        if (window.parent.soviakNavigate) window.parent.soviakNavigate('employee-execution');
+      };
+
+      form?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const objective = input.value.trim();
+        if (!objective) { input.focus(); return; }
+        const submit = form.querySelector('button[type="submit"]');
+        submit.disabled = true;
+        submit.textContent = 'Procesando…';
+        try { await startExecution(objective); }
+        catch (error) { submit.disabled = false; submit.textContent = 'Iniciar'; alert(error.message); }
+      });
+
       document.querySelectorAll('.quick-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           document.getElementById('emp-ai-input').value = btn.textContent.trim();
           document.getElementById('emp-ai-input').focus();
+          if (btn.textContent.includes('Request') || btn.textContent.includes('Solicitar')) return;
+          try { await startExecution(btn.textContent.trim()); }
+          catch (error) { alert(error.message); }
         });
+      });
+
+      document.querySelectorAll('article button:not(.fav-btn)').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const objective = btn.closest('article')?.querySelector('h3')?.textContent?.trim();
+          if (!objective) return;
+          try { await startExecution(objective); } catch (error) { alert(error.message); }
+        });
+      });
+
+      document.querySelectorAll('button').forEach((btn) => {
+        if (btn.textContent.trim() === 'Upload Document') btn.addEventListener('click', () => fileInput.click());
       });
 
       document.querySelectorAll('.fav-btn').forEach((btn) => {
