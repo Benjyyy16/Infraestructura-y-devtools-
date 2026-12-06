@@ -1,0 +1,651 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Admin Skill Requests</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Odoo-Inspired Horizontal Application Shell (Skills Application) -->
+    <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../launcher/AdminLauncher.html" title="Open Application Launcher" aria-label="Open Application Launcher" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
+          <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+        </a>
+        <a href="../launcher/AdminLauncher.html" class="flex items-center gap-2 shrink-0">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA5MiIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJzb3ZpYWsgaWNvbiI+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC41IDM0LjVWMjQuNWMwLTExIDguOC0xOS41IDE5LjUtMTkuNXMxOS41IDguNSAxOS41IDE5LjV2MTBINjJjNS44IDAgMTAuNSA0LjcgMTAuNSAxMC41djI1YzAgNi42LTUuNCAxMi0xMiAxMmgtNDFjLTYuNiAwLTEyLTUuNC0xMi0xMlY0NWMwLTUuOCA0LjctMTAuNSAxMC41LTEwLjVoMi41Wm05LjUtMTB2MTBoMjB2LTEwYzAtNS41LTQuNS0xMC0xMC0xMHMtMTAgNC41LTEwIDEwWk00MCA0MmMtNC44IDAtOC4yIDEuOC05LjIgNi44TDI5LjUgNTNoMjFsLTEuMy00LjJjLTEtNS00LjQtNi44LTkuMi02LjhaTTIxIDU1aDM4djIuOEgyMVY1NVptNi4yIDUuMmMtMi4yIDAtNCAxLjgtNCA0djEuNWMwIDMuMiAyLjYgNS44IDUuOCA1LjhoMi42YzIuNiAwIDQuOC0xLjcgNS41LTQuMWg1LjhjLjcgMi40IDIuOSA0LjEgNS41IDQuMUg1MWMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=" alt="soviak" class="w-5 h-5 shrink-0">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">Skills</span>
+        </a>
+        <span class="hidden md:inline-block h-4 w-px bg-border-subtle shrink-0" aria-hidden="true"></span>
+        <nav aria-label="Application contextual navigation" class="hidden md:flex items-center gap-1 overflow-x-auto">
+          <a href="../skills-library/SkillsLibrary.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Library</span></a>
+          <a href="../skill-studio/SkillStudio.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Studio</span></a>
+          <a href="../skill-detail/SkillDetail.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Homologation</span></a>
+          <a href="#requests" class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Skill Requests</span></a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" class="hidden xl:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface">
+          <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Search...</span>
+          <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
+        </button>
+        <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Meridian Financial</span>
+        </button>
+        <div role="group" aria-label="Environment selector" class="hidden sm:inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5 shrink-0">
+          <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-on-surface">
+            <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">PROD</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">SANDBOX</span>
+          </button>
+        </div>
+        <a href="../approvals/Approvals.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
+          <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
+        </a>
+        <a href="../settings/Settings.html" title="Elena Vance — Principal AI SecOps" class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">EV</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Admin Skill Requests Content -->
+    <main class="flex-1 px-4 py-5 lg:px-6 flex flex-col gap-4 max-w-[1440px] w-full mx-auto">
+
+      <!-- Page Header -->
+      <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">Skill Requests</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-0.5">Triage employee automation needs, reuse canonical skills, and prepare draft specifications for Skill Studio.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div role="tablist" aria-label="Admin skill request views" class="inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5">
+            <button type="button" data-atab="queue" class="atab-btn rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-md text-on-surface whitespace-nowrap">Request Queue</button>
+            <button type="button" data-atab="opportunity" class="atab-btn rounded-full px-3 py-1 text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Business Opportunity</button>
+          </div>
+          <div role="group" aria-label="Queue layout" class="inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5">
+            <button type="button" id="admin-list-btn" class="rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-sm text-on-surface whitespace-nowrap">List</button>
+            <button type="button" id="admin-kanban-btn" class="rounded-full px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Kanban</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters + State Preview Bar -->
+      <section class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 border-b border-border-subtle pb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+            <input type="search" placeholder="Filter by title, requester, skill..." aria-label="Filter requests" class="bg-surface border border-border-subtle rounded-full pl-8 pr-3 py-1 text-body-sm text-on-surface placeholder:text-text-secondary focus:border-accent focus:ring-0">
+          </div>
+          <select aria-label="Department filter" class="bg-surface border border-border-subtle rounded-full px-3 py-1 text-label-sm text-on-surface focus:border-accent focus:ring-0">
+            <option>All Departments</option>
+            <option>Operations</option>
+            <option>Finance</option>
+            <option>Procurement</option>
+            <option>Human Resources</option>
+          </select>
+          <select aria-label="Status filter" class="bg-surface border border-border-subtle rounded-full px-3 py-1 text-label-sm text-on-surface focus:border-accent focus:ring-0">
+            <option>All Statuses</option>
+            <option>Submitted</option>
+            <option>Under Review</option>
+            <option>Existing Skill Recommended</option>
+            <option>Approved for Development</option>
+            <option>In Development</option>
+            <option>Declined</option>
+          </select>
+          <select aria-label="Priority filter" class="bg-surface border border-border-subtle rounded-full px-3 py-1 text-label-sm text-on-surface focus:border-accent focus:ring-0">
+            <option>All Priorities</option>
+            <option>P1 — High</option>
+            <option>P2 — Medium</option>
+            <option>P3 — Low</option>
+          </select>
+        </div>
+
+        <div role="group" aria-label="Admin state preview" class="inline-flex flex-wrap items-center rounded-full bg-surface border border-border-subtle p-0.5 self-start xl:self-auto">
+          <button type="button" data-astate="live" class="astate-btn rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-label-sm text-on-surface whitespace-nowrap">Live</button>
+          <button type="button" data-astate="empty" class="astate-btn rounded-full px-2 py-0.5 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Empty</button>
+          <button type="button" data-astate="loading" class="astate-btn rounded-full px-2 py-0.5 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Loading</button>
+          <button type="button" data-astate="duplicate" class="astate-btn rounded-full px-2 py-0.5 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Duplicate</button>
+          <button type="button" data-astate="missing" class="astate-btn rounded-full px-2 py-0.5 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Missing Info</button>
+          <button type="button" data-astate="declined" class="astate-btn rounded-full px-2 py-0.5 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Declined</button>
+          <button type="button" data-astate="error" class="astate-btn rounded-full px-2 py-0.5 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Error</button>
+        </div>
+      </section>
+
+      <!-- Admin State Banners -->
+      <div id="admin-banner-error" class="hidden rounded-md bg-deny-surface border border-deny-border px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="alert-circle" class="w-4 h-4 text-deny-text shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-sm text-on-surface">Action failed: unable to update request status. No governance state was modified.</span>
+        </div>
+        <button type="button" onclick="setAdminState(&#39;live&#39;)" class="rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface whitespace-nowrap">Dismiss</button>
+      </div>
+
+      <!-- TAB 1: REQUEST QUEUE (TABLE/KANBAN + INSPECTOR) -->
+      <section id="apanel-queue" class="apanel grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+        <!-- Left: Request List or Kanban (7 cols) -->
+        <div class="xl:col-span-7 flex flex-col gap-3">
+
+          <!-- LIST VIEW -->
+          <div id="admin-list-view" class="bg-surface border border-border-subtle rounded-md overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border-subtle bg-surface-elevated/50 text-label-sm text-text-secondary whitespace-nowrap">
+                    <th class="px-3.5 py-2.5">Request</th>
+                    <th class="px-2.5 py-2.5">Dept</th>
+                    <th class="px-2.5 py-2.5">Similar</th>
+                    <th class="px-2.5 py-2.5">Est. Saving</th>
+                    <th class="px-2.5 py-2.5">Priority</th>
+                    <th class="px-2.5 py-2.5">Assignee</th>
+                    <th class="px-3 py-2.5">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border-subtle text-body-sm">
+                  <tr onclick="selectAdminReq(0)" class="cursor-pointer bg-surface-elevated/40 hover:bg-surface-elevated/70">
+                    <td class="px-3.5 py-3">
+                      <div class="flex items-center gap-2">
+                        <span class="font-mono text-mono-sm text-text-secondary whitespace-nowrap shrink-0">REQ-1048</span>
+                        <span class="font-title text-title-sm text-on-surface">Freight Invoice vs PO Check</span>
+                      </div>
+                      <p class="text-label-sm text-text-secondary mt-0.5">Elena R. • SAP S/4HANA • Match: Invoice Reconciliation</p>
+                    </td>
+                    <td class="px-2.5 py-3 text-text-secondary whitespace-nowrap">Operations</td>
+                    <td class="px-2.5 py-3 font-mono text-mono-sm text-accent tabular-nums whitespace-nowrap">3</td>
+                    <td class="px-2.5 py-3 text-text-secondary tabular-nums whitespace-nowrap">~3h/wk (Est.)</td>
+                    <td class="px-2.5 py-3 whitespace-nowrap"><span class="font-mono text-mono-sm text-review-text">P1</span></td>
+                    <td class="px-2.5 py-3 text-text-secondary whitespace-nowrap">M. Chen</td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center rounded-full bg-review-surface border border-review-border px-2 py-0.5 text-label-sm text-review-text">Under Review</span></td>
+                  </tr>
+                  <tr onclick="selectAdminReq(1)" class="cursor-pointer hover:bg-surface-elevated/50">
+                    <td class="px-3.5 py-3">
+                      <div class="flex items-center gap-2">
+                        <span class="font-mono text-mono-sm text-text-secondary whitespace-nowrap shrink-0">REQ-1045</span>
+                        <span class="font-title text-title-sm text-on-surface">Vendor Tax ID Verification</span>
+                      </div>
+                      <p class="text-label-sm text-text-secondary mt-0.5">Elena R. • NetSuite • Match: Supplier Validation</p>
+                    </td>
+                    <td class="px-2.5 py-3 text-text-secondary whitespace-nowrap">Finance</td>
+                    <td class="px-2.5 py-3 font-mono text-mono-sm text-text-secondary tabular-nums whitespace-nowrap">1</td>
+                    <td class="px-2.5 py-3 text-text-secondary tabular-nums whitespace-nowrap">~1h/wk (Est.)</td>
+                    <td class="px-2.5 py-3 whitespace-nowrap"><span class="font-mono text-mono-sm text-text-secondary">P2</span></td>
+                    <td class="px-2.5 py-3 text-text-secondary whitespace-nowrap">S. Patel</td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center rounded-full bg-primary-container border border-accent/40 px-2 py-0.5 text-label-sm text-on-primary-container">Skill Recommended</span></td>
+                  </tr>
+                  <tr onclick="selectAdminReq(2)" class="cursor-pointer hover:bg-surface-elevated/50">
+                    <td class="px-3.5 py-3">
+                      <div class="flex items-center gap-2">
+                        <span class="font-mono text-mono-sm text-text-secondary whitespace-nowrap shrink-0">REQ-1039</span>
+                        <span class="font-title text-title-sm text-on-surface">EU Customs HS Code Lookup</span>
+                      </div>
+                      <p class="text-label-sm text-text-secondary mt-0.5">D. Kowalski • SAP S/4HANA • New capability</p>
+                    </td>
+                    <td class="px-2.5 py-3 text-text-secondary whitespace-nowrap">Operations</td>
+                    <td class="px-2.5 py-3 font-mono text-mono-sm text-accent tabular-nums whitespace-nowrap">4</td>
+                    <td class="px-2.5 py-3 text-text-secondary tabular-nums whitespace-nowrap">~5h/wk (Est.)</td>
+                    <td class="px-2.5 py-3 whitespace-nowrap"><span class="font-mono text-mono-sm text-review-text">P1</span></td>
+                    <td class="px-2.5 py-3 text-text-secondary whitespace-nowrap">M. Chen</td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-label-sm text-on-surface">In Development</span></td>
+                  </tr>
+                  <tr onclick="selectAdminReq(3)" class="cursor-pointer hover:bg-surface-elevated/50">
+                    <td class="px-3.5 py-3">
+                      <div class="flex items-center gap-2">
+                        <span class="font-mono text-mono-sm text-text-secondary">REQ-1034</span>
+                        <span class="font-title text-title-sm text-on-surface">Auto-Approve Petty Cash Receipts</span>
+                      </div>
+                      <p class="text-label-sm text-text-secondary mt-0.5">L. Gomez • Workday • Policy conflict</p>
+                    </td>
+                    <td class="px-2.5 py-3 text-text-secondary whitespace-nowrap">Finance</td>
+                    <td class="px-2.5 py-3 font-mono text-mono-sm text-text-secondary tabular-nums whitespace-nowrap">0</td>
+                    <td class="px-2.5 py-3 text-text-secondary tabular-nums whitespace-nowrap">~2h/wk (Est.)</td>
+                    <td class="px-2.5 py-3 whitespace-nowrap"><span class="font-mono text-mono-sm text-text-secondary">P3</span></td>
+                    <td class="px-2.5 py-3 text-text-secondary whitespace-nowrap">E. Vance</td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center rounded-full bg-deny-surface border border-deny-border px-2 py-0.5 text-label-sm text-deny-text">Declined</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- KANBAN VIEW -->
+          <div id="admin-kanban-view" class="hidden grid grid-cols-1 md:grid-cols-3 gap-3 items-start">
+            <div class="bg-surface border border-border-subtle rounded-md p-3 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface">Submitted / Review</span>
+                <span class="font-mono text-mono-sm text-text-secondary tabular-nums">1</span>
+              </div>
+              <button type="button" onclick="selectAdminReq(0)" class="text-left rounded-DEFAULT bg-background border border-border-subtle hover:border-accent p-3 flex flex-col gap-1.5">
+                <span class="font-mono text-mono-sm text-text-secondary">REQ-1048 • P1</span>
+                <span class="font-title text-title-sm text-on-surface">Freight Invoice vs PO Check</span>
+                <span class="text-label-sm text-text-secondary">Operations • 3 similar</span>
+              </button>
+            </div>
+            <div class="bg-surface border border-border-subtle rounded-md p-3 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface">Skill Recommended</span>
+                <span class="font-mono text-mono-sm text-accent tabular-nums">1</span>
+              </div>
+              <button type="button" onclick="selectAdminReq(1)" class="text-left rounded-DEFAULT bg-background border border-border-subtle hover:border-accent p-3 flex flex-col gap-1.5">
+                <span class="font-mono text-mono-sm text-text-secondary">REQ-1045 • P2</span>
+                <span class="font-title text-title-sm text-on-surface">Vendor Tax ID Verification</span>
+                <span class="text-label-sm text-text-secondary">Finance • Supplier Validation</span>
+              </button>
+            </div>
+            <div class="bg-surface border border-border-subtle rounded-md p-3 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface">In Development</span>
+                <span class="font-mono text-mono-sm text-allow-text tabular-nums">1</span>
+              </div>
+              <button type="button" onclick="selectAdminReq(2)" class="text-left rounded-DEFAULT bg-background border border-border-subtle hover:border-accent p-3 flex flex-col gap-1.5">
+                <span class="font-mono text-mono-sm text-text-secondary">REQ-1039 • P1</span>
+                <span class="font-title text-title-sm text-on-surface">EU Customs HS Code Lookup</span>
+                <span class="text-label-sm text-text-secondary">Operations • M. Chen</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="font-body text-label-sm text-text-secondary">Illustrative queue data. Similarity counts and time-saving figures reflect employee estimates until verified in production.</p>
+        </div>
+
+        <!-- Right: Request Review Workspace Inspector (5 cols) -->
+        <aside aria-label="Request review inspector" class="xl:col-span-5 bg-surface border border-border-subtle rounded-md p-4 lg:p-5 flex flex-col gap-4">
+          <div class="flex items-start justify-between gap-2 border-b border-border-subtle pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="adm-id" class="font-mono text-mono-sm text-text-secondary">REQ-1048</span>
+                <span id="adm-status" class="inline-flex items-center rounded-full bg-review-surface border border-review-border px-2 py-0.5 text-label-sm text-review-text">Under Review</span>
+              </div>
+              <h2 id="adm-title" class="font-headline text-headline-md text-on-surface mt-1">Freight Invoice vs PO Check</h2>
+              <p id="adm-meta" class="font-body text-body-sm text-text-secondary mt-0.5">Requested by Elena Rostova (Operations) • Assigned: M. Chen</p>
+            </div>
+          </div>
+
+          <!-- Original Requirement -->
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Original business requirement</span>
+            <p id="adm-req" class="rounded-DEFAULT bg-background border border-border-subtle p-3 font-body text-body-sm text-text-secondary">Compare 30–40 weekly carrier PDF invoices against SAP S/4HANA purchase orders and flag weight or fuel surcharge variances above 2% before payment approval.</p>
+          </div>
+
+          <!-- Supporting Docs & Systems -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-3 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-text-secondary">Supporting documents</span>
+              <span class="font-mono text-mono-sm text-on-surface truncate">Freight_Check_Template.xlsx</span>
+              <span class="font-mono text-mono-sm text-on-surface truncate">Weekly_SOP_Notes.pdf</span>
+            </div>
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-3 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-text-secondary">Required business systems</span>
+              <div class="flex flex-wrap gap-1">
+                <span class="rounded bg-surface-elevated border border-border-subtle px-1.5 py-0.5 font-mono text-label-sm text-on-surface">SAP S/4HANA</span>
+                <span class="rounded bg-surface-elevated border border-border-subtle px-1.5 py-0.5 font-mono text-label-sm text-on-surface">M365 Mail</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Canonical Skills & Reusable Modules -->
+          <div class="rounded-DEFAULT bg-background border border-border-subtle p-3 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-text-secondary">Existing canonical skills &amp; reusable modules</span>
+              <span class="font-mono text-label-sm text-accent">3 similar requests</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="rounded-full bg-primary-container border border-accent/30 px-2.5 py-0.5 text-label-sm text-on-primary-container">skill.invoice-reconcile v2.1</span>
+              <span class="rounded-full bg-surface-elevated border border-border-subtle px-2.5 py-0.5 font-mono text-label-sm text-on-surface">mod.sap-po-read</span>
+              <span class="rounded-full bg-surface-elevated border border-border-subtle px-2.5 py-0.5 font-mono text-label-sm text-on-surface">mod.pdf-line-parser</span>
+            </div>
+          </div>
+
+          <!-- Governance & Impact -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-3 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-text-secondary">Governance requirements</span>
+              <span class="font-body text-body-sm text-on-surface">Read-only SAP PO scope; human sign-off on payment hold</span>
+            </div>
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-3 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-text-secondary">Estimated impact (Employee)</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums">~3 hrs/week • Weekly</span>
+              <span class="text-label-sm text-text-secondary">Unverified estimate</span>
+            </div>
+          </div>
+
+          <!-- Contextual State Note (for Duplicate / Missing Info / Declined) -->
+          <div id="adm-state-note" class="hidden rounded-DEFAULT bg-review-surface border border-review-border p-3 text-body-sm text-on-surface"></div>
+
+          <!-- Admin Actions -->
+          <div class="flex flex-col gap-2 border-t border-border-subtle pt-3">
+            <div class="flex flex-wrap gap-2">
+              <a href="../skill-studio/SkillStudio.html" class="inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-3.5 py-1.5 text-label-sm hover:bg-accent hover:text-on-accent whitespace-nowrap">
+                <i data-lucide="code-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Open in Skill Studio</span>
+              </a>
+              <button type="button" class="rounded-full bg-allow-surface border border-allow-border px-3 py-1.5 text-label-sm text-allow-text hover:opacity-90 whitespace-nowrap">Approve for Development</button>
+              <button type="button" class="rounded-full bg-surface-elevated border border-border px-3 py-1.5 text-label-sm text-on-surface hover:border-accent whitespace-nowrap">Recommend Existing Skill</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="rounded-full bg-surface-elevated border border-border px-3 py-1.5 text-label-sm text-on-surface hover:border-accent whitespace-nowrap">Request More Information</button>
+              <button type="button" class="rounded-full bg-surface-elevated border border-border px-3 py-1.5 text-label-sm text-on-surface hover:border-accent whitespace-nowrap">Group Similar Requests</button>
+              <button type="button" class="rounded-full bg-deny-surface border border-deny-border px-3 py-1.5 text-label-sm text-deny-text hover:opacity-90 whitespace-nowrap">Decline Request</button>
+            </div>
+            <p class="text-label-sm text-text-secondary">Opening in Skill Studio prepares a draft specification only—it does not publish or authorize a skill.</p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- TAB 2: BUSINESS OPPORTUNITY -->
+      <section id="apanel-opportunity" class="apanel hidden flex flex-col gap-4">
+        <div class="rounded-md bg-surface border border-border-subtle px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <p class="font-body text-body-sm text-on-surface">Consolidates recurring employee requests to guide skill reuse and engineering prioritization.</p>
+          <span class="rounded-full bg-surface-elevated border border-border-subtle px-2.5 py-0.5 text-label-sm text-text-secondary whitespace-nowrap">Employee Estimates vs. Verified Metrics</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <article class="bg-surface border border-border-subtle rounded-md p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-text-secondary">Top Requested Capability</span>
+              <span class="font-mono text-mono-sm text-accent tabular-nums">7 requests</span>
+            </div>
+            <h3 class="font-title text-title-sm text-on-surface">PDF-to-ERP Line Reconciliation</h3>
+            <p class="font-body text-body-sm text-text-secondary">Repeated manual spreadsheet checks across Operations &amp; Finance.</p>
+            <div class="border-t border-border-subtle pt-2.5 flex items-center justify-between text-label-sm">
+              <span class="text-text-secondary">Employee estimate: ~14h/wk</span>
+              <span class="text-allow-text">High reuse potential</span>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border-subtle rounded-md p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-text-secondary">Department Automation Need</span>
+              <span class="font-mono text-mono-sm text-review-text tabular-nums">Operations</span>
+            </div>
+            <h3 class="font-title text-title-sm text-on-surface">Customs &amp; Carrier Compliance</h3>
+            <p class="font-body text-body-sm text-text-secondary">HS code lookups and manifest validation before EU dispatch.</p>
+            <div class="border-t border-border-subtle pt-2.5 flex items-center justify-between text-label-sm">
+              <span class="text-text-secondary">Employee estimate: ~9h/wk</span>
+              <span class="text-text-secondary">Verified: Pending pilot</span>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border-subtle rounded-md p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-text-secondary">Verified Operational Reuse</span>
+              <span class="font-mono text-mono-sm text-allow-text tabular-nums">42% deflected</span>
+            </div>
+            <h3 class="font-title text-title-sm text-on-surface">Existing Canonical Skills</h3>
+            <p class="font-body text-body-sm text-text-secondary">Requests resolved by recommending Supplier Validation &amp; Inventory Assistant.</p>
+            <div class="border-t border-border-subtle pt-2.5 flex items-center justify-between text-label-sm">
+              <span class="text-allow-text">Verified metric (30d)</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums">5 / 12 requests</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- EMPTY / LOADING PANELS -->
+      <section id="apanel-empty" class="hidden bg-surface border border-border-subtle rounded-md p-10 text-center flex flex-col items-center gap-3">
+        <i data-lucide="inbox" class="w-6 h-6 text-text-secondary" aria-hidden="true"></i>
+        <h2 class="font-title text-title-sm text-on-surface">No skill requests match these filters</h2>
+        <p class="font-body text-body-sm text-text-secondary">Clear active department or status filters to inspect incoming employee requests.</p>
+        <button type="button" onclick="setAdminState(&#39;live&#39;)" class="rounded-full bg-surface-elevated border border-border px-4 py-1.5 text-label-md text-on-surface">Reset Filters</button>
+      </section>
+
+      <section id="apanel-loading" class="hidden bg-surface border border-border-subtle rounded-md p-6 flex flex-col gap-3">
+        <div class="h-5 w-52 rounded bg-surface-elevated"></div>
+        <div class="h-12 w-full rounded bg-surface-elevated"></div>
+        <div class="h-12 w-full rounded bg-surface-elevated"></div>
+        <div class="h-12 w-full rounded bg-surface-elevated"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const adminReqs = [
+      {
+        id: "REQ-1048",
+        title: "Freight Invoice vs PO Check",
+        status: "Under Review",
+        statusClass: "bg-review-surface border-review-border text-review-text",
+        meta: "Requested by Elena Rostova (Operations) • Assigned: M. Chen",
+        req: "Compare 30–40 weekly carrier PDF invoices against SAP S/4HANA purchase orders and flag weight or fuel surcharge variances above 2% before payment approval."
+      },
+      {
+        id: "REQ-1045",
+        title: "Vendor Tax ID Verification",
+        status: "Skill Recommended",
+        statusClass: "bg-primary-container border-accent/40 text-on-primary-container",
+        meta: "Requested by Elena Rostova (Finance) • Assigned: S. Patel",
+        req: "Validate new EU and US supplier VAT/EIN numbers against ERP vendor master records before onboarding."
+      },
+      {
+        id: "REQ-1039",
+        title: "EU Customs HS Code Lookup",
+        status: "In Development",
+        statusClass: "bg-surface-elevated border-border text-on-surface",
+        meta: "Requested by D. Kowalski (Operations) • Assigned: M. Chen",
+        req: "Suggest harmonized tariff codes for outbound hardware shipments based on product BOM descriptions."
+      },
+      {
+        id: "REQ-1034",
+        title: "Auto-Approve Petty Cash Receipts",
+        status: "Declined",
+        statusClass: "bg-deny-surface border-deny-border text-deny-text",
+        meta: "Requested by L. Gomez (Finance) • Reviewed by E. Vance",
+        req: "Automatically approve petty cash reimbursements under $150 without manager review."
+      }
+    ];
+
+    function selectAdminReq(idx) {
+      const r = adminReqs[idx];
+      document.getElementById('adm-id').textContent = r.id;
+      const badge = document.getElementById('adm-status');
+      badge.textContent = r.status;
+      badge.className = 'inline-flex items-center rounded-full border px-2 py-0.5 text-label-sm ' + r.statusClass;
+      document.getElementById('adm-title').textContent = r.title;
+      document.getElementById('adm-meta').textContent = r.meta;
+      document.getElementById('adm-req').textContent = r.req;
+    }
+
+    let adminTab = 'queue';
+    function switchAdminTab(tab) {
+      adminTab = tab;
+      document.querySelectorAll('.atab-btn').forEach(btn => {
+        const active = btn.dataset.atab === tab;
+        btn.className = active
+          ? 'atab-btn rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-md text-on-surface whitespace-nowrap'
+          : 'atab-btn rounded-full px-3 py-1 text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap';
+      });
+      document.getElementById('apanel-queue').classList.toggle('hidden', tab !== 'queue');
+      document.getElementById('apanel-opportunity').classList.toggle('hidden', tab !== 'opportunity');
+      document.getElementById('apanel-empty').classList.add('hidden');
+      document.getElementById('apanel-loading').classList.add('hidden');
+    }
+
+    document.querySelectorAll('.atab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setAdminState('live');
+        switchAdminTab(btn.dataset.atab);
+      });
+    });
+
+    const listBtn = document.getElementById('admin-list-btn');
+    const kanbanBtn = document.getElementById('admin-kanban-btn');
+    listBtn.addEventListener('click', () => {
+      listBtn.className = 'rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-sm text-on-surface whitespace-nowrap';
+      kanbanBtn.className = 'rounded-full px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap';
+      document.getElementById('admin-list-view').classList.remove('hidden');
+      document.getElementById('admin-kanban-view').classList.add('hidden');
+    });
+    kanbanBtn.addEventListener('click', () => {
+      kanbanBtn.className = 'rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-sm text-on-surface whitespace-nowrap';
+      listBtn.className = 'rounded-full px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap';
+      document.getElementById('admin-kanban-view').classList.remove('hidden');
+      document.getElementById('admin-list-view').classList.add('hidden');
+    });
+
+    function setAdminState(state) {
+      document.querySelectorAll('.astate-btn').forEach(btn => {
+        const active = btn.dataset.astate === state;
+        btn.className = active
+          ? 'astate-btn rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-label-sm text-on-surface whitespace-nowrap'
+          : 'astate-btn rounded-full px-2 py-0.5 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap';
+      });
+
+      document.getElementById('admin-banner-error').classList.toggle('hidden', state !== 'error');
+      const note = document.getElementById('adm-state-note');
+
+      if (state === 'empty') {
+        document.getElementById('apanel-queue').classList.add('hidden');
+        document.getElementById('apanel-opportunity').classList.add('hidden');
+        document.getElementById('apanel-loading').classList.add('hidden');
+        document.getElementById('apanel-empty').classList.remove('hidden');
+        return;
+      }
+      if (state === 'loading') {
+        document.getElementById('apanel-queue').classList.add('hidden');
+        document.getElementById('apanel-opportunity').classList.add('hidden');
+        document.getElementById('apanel-empty').classList.add('hidden');
+        document.getElementById('apanel-loading').classList.remove('hidden');
+        return;
+      }
+
+      switchAdminTab(adminTab);
+      if (state === 'duplicate') {
+        selectAdminReq(0);
+        note.textContent = 'Duplicate group candidate: 3 related Operations requests share SAP S/4HANA invoice tolerance checks. Use "Group Similar Requests" to consolidate.';
+        note.classList.remove('hidden');
+      } else if (state === 'missing') {
+        selectAdminReq(0);
+        note.textContent = 'Missing information: Awaiting sample fuel surcharge tolerances from Elena Rostova before engineering scoping.';
+        note.classList.remove('hidden');
+      } else if (state === 'declined') {
+        selectAdminReq(3);
+        note.textContent = 'Declined: Violates Finance Governance Policy POL-FIN-04 (automated cash disbursement approval prohibited).';
+        note.classList.remove('hidden');
+      } else {
+        note.classList.add('hidden');
+      }
+    }
+
+    document.querySelectorAll('.astate-btn').forEach(btn => {
+      btn.addEventListener('click', () => setAdminState(btn.dataset.astate));
+    });
+  </script>
+
+
+</body></html>

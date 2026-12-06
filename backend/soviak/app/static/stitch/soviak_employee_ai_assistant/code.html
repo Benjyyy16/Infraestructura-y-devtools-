@@ -1,0 +1,395 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Employee AI Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Odoo-Inspired Top Navigation Bar (No Permanent Global Sidebar) -->
+    <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../launcher/EmployeeLauncher.html" title="Open Application Launcher" aria-label="Open Application Launcher" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
+          <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+        </a>
+        <a href="../employee-home/EmployeeHome.html" class="flex items-center gap-2 shrink-0">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA5MiIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJzb3ZpYWsgaWNvbiI+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC41IDM0LjVWMjQuNWMwLTExIDguOC0xOS41IDE5LjUtMTkuNXMxOS41IDguNSAxOS41IDE5LjV2MTBINjJjNS44IDAgMTAuNSA0LjcgMTAuNSAxMC41djI1YzAgNi42LTUuNCAxMi0xMiAxMmgtNDFjLTYuNiAwLTEyLTUuNC0xMi0xMlY0NWMwLTUuOCA0LjctMTAuNSAxMC41LTEwLjVoMi41Wm05LjUtMTB2MTBoMjB2LTEwYzAtNS41LTQuNS0xMC0xMC0xMHMtMTAgNC41LTEwIDEwWk00MCA0MmMtNC44IDAtOC4yIDEuOC05LjIgNi44TDI5LjUgNTNoMjFsLTEuMy00LjJjLTEtNS00LjQtNi44LTkuMi02LjhaTTIxIDU1aDM4djIuOEgyMVY1NVptNi4yIDUuMmMtMi4yIDAtNCAxLjgtNCA0djEuNWMwIDMuMiAyLjYgNS44IDUuOCA1LjhoMi42YzIuNiAwIDQuOC0xLjcgNS41LTQuMWg1LjhjLjcgMi40IDIuOSA0LjEgNS41IDQuMUg1MWMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=" alt="soviak" class="w-5 h-5 shrink-0">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">AI Assistant</span>
+        </a>
+        <span class="hidden md:inline-block h-4 w-px bg-border-subtle shrink-0" aria-hidden="true"></span>
+        <nav aria-label="Employee contextual navigation" class="hidden md:flex items-center gap-1">
+          <a href="../employee-home/EmployeeHome.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Home</span></a>
+          <a href="#assistant" class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">AI Assistant</span></a>
+          <a href="../employee-home/EmployeeHome.html#explore" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Explore Skills</span></a>
+          <a href="../employee-home/EmployeeHome.html#tasks" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">My Tasks</span></a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Meridian Financial</span>
+        </button>
+        <a href="#notifications" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
+          <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
+        </a>
+        <a href="#profile" title="Elena — Operations" class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">E</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Assistant Workspace (Collapsible History Panel + Main Conversation) -->
+    <div class="flex-1 flex min-w-0">
+
+      <!-- Collapsible Conversation History Panel -->
+      <aside id="history-panel" aria-label="Conversation history" class="hidden md:flex w-64 bg-surface border-r border-border-subtle flex-col justify-between p-3 gap-3 shrink-0">
+        <div class="flex flex-col gap-3">
+          <button id="btn-new-chat" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-3.5 py-2 text-label-md hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span>New conversation</span>
+          </button>
+
+          <div class="relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+            <input type="search" placeholder="Search conversations..." aria-label="Search conversations" class="w-full bg-background border border-border-subtle rounded-full pl-8 pr-3 py-1.5 text-body-sm text-on-surface placeholder:text-text-secondary focus:border-accent focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider px-2 pt-1">Pinned</span>
+            <button type="button" class="w-full text-left px-2.5 py-2 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface flex items-center gap-2">
+              <i data-lucide="pin" class="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">EU-02 Stock &amp; Reorder</span>
+            </button>
+            <button type="button" class="w-full text-left px-2.5 py-2 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 flex items-center gap-2">
+              <i data-lucide="pin" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Q4 Supplier Compliance</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider px-2 pt-2">Recent</span>
+            <button type="button" class="w-full text-left px-2.5 py-1.5 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 truncate text-body-sm">Apex Freight W-9 Check</button>
+            <button type="button" class="w-full text-left px-2.5 py-1.5 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 truncate text-body-sm">Nordic Logistics Update</button>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-border-subtle px-2 text-label-sm text-text-secondary">
+          <span>Protected by company guidelines</span>
+        </div>
+      </aside>
+
+      <!-- Main Conversation Column -->
+      <main class="flex-1 min-w-0 flex flex-col justify-between">
+
+        <!-- Sub-Header: History Toggle + State Preview Switcher -->
+        <div class="px-4 lg:px-8 py-2.5 border-b border-border-subtle flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button id="toggle-history" type="button" aria-label="Toggle conversation history" class="inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-border px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface">
+              <i data-lucide="panel-left" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>History</span>
+            </button>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">EU-02 Stock &amp; Reorder</span>
+          </div>
+
+          <!-- Operational State Preview Switcher -->
+          <div role="group" aria-label="Assistant state preview" class="inline-flex flex-wrap items-center rounded-full bg-surface border border-border-subtle p-0.5">
+            <button type="button" data-astate="live" class="astate-btn rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Live</span></button>
+            <button type="button" data-astate="first" class="astate-btn rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">First Chat</span></button>
+            <button type="button" data-astate="loading" class="astate-btn rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Loading</span></button>
+            <button type="button" data-astate="missing" class="astate-btn rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Missing Info</span></button>
+            <button type="button" data-astate="approval" class="astate-btn rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Approval</span></button>
+            <button type="button" data-astate="blocked" class="astate-btn rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Blocked</span></button>
+            <button type="button" data-astate="failed" class="astate-btn rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Failed</span></button>
+          </div>
+        </div>
+
+        <!-- Conversation Scroll Area -->
+        <div class="flex-1 px-4 lg:px-8 py-6 max-w-3xl w-full mx-auto flex flex-col gap-6">
+
+          <!-- LIVE CONVERSATION STREAM -->
+          <div id="asst-live-stream" class="flex flex-col gap-6">
+
+            <!-- User Prompt -->
+            <div class="self-end max-w-xl rounded-lg bg-surface-elevated border border-border px-4 py-2.5">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Check current stock for SKU-4091 in Warehouse EU-02 and increase it by 1,200 units.</p>
+            </div>
+
+            <!-- Intelligent Skill Discovery + Business Progress -->
+            <div class="flex flex-col gap-4">
+              <div class="bg-surface border border-border-subtle rounded-md p-4 flex flex-col gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Check Warehouse Stock</span>
+                    <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text text-label-sm">Company-Approved</span>
+                  </div>
+                  <button type="button" class="text-label-sm text-accent hover:underline">Choose another skill</button>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Checks live inventory levels and reorder thresholds for Warehouse EU-02. Required info: Warehouse code &amp; SKU.</p>
+
+                <!-- Understandable Business Progress Stages -->
+                <div class="flex flex-wrap items-center gap-1.5 pt-1 text-label-sm">
+                  <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text">1. Understanding request</span>
+                  <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text">2. Preparing task</span>
+                  <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text">3. Checking permissions</span>
+                  <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text">4. Processing</span>
+                  <span class="rounded-full bg-primary-container border border-accent/40 px-2 py-0.5 text-on-primary-container">5. Completed</span>
+                </div>
+              </div>
+
+              <!-- Specialized Business Result: Inventory Information -->
+              <div class="bg-surface border border-border-subtle rounded-md p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Inventory Summary — Warehouse EU-02</h2>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" class="rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-sm text-on-surface hover:border-accent">Copy</button>
+                    <button type="button" class="rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-sm text-on-surface hover:border-accent">Export CSV</button>
+                  </div>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-border-subtle text-label-sm text-text-secondary whitespace-nowrap">
+                        <th class="py-2 pr-3">Item</th>
+                        <th class="py-2 px-3">Warehouse</th>
+                        <th class="py-2 px-3">On Hand</th>
+                        <th class="py-2 px-3">Reorder Point</th>
+                        <th class="py-2 pl-3">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody class="text-body-sm">
+                      <tr>
+                        <td class="py-2.5 pr-3 text-on-surface">SKU-4091 (Industrial Valve)</td>
+                        <td class="py-2.5 px-3 text-text-secondary">EU-02</td>
+                        <td class="py-2.5 px-3 text-on-surface tabular-nums">1,420 units</td>
+                        <td class="py-2.5 px-3 text-text-secondary tabular-nums">800 units</td>
+                        <td class="py-2.5 pl-3"><span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text text-label-sm">Healthy</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Safe Alternatives + Approval Experience (Plain Business Language) -->
+              <div class="bg-surface border border-review-border rounded-md p-4 flex flex-col gap-3">
+                <div class="flex items-start gap-2.5">
+                  <i data-lucide="shield-alert" class="w-4 h-4 text-review-text shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <div>
+                    <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">This action requires approval from your organization.</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-1">You cannot modify inventory directly, but you can review current stock levels above or request authorization for a +1,200 unit adjustment.</p>
+                  </div>
+                </div>
+                <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-label-sm">
+                  <div><span class="text-text-secondary">Requested action</span><p class="text-on-surface mt-0.5">Add 1,200 units (EU-02)</p></div>
+                  <div><span class="text-text-secondary">Reason</span><p class="text-on-surface mt-0.5">Changes over 500 units need sign-off</p></div>
+                  <div><span class="text-text-secondary">Approver</span><p class="text-on-surface mt-0.5">Marcus Chen (Operations)</p></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" class="rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md hover:bg-accent hover:text-on-accent">Request approval</button>
+                  <a href="../employee-home/EmployeeHome.html#tasks" class="rounded-full bg-surface-elevated border border-border px-4 py-1.5 text-label-md text-on-surface hover:border-accent">Track request</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- EDGE STATE PANEL -->
+          <div id="asst-state-panel" class="hidden bg-surface border border-border-subtle rounded-md p-8 flex flex-col items-center justify-center text-center gap-3 min-h-[260px]">
+            <h2 id="asst-state-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Start a conversation</h2>
+            <p id="asst-state-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary max-w-md">Ask a question or describe a business task below.</p>
+            <button type="button" onclick="setAsstState(&#39;live&#39;)" class="rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md">Return to Live View</button>
+          </div>
+
+        </div>
+
+        <!-- Refined Floating Input Composer -->
+        <div class="px-4 lg:px-8 pb-5 pt-2 max-w-3xl w-full mx-auto">
+          <form id="asst-composer" class="bg-surface border border-border rounded-lg p-3 flex flex-col gap-2.5 focus-within:border-accent transition-colors duration-state-change">
+            <textarea rows="2" placeholder="What would you like to accomplish?" aria-label="What would you like to accomplish?" class="w-full bg-transparent border-0 resize-none text-body-md text-on-surface placeholder:text-text-secondary focus:ring-0 p-0"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border-subtle">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" title="Attach file" aria-label="Attach file" class="inline-flex items-center gap-1 rounded-full bg-surface-elevated border border-border-subtle hover:border-border px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface">
+                  <i data-lucide="paperclip" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Attach</span>
+                </button>
+                <button type="button" title="Voice input coming soon" aria-label="Voice input coming soon" class="inline-flex items-center gap-1 rounded-full bg-background border border-border-subtle px-2.5 py-1 text-label-sm text-text-secondary">
+                  <i data-lucide="mic" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Voice (Soon)</span>
+                </button>
+                <select aria-label="Skill selector" class="bg-surface-elevated border border-border-subtle rounded-full px-2.5 py-1 text-label-sm text-on-surface focus:border-accent focus:ring-0">
+                  <option>Auto-select approved skill</option>
+                  <option>Check Warehouse Stock</option>
+                  <option>Validate a Supplier</option>
+                  <option>Draft Supplier Summary</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="btn-stop" type="button" class="hidden rounded-full bg-deny-surface border border-deny-border px-3 py-1.5 text-label-sm text-deny-text">Stop</button>
+                <button type="submit" class="inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md hover:bg-accent hover:text-on-accent">
+                  <span>Send</span>
+                  <i data-lucide="arrow-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      document.getElementById('toggle-history').addEventListener('click', () => {
+        document.getElementById('history-panel').classList.toggle('hidden');
+      });
+
+      const astateMeta = {
+        first: { title: 'Start your first conversation', desc: 'Describe any everyday task below. SOVIAK will match your request with a company-approved skill.' },
+        loading: { title: 'Preparing your task...', desc: 'Understanding your request and checking team permissions.' },
+        missing: { title: 'A quick detail is needed', desc: 'Which warehouse would you like to check? Please provide a warehouse name or code (for example, EU-02).' },
+        approval: { title: 'Waiting for manager approval', desc: 'Your request has been sent to Marcus Chen. You can continue working on other tasks while waiting.' },
+        blocked: { title: 'Action not permitted', desc: 'You cannot modify inventory directly, but you can review current stock levels or request authorization.' },
+        failed: { title: 'Unable to complete task', desc: 'The connected inventory service did not respond in time. Please try again in a moment.' }
+      };
+
+      window.setAsstState = function (st) {
+        document.querySelectorAll('.astate-btn').forEach((b) => {
+          const on = b.dataset.astate === st;
+          b.className = on
+            ? 'astate-btn rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-on-surface whitespace-nowrap'
+            : 'astate-btn rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface whitespace-nowrap';
+        });
+        const live = document.getElementById('asst-live-stream');
+        const panel = document.getElementById('asst-state-panel');
+        if (st === 'live') {
+          panel.classList.add('hidden');
+          live.classList.remove('hidden');
+        } else {
+          live.classList.add('hidden');
+          panel.classList.remove('hidden');
+          document.getElementById('asst-state-title').textContent = astateMeta[st].title;
+          document.getElementById('asst-state-desc').textContent = astateMeta[st].desc;
+        }
+      };
+
+      document.querySelectorAll('.astate-btn').forEach((b) => {
+        b.addEventListener('click', () => window.setAsstState(b.dataset.astate));
+      });
+    })();
+  </script>
+
+
+</body></html>

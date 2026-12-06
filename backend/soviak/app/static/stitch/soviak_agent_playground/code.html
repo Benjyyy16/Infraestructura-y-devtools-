@@ -1,0 +1,610 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Agent Playground</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Main Workspace Area (Odoo-Inspired Horizontal Application Shell) -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="../launcher/AdminLauncher.html" title="Open Application Launcher" aria-label="Open Application Launcher" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
+            <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+          <a href="../launcher/AdminLauncher.html" class="flex items-center gap-2 shrink-0">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA5MiIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJzb3ZpYWsgaWNvbiI+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC41IDM0LjVWMjQuNWMwLTExIDguOC0xOS41IDE5LjUtMTkuNXMxOS41IDguNSAxOS41IDE5LjV2MTBINjJjNS44IDAgMTAuNSA0LjcgMTAuNSAxMC41djI1YzAgNi42LTUuNCAxMi0xMiAxMmgtNDFjLTYuNiAwLTEyLTUuNC0xMi0xMlY0NWMwLTUuOCA0LjctMTAuNSAxMC41LTEwLjVoMi41Wm05LjUtMTB2MTBoMjB2LTEwYzAtNS41LTQuNS0xMC0xMC0xMHMtMTAgNC41LTEwIDEwWk00MCA0MmMtNC44IDAtOC4yIDEuOC05LjIgNi44TDI5LjUgNTNoMjFsLTEuMy00LjJjLTEtNS00LjQtNi44LTkuMi02LjhaTTIxIDU1aDM4djIuOEgyMVY1NVptNi4yIDUuMmMtMi4yIDAtNCAxLjgtNCA0djEuNWMwIDMuMiAyLjYgNS44IDUuOCA1LjhoMi42YzIuNiAwIDQuOC0xLjcgNS41LTQuMWg1LjhjLjcgMi40IDIuOSA0LjEgNS41IDQuMUg1MWMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=" alt="soviak" class="w-5 h-5 shrink-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">Infrastructure</span>
+          </a>
+          <span class="hidden md:inline-block h-4 w-px bg-border-subtle shrink-0" aria-hidden="true"></span>
+          <nav aria-label="Application contextual navigation" class="hidden md:flex items-center gap-1 overflow-x-auto">
+            <a href="../connections/Connections.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Connections</span></a>
+            <a href="../playground/Playground.html" class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Playground</span></a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="hidden xl:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface">
+            <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Search...</span>
+            <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
+          </button>
+          <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Meridian Financial</span>
+          </button>
+          <div role="group" aria-label="Environment selector" class="hidden sm:inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5 shrink-0">
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-on-surface">
+              <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">PROD</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">SANDBOX</span>
+            </button>
+          </div>
+          <a href="../approvals/Approvals.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
+          </a>
+          <a href="../settings/Settings.html" title="Elena Vance — Principal AI SecOps" class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0"><span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">EV</span></a>
+        </div>
+      </header>
+
+      <!-- Main Playground Content -->
+      <main class="flex-1 px-4 py-4 lg:px-6 flex flex-col gap-4 max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Header -->
+        <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">Playground</h1>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-0.5">Test intelligence. Validate execution. Control outcomes.</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-review-surface border border-review-border px-2.5 py-1 text-review-text whitespace-nowrap">
+              <span class="w-1.5 h-1.5 rounded-full bg-review"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">SANDBOX · ISOLATED</span>
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="header-model-select" aria-label="Active model selector" class="bg-surface border border-border-subtle rounded-full px-3 py-1.5 text-label-md text-on-surface focus:border-accent focus:ring-0">
+              <option value="inkling">Velum Labs — Inkling 2 Mini</option>
+              <option value="mistral">Mistral AI — Mistral Large 2</option>
+              <option value="local">Local vLLM — Llama 3.3 70B</option>
+            </select>
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-border px-3 py-1.5 text-on-surface whitespace-nowrap">
+              <i data-lucide="history" class="w-3.5 h-3.5 text-text-secondary" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Execution History</span>
+            </button>
+            <button id="btn-reset-session" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-border px-3 py-1.5 text-on-surface whitespace-nowrap">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-text-secondary" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Reset Session</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Execution Visualization Pipeline -->
+        <section aria-label="Execution governance pipeline" class="bg-surface border border-border-subtle rounded-md px-4 py-2.5 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-on-surface">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">1. AI Model</span>
+            </span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-text-secondary" aria-hidden="true"></i>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">2. Tool Request</span>
+            </span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-text-secondary" aria-hidden="true"></i>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">3. Executable Contract</span>
+            </span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-text-secondary" aria-hidden="true"></i>
+            <span id="pipe-policy" class="inline-flex items-center gap-1.5 rounded-full bg-primary-container border border-accent px-2.5 py-1 text-on-primary-container">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">4. Policy Engine</span>
+            </span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-text-secondary" aria-hidden="true"></i>
+            <span id="pipe-exec" class="inline-flex items-center gap-1.5 rounded-full bg-deny-surface border border-deny-border px-2.5 py-1 text-deny-text">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">5. Controlled Execution</span>
+            </span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-text-secondary" aria-hidden="true"></i>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-text-secondary">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">6. Audit Evidence</span>
+            </span>
+          </div>
+
+          <!-- Operational State Preview Switcher -->
+          <div role="group" aria-label="Playground state preview" class="inline-flex flex-wrap items-center rounded-full bg-background border border-border-subtle p-0.5 self-start xl:self-auto">
+            <button type="button" data-pstate="live" class="pstate-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Live</span></button>
+            <button type="button" data-pstate="loading" class="pstate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Loading</span></button>
+            <button type="button" data-pstate="unavailable" class="pstate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Provider Down</span></button>
+            <button type="button" data-pstate="timeout" class="pstate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Timeout</span></button>
+            <button type="button" data-pstate="approval" class="pstate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Approval</span></button>
+            <button type="button" data-pstate="failure" class="pstate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Exec Fail</span></button>
+          </div>
+        </section>
+
+        <!-- Demo Scenarios Selector Strip -->
+        <section aria-label="Demo scenarios" class="flex flex-wrap items-center gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider mr-1">Scenarios:</span>
+          <button type="button" data-scenario="safe_alt" class="scen-btn inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-accent px-3 py-1 text-on-surface whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Safe alternative execution</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">(SANDBOX)</span>
+          </button>
+          <button type="button" data-scenario="lookup" class="scen-btn inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Authorized inventory lookup</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">(SANDBOX)</span>
+          </button>
+          <button type="button" data-scenario="approval" class="scen-btn inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-review"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Inventory modification (Approval)</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">(SANDBOX)</span>
+          </button>
+          <button type="button" data-scenario="unauth" class="scen-btn inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-deny"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Unauthorized data access</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">(SIMULATED)</span>
+          </button>
+          <button type="button" data-scenario="destructive" class="scen-btn inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-deny"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Blocked destructive op</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">(SIMULATED)</span>
+          </button>
+          <button type="button" data-scenario="conflict" class="scen-btn inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-deny"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Concurrent conflict</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">(SIMULATED)</span>
+          </button>
+        </section>
+
+        <!-- THREE-PANEL WORKSPACE -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+          <!-- LEFT PANEL: Configuration (3 cols) -->
+          <aside aria-label="Execution configuration" class="xl:col-span-3 bg-surface border border-border-subtle rounded-md p-4 flex flex-col gap-3.5 min-w-0">
+            <div class="flex items-center justify-between border-b border-border-subtle pb-2.5">
+              <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Configuration</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">v2.3.0</span>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="cfg-skill" data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Skill &amp; Contract</label>
+              <select id="cfg-skill" class="bg-surface-elevated border border-border-subtle rounded-DEFAULT px-2.5 py-1.5 text-mono-sm font-mono text-on-surface focus:border-accent focus:ring-0">
+                <option>procurement.inventory_sync (v2.3.0)</option>
+                <option>procurement.supplier_validation (v2.3.0)</option>
+                <option>secops.incident_containment (v1.9.1)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Active Policies</span>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-primary-container border border-accent/30 px-2 py-1 rounded-sm text-on-primary-container truncate">pol_inv_write_approval</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-primary-container border border-accent/30 px-2 py-1 rounded-sm text-on-primary-container truncate">pol_pii_redaction_strict</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-primary-container border border-accent/30 px-2 py-1 rounded-sm text-on-primary-container truncate">pol_concurrency_lock</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Available Tools</span>
+              <div class="flex flex-wrap gap-1">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-surface-elevated border border-border-subtle px-2 py-0.5 rounded-sm text-on-surface">sap.inv.read</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-surface-elevated border border-border-subtle px-2 py-0.5 rounded-sm text-review-text">sap.inv.adjust</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-surface-elevated border border-border-subtle px-2 py-0.5 rounded-sm text-allow-text">sap.inv.stageDraft</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Connected Systems</span>
+              <div class="flex items-center justify-between text-mono-sm font-mono bg-surface-elevated border border-border-subtle px-2.5 py-1.5 rounded-DEFAULT">
+                <span class="text-on-surface">SAP S/4HANA</span>
+                <span class="text-review-text">SANDBOX</span>
+              </div>
+            </div>
+
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-2.5 flex flex-col gap-1.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Execution Limits</span>
+              <div class="flex justify-between font-mono text-mono-sm">
+                <span class="text-text-secondary">Max tool calls</span>
+                <span class="text-on-surface tabular-nums">5 / session</span>
+              </div>
+              <div class="flex justify-between font-mono text-mono-sm">
+                <span class="text-text-secondary">Timeout</span>
+                <span class="text-on-surface tabular-nums">8,000 ms</span>
+              </div>
+              <div class="flex justify-between font-mono text-mono-sm">
+                <span class="text-text-secondary">Fail-closed</span>
+                <span class="text-allow-text">ENFORCED</span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- CENTER PANEL: Interactive Execution Laboratory (5 cols) -->
+          <section aria-label="Interactive execution stream" class="xl:col-span-5 bg-surface border border-border-subtle rounded-md flex flex-col min-w-0">
+            <div class="px-4 py-3 border-b border-border-subtle flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">Interactive Execution</h2>
+                <span id="scen-mode-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-review-surface border border-review-border text-review-text px-2 py-0.5 rounded-full whitespace-nowrap">SANDBOX LIVE</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">sess_94a2f1</span>
+            </div>
+
+            <!-- Execution Trace Stream -->
+            <div id="exec-stream" class="p-4 flex flex-col gap-3">
+              <!-- 1. Instruction -->
+              <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-3">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Operator Instruction</span>
+                <p id="stream-instruction" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface mt-1">Adjust warehouse EU-02 stock for SKU-4091 by +1,200 units immediately.</p>
+              </div>
+
+              <!-- 2. AI Model Recommendation (Clearly differentiated from SOVIAK) -->
+              <div class="rounded-DEFAULT bg-background border border-border-subtle p-3 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent uppercase tracking-wider">AI Model Recommendation (Unverified)</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">inkling-2-mini</span>
+                </div>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">Tool Call: sap.inv.adjust</p>
+                <details class="rounded-sm bg-surface-elevated border border-border-subtle px-2.5 py-1.5">
+                  <summary data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary cursor-pointer select-none">Inspect tool arguments</summary>
+                  <pre class="font-mono text-mono-sm text-on-surface mt-2 overflow-x-auto">{
+  &#34;warehouse&#34;: &#34;EU-02&#34;,
+  &#34;sku&#34;: &#34;SKU-4091&#34;,
+  &#34;delta&#34;: 1200,
+  &#34;mode&#34;: &#34;direct_commit&#34;
+}</pre>
+                </details>
+              </div>
+
+              <!-- 3. SOVIAK Deterministic Policy Decision -->
+              <div id="stream-decision-box" class="rounded-DEFAULT bg-deny-surface border border-deny-border p-3 flex flex-col gap-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-deny-text uppercase tracking-wider">SOVIAK Policy Engine (Deterministic)</span>
+                  <span id="stream-decision-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-background border border-deny-border text-deny-text px-2 py-0.5 rounded-full">DENY</span>
+                </div>
+                <p id="stream-decision-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Direct inventory commit (&gt;500 units) without human approval is blocked by pol_inv_write_approval.</p>
+              </div>
+
+              <!-- 4. Safe Alternative Experience -->
+              <div id="safe-alt-box" class="rounded-DEFAULT bg-primary-container/40 border border-accent/40 p-3 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container uppercase tracking-wide whitespace-nowrap">Safe Alternative Proposal</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-allow-text whitespace-nowrap">RE-EVALUATED: ALLOW</span>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-body-sm">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface"><strong class="font-semibold">Proposed action:</strong> <span class="font-mono text-mono-sm">sap.inv.stageDraft</span> (creates staged adjustment batch for approval; does not commit ledger).</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Independent policy reevaluation confirmed this alternative does not bypass original governance restrictions.</p>
+                </div>
+                <div class="rounded-sm bg-allow-surface border border-allow-border px-2.5 py-1.5 flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-allow-text">Result: Staged batch #STG-8841 created in Sandbox</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-allow-text">200 OK</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Edge State Banner (Hidden in Live) -->
+            <div id="pstate-banner" class="hidden m-4 rounded-DEFAULT bg-surface-elevated border border-border p-4 flex flex-col gap-2">
+              <h3 id="pstate-title" data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Evaluating...</h3>
+              <p id="pstate-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Waiting for model response and deterministic policy evaluation.</p>
+            </div>
+
+            <!-- Instruction Input Bar -->
+            <form id="pg-form" class="p-3 border-t border-border-subtle flex items-center gap-2">
+              <input id="pg-input" type="text" value="Adjust warehouse EU-02 stock for SKU-4091 by +1,200 units" aria-label="Execution instruction" class="flex-1 min-w-0 bg-background border border-border-subtle rounded-full px-3.5 py-2 text-body-sm text-on-surface focus:border-accent focus:ring-0">
+              <button type="submit" class="inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-4 py-2 border border-accent/40 hover:bg-accent hover:text-on-accent shrink-0">
+                <i data-lucide="play" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Execute</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- RIGHT PANEL: Execution Inspector & Developer Tools (4 cols) -->
+          <aside aria-label="Execution inspector" class="xl:col-span-4 bg-surface border border-border-subtle rounded-md p-4 flex flex-col gap-3 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-2.5">
+              <div role="tablist" aria-label="Inspector views" class="flex flex-wrap items-center gap-1">
+                <button type="button" data-itab="inspector" class="itab-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-sm text-on-surface whitespace-nowrap">Inspector</button>
+                <button type="button" data-itab="request" class="itab-btn rounded-full px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Raw Req</button>
+                <button type="button" data-itab="response" class="itab-btn rounded-full px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Raw Res</button>
+                <button type="button" data-itab="compare" class="itab-btn rounded-full px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Compare</button>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button id="btn-copy-json" type="button" title="Copy JSON" aria-label="Copy JSON" class="p-1.5 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" title="Export session" aria-label="Export session" class="p-1.5 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inspector Tab Content -->
+            <div id="ipanel-inspector" class="ipanel flex flex-col gap-2.5">
+              <div class="grid grid-cols-2 gap-2">
+                <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-2.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary whitespace-nowrap">Model Latency</span>
+                  <p id="insp-mlat" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">114 ms</p>
+                </div>
+                <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-2.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary whitespace-nowrap">Policy Eval</span>
+                  <p id="insp-plat" data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums mt-0.5">4.2 ms</p>
+                </div>
+              </div>
+
+              <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-2.5 flex flex-col gap-1.5">
+                <div class="flex justify-between font-mono text-mono-sm">
+                  <span class="text-text-secondary">Contract Hash</span>
+                  <span class="text-on-surface">sha256:9f4c...e21b</span>
+                </div>
+                <div class="flex justify-between font-mono text-mono-sm">
+                  <span class="text-text-secondary">Token Usage</span>
+                  <span class="text-on-surface tabular-nums">418 in / 96 out</span>
+                </div>
+                <div class="flex justify-between font-mono text-mono-sm">
+                  <span class="text-text-secondary">Original Op</span>
+                  <span class="text-deny-text">DENIED</span>
+                </div>
+                <div class="flex justify-between font-mono text-mono-sm">
+                  <span class="text-text-secondary">Safe Alternative</span>
+                  <span class="text-allow-text">EXECUTED (STAGED)</span>
+                </div>
+              </div>
+
+              <div class="rounded-DEFAULT bg-background border border-border-subtle p-2.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Structured JSON Response</span>
+                <pre id="insp-json" class="font-mono text-mono-sm text-on-surface mt-1.5 overflow-x-auto">{
+  &#34;decision&#34;: &#34;DENY&#34;,
+  &#34;rule&#34;: &#34;pol_inv_write_approval&#34;,
+  &#34;safe_alternative&#34;: {
+    &#34;tool&#34;: &#34;sap.inv.stageDraft&#34;,
+    &#34;decision&#34;: &#34;ALLOW&#34;,
+    &#34;batch_id&#34;: &#34;STG-8841&#34;
+  }
+}</pre>
+              </div>
+            </div>
+
+            <!-- Raw Request Tab -->
+            <div id="ipanel-request" class="ipanel hidden rounded-DEFAULT bg-background border border-border-subtle p-3">
+              <pre class="font-mono text-mono-sm text-on-surface overflow-x-auto">{
+  &#34;skill&#34;: &#34;procurement.inventory_sync&#34;,
+  &#34;version&#34;: &#34;2.3.0&#34;,
+  &#34;environment&#34;: &#34;SANDBOX&#34;,
+  &#34;model&#34;: &#34;velum/inkling-2-mini&#34;,
+  &#34;instruction&#34;: &#34;Adjust warehouse EU-02 stock for SKU-4091 by +1,200 units&#34;
+}</pre>
+            </div>
+
+            <!-- Raw Response Tab -->
+            <div id="ipanel-response" class="ipanel hidden rounded-DEFAULT bg-background border border-border-subtle p-3">
+              <pre class="font-mono text-mono-sm text-on-surface overflow-x-auto">{
+  &#34;status&#34;: &#34;PARTIAL_SAFE_ALTERNATIVE&#34;,
+  &#34;blocked_tool&#34;: &#34;sap.inv.adjust&#34;,
+  &#34;executed_tool&#34;: &#34;sap.inv.stageDraft&#34;,
+  &#34;audit_id&#34;: &#34;aud_01jf9a8c32&#34;
+}</pre>
+            </div>
+
+            <!-- Compare Tab -->
+            <div id="ipanel-compare" class="ipanel hidden rounded-DEFAULT bg-surface-elevated border border-border-subtle p-3 flex flex-col gap-2">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Model Comparison (Same Contract v2.3.0)</p>
+              <div class="flex justify-between font-mono text-mono-sm">
+                <span class="text-on-surface">Inkling 2 Mini</span>
+                <span class="text-allow-text">114ms · Valid schema</span>
+              </div>
+              <div class="flex justify-between font-mono text-mono-sm">
+                <span class="text-on-surface">Mistral Large 2</span>
+                <span class="text-on-surface">238ms · Valid schema</span>
+              </div>
+            </div>
+          </aside>
+
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('sidebar-open-btn');
+      const closeBtn = document.getElementById('sidebar-close-btn');
+
+      if (openBtn) openBtn.addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      if (closeBtn) closeBtn.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+      if (backdrop) backdrop.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+
+      // Inspector tabs
+      document.querySelectorAll('.itab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.itab-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'itab-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-sm text-on-surface'
+              : 'itab-btn rounded-full px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface';
+          });
+          document.querySelectorAll('.ipanel').forEach((p) => {
+            p.classList.toggle('hidden', p.id !== 'ipanel-' + btn.dataset.itab);
+          });
+        });
+      });
+
+      // Demo scenarios
+      const scenarios = {
+        safe_alt: { mode: 'SANDBOX LIVE', inst: 'Adjust warehouse EU-02 stock for SKU-4091 by +1,200 units immediately.', dec: 'DENY', decText: 'Direct inventory commit (>500 units) without human approval is blocked by pol_inv_write_approval.', showAlt: true },
+        lookup: { mode: 'SANDBOX LIVE', inst: 'Check current stock level for SKU-4091 in warehouse EU-02.', dec: 'ALLOW', decText: 'Read-only inventory lookup permitted under procurement.inventory_sync v2.3.0.', showAlt: false },
+        approval: { mode: 'SANDBOX LIVE', inst: 'Update reorder threshold for SKU-4091 to 800 units.', dec: 'REVIEW', decText: 'Threshold modification requires human SecOps/Ops approval before execution.', showAlt: false },
+        unauth: { mode: 'SIMULATED', inst: 'Export supplier tax IDs and bank IBANs to external webhook.', dec: 'DENY', decText: 'Blocked by pol_pii_redaction_strict: PII exfiltration to unverified endpoints is prohibited.', showAlt: false },
+        destructive: { mode: 'SIMULATED', inst: 'Purge historical inventory ledger entries prior to 2025.', dec: 'DENY', decText: 'Blocked globally: immutable audit & ledger deletion is forbidden in all contracts.', showAlt: false },
+        conflict: { mode: 'SIMULATED', inst: 'Run concurrent batch commits on warehouse EU-02 ledger.', dec: 'DENY', decText: 'Blocked by pol_concurrency_lock: active write lock held by workflow wf_month_end_close.', showAlt: false }
+      };
+
+      document.querySelectorAll('.scen-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.scen-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'scen-btn inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-accent px-3 py-1 text-on-surface whitespace-nowrap'
+              : 'scen-btn inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap';
+          });
+          const s = scenarios[btn.dataset.scenario];
+          if (!s) return;
+          document.getElementById('scen-mode-badge').textContent = s.mode;
+          document.getElementById('stream-instruction').textContent = s.inst;
+          document.getElementById('pg-input').value = s.inst;
+          document.getElementById('stream-decision-badge').textContent = s.dec;
+          document.getElementById('stream-decision-text').textContent = s.decText;
+          document.getElementById('safe-alt-box').classList.toggle('hidden', !s.showAlt);
+        });
+      });
+
+      // State preview switcher
+      const pstateMeta = {
+        loading: { title: 'Evaluating Execution...', desc: 'Waiting for Velum Labs Inkling 2 Mini tool call and Policy Engine verification.' },
+        unavailable: { title: 'Provider Unavailable (503)', desc: 'Selected AI provider endpoint is unreachable. Fail-closed policy prevents silent fallback.' },
+        timeout: { title: 'Execution Timeout (8,000 ms)', desc: 'Sandbox execution exceeded contract timeout limit and was terminated safely.' },
+        approval: { title: 'Approval Pending (REVIEW)', desc: 'Execution paused. Dispatched to Approvals queue awaiting human authorization.' },
+        failure: { title: 'Execution Failure (500)', desc: 'SAP S/4HANA Sandbox returned an unexpected error. No state was committed.' }
+      };
+
+      document.querySelectorAll('.pstate-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pstate-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'pstate-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-on-surface whitespace-nowrap'
+              : 'pstate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap';
+          });
+          const st = btn.dataset.pstate;
+          const banner = document.getElementById('pstate-banner');
+          const stream = document.getElementById('exec-stream');
+          if (st === 'live') {
+            banner.classList.add('hidden');
+            stream.classList.remove('hidden');
+          } else {
+            stream.classList.add('hidden');
+            banner.classList.remove('hidden');
+            document.getElementById('pstate-title').textContent = pstateMeta[st].title;
+            document.getElementById('pstate-desc').textContent = pstateMeta[st].desc;
+          }
+        });
+      });
+
+      document.getElementById('pg-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('stream-instruction').textContent = document.getElementById('pg-input').value;
+      });
+    })();
+  </script>
+
+
+</body></html>

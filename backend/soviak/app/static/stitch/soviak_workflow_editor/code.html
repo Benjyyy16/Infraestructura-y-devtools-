@@ -1,0 +1,529 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Workflow Editor</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .canvas-dot-grid {
+      background-image: radial-gradient(rgba(112, 132, 255, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Main Workspace Area (Odoo-Inspired Horizontal Application Shell) -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="../launcher/AdminLauncher.html" title="Open Application Launcher" aria-label="Open Application Launcher" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
+            <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+          <a href="../launcher/AdminLauncher.html" class="flex items-center gap-2 shrink-0">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA5MiIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJzb3ZpYWsgaWNvbiI+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC41IDM0LjVWMjQuNWMwLTExIDguOC0xOS41IDE5LjUtMTkuNXMxOS41IDguNSAxOS41IDE5LjV2MTBINjJjNS44IDAgMTAuNSA0LjcgMTAuNSAxMC41djI1YzAgNi42LTUuNCAxMi0xMiAxMmgtNDFjLTYuNiAwLTEyLTUuNC0xMi0xMlY0NWMwLTUuOCA0LjctMTAuNSAxMC41LTEwLjVoMi41Wm05LjUtMTB2MTBoMjB2LTEwYzAtNS41LTQuNS0xMC0xMC0xMHMtMTAgNC41LTEwIDEwWk00MCA0MmMtNC44IDAtOC4yIDEuOC05LjIgNi44TDI5LjUgNTNoMjFsLTEuMy00LjJjLTEtNS00LjQtNi44LTkuMi02LjhaTTIxIDU1aDM4djIuOEgyMVY1NVptNi4yIDUuMmMtMi4yIDAtNCAxLjgtNCA0djEuNWMwIDMuMiAyLjYgNS44IDUuOCA1LjhoMi42YzIuNiAwIDQuOC0xLjcgNS41LTQuMWg1LjhjLjcgMi40IDIuOSA0LjEgNS41IDQuMUg1MWMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=" alt="soviak" class="w-5 h-5 shrink-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">Workflows</span>
+          </a>
+          <span class="hidden md:inline-block h-4 w-px bg-border-subtle shrink-0" aria-hidden="true"></span>
+          <nav aria-label="Application contextual navigation" class="hidden md:flex items-center gap-1 overflow-x-auto">
+            <a href="../workflows/WorkflowsLibrary.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Library</span></a>
+            <a href="../workflow-editor/WorkflowEditor.html" class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Editor</span></a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="hidden xl:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface">
+            <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Search...</span>
+            <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
+          </button>
+          <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Meridian Financial</span>
+          </button>
+          <div role="group" aria-label="Environment selector" class="hidden sm:inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5 shrink-0">
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-on-surface">
+              <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">PROD</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">SANDBOX</span>
+            </button>
+          </div>
+          <a href="../approvals/Approvals.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
+          </a>
+          <a href="../settings/Settings.html" title="Elena Vance — Principal AI SecOps" class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0"><span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">EV</span></a>
+        </div>
+      </header>
+
+      <!-- Workflow Editor Top Toolbar -->
+      <section aria-label="Workflow Editor toolbar" class="border-b border-border-subtle bg-surface px-4 lg:px-6 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+          <a href="../workflows/WorkflowsLibrary.html" class="font-label text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Workflows</a>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-text-secondary shrink-0" aria-hidden="true"></i>
+          <h1 class="font-mono text-mono-md text-on-surface truncate">wf.finance.vendor_settlement</h1>
+          <select aria-label="Workflow version" class="rounded-full bg-surface-elevated border border-border px-2.5 py-1 font-mono text-mono-sm text-on-surface focus:border-accent focus:ring-1 focus:ring-accent">
+            <option value="v2.1.0-rc1">v2.1.0-rc1 (Draft)</option>
+            <option value="v2.0.0">v2.0.0 (Published)</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btn-save-draft" type="button" class="rounded-full bg-surface-elevated border border-border px-3 py-1.5 text-label-md text-on-surface hover:bg-surface-hover whitespace-nowrap">Save Draft</button>
+          <button id="btn-validate-wf" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-3 py-1.5 text-label-md text-on-surface hover:border-accent whitespace-nowrap">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-accent" aria-hidden="true"></i>
+            <span>Validate Workflow</span>
+          </button>
+          <button id="btn-test-wf" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-3 py-1.5 text-label-md text-on-surface hover:border-accent whitespace-nowrap">
+            <i data-lucide="play" class="w-3.5 h-3.5 text-allow-text" aria-hidden="true"></i>
+            <span>Test in Sandbox</span>
+          </button>
+          <button id="btn-publish-wf" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-3.5 py-1.5 text-label-md border border-accent/40 hover:bg-accent hover:text-on-accent whitespace-nowrap">
+            <i data-lucide="rocket" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Publish Workflow</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Three-Panel Orchestration Workspace -->
+      <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
+
+        <!-- LEFT PANEL — Module Library (3 cols) -->
+        <section aria-label="Module Library" class="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-border-subtle bg-surface p-4 flex flex-col gap-4 overflow-y-auto">
+          <div class="flex items-center justify-between pb-2 border-b border-border-subtle">
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider whitespace-nowrap">Module Library</span>
+            <span class="font-mono text-mono-sm text-accent">Draggable</span>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-sm text-text-secondary">Canonical Skills</span>
+            <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="font-mono text-mono-sm text-on-surface truncate">procurement.supplier_val</p>
+                <p class="font-label text-label-sm text-text-secondary">SAP S/4HANA · v2.3.0</p>
+              </div>
+              <span class="font-mono text-label-sm text-allow-text shrink-0">ALLOW</span>
+            </div>
+            <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="font-mono text-mono-sm text-on-surface truncate">fin.sap.post_ledger_entry</p>
+                <p class="font-label text-label-sm text-text-secondary">SAP S/4HANA · v1.8.0</p>
+              </div>
+              <span class="font-mono text-label-sm text-allow-text shrink-0">ALLOW</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 pt-2 border-t border-border-subtle">
+            <span class="font-label text-label-sm text-text-secondary">Homologated Skills</span>
+            <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="font-mono text-mono-sm text-on-surface truncate">teams.finops.notify_batch</p>
+                <p class="font-label text-label-sm text-text-secondary">MS Teams · v1.2.0</p>
+              </div>
+              <span class="font-mono text-label-sm text-accent shrink-0">HOMOL</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 pt-2 border-t border-border-subtle">
+            <span class="font-label text-label-sm text-text-secondary">Control &amp; Safety Gates</span>
+            <div class="rounded-DEFAULT bg-background border border-review-border/60 p-2.5 flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-on-surface">Approval Checkpoint</span>
+              <span class="font-mono text-label-sm text-review-text">REVIEW</span>
+            </div>
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-2.5 flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-on-surface">Conditional Branch</span>
+              <span class="font-mono text-label-sm text-accent">IF/ELSE</span>
+            </div>
+            <div class="rounded-DEFAULT bg-background border border-allow-border/50 p-2.5 flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-on-surface">Safe Alternative Module</span>
+              <span class="font-mono text-label-sm text-allow-text">FALLBACK</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- CENTER PANEL — Interactive Workflow Canvas (5 cols) -->
+        <section aria-label="Workflow Orchestration Canvas" class="lg:col-span-5 relative bg-background canvas-dot-grid p-4 flex flex-col justify-between gap-4 min-h-[680px]">
+
+          <!-- Canvas Top Status & State Switcher -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle px-3 py-1 font-mono text-mono-sm text-text-secondary">
+              <i data-lucide="database" class="w-3.5 h-3.5 text-accent" aria-hidden="true"></i>
+              <span>Shared Resource: SAP_LEDGER_WRITE_POOL (Cap: 1)</span>
+            </span>
+
+            <div role="group" aria-label="Canvas state preview" class="inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5">
+              <button type="button" data-cstate="live" class="cstate-btn rounded-full bg-surface-elevated border border-border px-2 py-0.5 font-mono text-label-sm text-on-surface">Live</button>
+              <button type="button" data-cstate="loading" class="cstate-btn rounded-full px-2 py-0.5 font-mono text-label-sm text-text-secondary">Load</button>
+              <button type="button" data-cstate="empty" class="cstate-btn rounded-full px-2 py-0.5 font-mono text-label-sm text-text-secondary">Empty</button>
+              <button type="button" data-cstate="error" class="cstate-btn rounded-full px-2 py-0.5 font-mono text-label-sm text-text-secondary">Fail</button>
+            </div>
+          </div>
+
+          <!-- Live Node Graph -->
+          <div id="canvas-live" class="flex-1 flex flex-col items-center justify-center gap-3 py-2">
+            <!-- Step 1 -->
+            <div class="w-full max-w-sm rounded-md bg-surface border border-border p-3 flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-accent uppercase">Step 1 · Sequential</span>
+                <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 font-mono text-label-sm text-allow-text">ALLOW</span>
+              </div>
+              <p class="font-mono text-mono-sm text-on-surface">procurement.supplier_validation</p>
+              <p class="font-mono text-label-sm text-text-secondary">SAP S/4HANA · v2.3.0</p>
+            </div>
+
+            <div class="h-4 w-px bg-accent/60" aria-hidden="true"></div>
+
+            <!-- Parallel Execution Block: Two Individually Authorized Skills -->
+            <div class="w-full rounded-md border border-review-border/60 bg-review-surface/15 p-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-review-text uppercase">Systemic Risk · Shared Resource Contention</span>
+                <span class="font-mono text-label-sm text-review-text">Serialized</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="rounded-DEFAULT bg-surface border border-allow-border/60 p-2.5 flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-label-sm text-allow-text">ALLOW (Active)</span>
+                    <span class="font-mono text-label-sm text-text-secondary">Slot 1/1</span>
+                  </div>
+                  <p class="font-mono text-mono-sm text-on-surface truncate">fin.sap.post_ledger</p>
+                  <p class="font-mono text-label-sm text-text-secondary">SAP S/4HANA · v1.8.0</p>
+                </div>
+
+                <div class="rounded-DEFAULT bg-surface border border-review-border p-2.5 flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-label-sm text-review-text">DEFERRED</span>
+                    <span class="font-mono text-label-sm text-review-text">Queued</span>
+                  </div>
+                  <p class="font-mono text-mono-sm text-on-surface truncate">fin.sap.reconcile_ap</p>
+                  <p class="font-mono text-label-sm text-text-secondary">SAP S/4HANA · v1.5.2</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="h-4 w-px bg-accent/60" aria-hidden="true"></div>
+
+            <!-- Conditional + Human Approval + Safe Alternative -->
+            <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="rounded-md bg-surface border border-review-border/60 p-3 flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-review-text uppercase">Approval Gate</span>
+                  <span class="font-mono text-label-sm text-review-text">REVIEW</span>
+                </div>
+                <p class="font-mono text-mono-sm text-on-surface">teams.finops.signoff</p>
+                <p class="font-mono text-label-sm text-text-secondary">MS Teams · v1.2.0</p>
+              </div>
+              <div class="rounded-md bg-surface border border-allow-border/50 p-3 flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-allow-text uppercase">Safe Alternative</span>
+                  <span class="font-mono text-label-sm text-allow-text">ALLOW</span>
+                </div>
+                <p class="font-mono text-mono-sm text-on-surface">slack.finops.hold_alert</p>
+                <p class="font-mono text-label-sm text-text-secondary">Slack Grid · v2.1.0</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="canvas-loading" class="hidden flex-1 flex items-center justify-center">
+            <div class="w-full max-w-sm h-48 rounded-md bg-surface-elevated animate-pulse"></div>
+          </div>
+          <div id="canvas-empty" class="hidden flex-1 flex flex-col items-center justify-center text-center gap-2">
+            <p class="font-title text-title-sm text-on-surface">Empty orchestration canvas</p>
+            <p class="font-body text-body-sm text-text-secondary">Select canonical or homologated modules from the left panel.</p>
+          </div>
+          <div id="canvas-error" class="hidden flex-1 flex flex-col items-center justify-center text-center gap-2">
+            <p class="font-title text-title-sm text-deny-text">Execution failure simulated on SAP_LEDGER_WRITE_POOL</p>
+            <p class="font-mono text-mono-sm text-text-secondary">Safe alternative path slack.finops.hold_alert triggered.</p>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-mono-sm text-allow-text bg-allow-surface border border-allow-border rounded-full px-2.5 py-0.5">0 Cycles · Acyclic</span>
+            <span class="font-mono text-mono-sm text-text-secondary">Zoom: 100%</span>
+          </div>
+        </section>
+
+        <!-- RIGHT PANEL — Governance Inspector, Systemic Risk & Validation (4 cols) -->
+        <section aria-label="Governance Inspector" class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-border-subtle bg-surface flex flex-col">
+
+          <div role="tablist" aria-label="Inspector tabs" class="px-4 pt-3 border-b border-border-subtle flex items-center gap-4 overflow-x-auto">
+            <button type="button" role="tab" aria-selected="true" data-tab="systemic" class="wf-tab pb-2.5 border-b-2 border-accent font-label text-label-md text-on-surface whitespace-nowrap">Systemic Risk</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="governance" class="wf-tab pb-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Contract &amp; Limits</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="validation" class="wf-tab pb-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Validation</button>
+          </div>
+
+          <!-- Tab 1: Systemic Risk Visualization (Default Active) -->
+          <div id="wtab-systemic" class="wf-panel p-4 flex flex-col gap-3.5 overflow-y-auto">
+            <div class="rounded-md bg-review-surface border border-review-border p-3 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-review-text uppercase">Systemic Risk Detected</span>
+                <span class="font-mono text-label-sm text-review-text">Conceptual Model</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface">
+                Two individually authorized (<span class="font-mono text-allow-text">ALLOW</span>) operations become unsafe when executed concurrently against <span class="font-mono text-accent">SAP_LEDGER_WRITE_POOL</span>.
+              </p>
+            </div>
+
+            <!-- Capacity & Sequential Resolution -->
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3.5 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-text-secondary uppercase">Reserved Execution Capacity</span>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">1 / 1 Slot Reserved</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-background overflow-hidden flex">
+                <div class="w-full bg-primary"></div>
+              </div>
+              <div class="flex flex-col gap-2 pt-1">
+                <div class="flex items-center justify-between rounded-DEFAULT bg-background border border-allow-border/50 px-2.5 py-2">
+                  <span class="font-mono text-mono-sm text-on-surface">1. fin.sap.post_ledger</span>
+                  <span class="font-mono text-label-sm text-allow-text">ALLOW · Running</span>
+                </div>
+                <div class="flex items-center justify-between rounded-DEFAULT bg-background border border-review-border px-2.5 py-2">
+                  <span class="font-mono text-mono-sm text-on-surface">2. fin.sap.reconcile_ap</span>
+                  <span class="font-mono text-label-sm text-review-text">DEFERRED · Next</span>
+                </div>
+              </div>
+              <p class="font-label text-label-sm text-text-secondary">
+                Safe sequential execution preserves business continuity without double-posting or ledger lockouts.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tab 2: Contract & Collective Limits -->
+          <div id="wtab-governance" class="wf-panel hidden p-4 flex flex-col gap-3 overflow-y-auto">
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-text-secondary uppercase">Collective Execution Limits</span>
+              <p class="font-mono text-mono-sm text-on-surface">Max concurrency: 1 on SAP_LEDGER_WRITE_POOL</p>
+              <p class="font-mono text-mono-sm text-on-surface">Aggregate timeout: 18s · Idempotency: batch_id</p>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-text-secondary uppercase">Failure Handling &amp; Alternatives</span>
+              <p class="font-body text-body-sm text-on-surface">On lock contention: defer secondary operation. On timeout: route to <span class="font-mono text-allow-text">slack.finops.hold_alert</span>.</p>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-text-secondary uppercase">Audit Requirements</span>
+              <p class="font-body text-body-sm text-text-secondary">Collective SHA-256 execution trace across all 4 modules.</p>
+            </div>
+          </div>
+
+          <!-- Tab 3: Validation Panel -->
+          <div id="wtab-validation" class="wf-panel hidden p-4 flex flex-col gap-2.5 overflow-y-auto">
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-2.5 flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface">Dependency integrity</span>
+              <span class="font-mono text-mono-sm text-allow-text">ALLOW</span>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-2.5 flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface">Circular dependency detection</span>
+              <span class="font-mono text-mono-sm text-allow-text">0 cycles</span>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-2.5 flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface">Policy consistency &amp; versions</span>
+              <span class="font-mono text-mono-sm text-allow-text">VERIFIED</span>
+            </div>
+            <div class="rounded-md bg-review-surface border border-review-border p-2.5 flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface">Resource conflicts</span>
+              <span class="font-mono text-mono-sm text-review-text">DEFERRED</span>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-2.5 flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface">Collective operational limits</span>
+              <span class="font-mono text-mono-sm text-allow-text">ENFORCED</span>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-2.5 flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface">Missing approvals</span>
+              <span class="font-mono text-mono-sm text-allow-text">0 missing</span>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Toast Feedback -->
+    <div id="toast-feedback" role="status" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-full bg-allow-surface border border-allow-border px-4 py-2.5 text-allow-text shadow-lg">
+      <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+      <span id="toast-message" class="font-label text-label-md">Action completed.</span>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const toggleSidebar = (open) => {
+        sidebar?.classList.toggle('-translate-x-full', !open);
+        backdrop?.classList.toggle('hidden', !open);
+      };
+      document.getElementById('sidebar-open-btn')?.addEventListener('click', () => toggleSidebar(true));
+      document.getElementById('sidebar-close-btn')?.addEventListener('click', () => toggleSidebar(false));
+      backdrop?.addEventListener('click', () => toggleSidebar(false));
+
+      const toast = document.getElementById('toast-feedback');
+      const toastMsg = document.getElementById('toast-message');
+      const showToast = (msg) => {
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('inline-flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('inline-flex');
+        }, 3000);
+      };
+
+      // Right panel tabs
+      const wfTabs = document.querySelectorAll('.wf-tab');
+      const wfPanels = document.querySelectorAll('.wf-panel');
+      const activateTab = (name) => {
+        wfTabs.forEach((t) => {
+          const active = t.getAttribute('data-tab') === name;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('border-accent', active);
+          t.classList.toggle('text-on-surface', active);
+          t.classList.toggle('border-transparent', !active);
+          t.classList.toggle('text-text-secondary', !active);
+        });
+        wfPanels.forEach((p) => p.classList.toggle('hidden', p.id !== `wtab-${name}`));
+      };
+      wfTabs.forEach((t) => t.addEventListener('click', () => activateTab(t.getAttribute('data-tab'))));
+
+      // Canvas state preview
+      const cBtns = document.querySelectorAll('.cstate-btn');
+      cBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          const s = b.getAttribute('data-cstate');
+          cBtns.forEach((x) => {
+            const active = x.getAttribute('data-cstate') === s;
+            x.classList.toggle('bg-surface-elevated', active);
+            x.classList.toggle('border', active);
+            x.classList.toggle('border-border', active);
+            x.classList.toggle('text-on-surface', active);
+            x.classList.toggle('text-text-secondary', !active);
+          });
+          document.getElementById('canvas-live').classList.toggle('hidden', s !== 'live');
+          document.getElementById('canvas-loading').classList.toggle('hidden', s !== 'loading');
+          document.getElementById('canvas-empty').classList.toggle('hidden', s !== 'empty');
+          document.getElementById('canvas-error').classList.toggle('hidden', s !== 'error');
+        });
+      });
+
+      document.getElementById('btn-save-draft')?.addEventListener('click', () => showToast('Workflow draft saved (illustrative).'));
+      document.getElementById('btn-validate-wf')?.addEventListener('click', () => {
+        activateTab('validation');
+        showToast('Validation complete: 1 deferred resource contention.');
+      });
+      document.getElementById('btn-test-wf')?.addEventListener('click', () => showToast('Sandbox dry-run completed successfully (illustrative).'));
+      document.getElementById('btn-publish-wf')?.addEventListener('click', () => showToast('Workflow published with sequential resource serialization.'));
+    });
+  </script>
+
+
+</body></html>

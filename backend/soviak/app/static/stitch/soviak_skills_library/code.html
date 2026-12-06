@@ -1,0 +1,943 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Skills Library</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Main Workspace Area (Odoo-Inspired Horizontal Application Shell) -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="../launcher/AdminLauncher.html" title="Open Application Launcher" aria-label="Open Application Launcher" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
+            <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+          <a href="../launcher/AdminLauncher.html" class="flex items-center gap-2 shrink-0">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA5MiIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJzb3ZpYWsgaWNvbiI+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC41IDM0LjVWMjQuNWMwLTExIDguOC0xOS41IDE5LjUtMTkuNXMxOS41IDguNSAxOS41IDE5LjV2MTBINjJjNS44IDAgMTAuNSA0LjcgMTAuNSAxMC41djI1YzAgNi42LTUuNCAxMi0xMiAxMmgtNDFjLTYuNiAwLTEyLTUuNC0xMi0xMlY0NWMwLTUuOCA0LjctMTAuNSAxMC41LTEwLjVoMi41Wm05LjUtMTB2MTBoMjB2LTEwYzAtNS41LTQuNS0xMC0xMC0xMHMtMTAgNC41LTEwIDEwWk00MCA0MmMtNC44IDAtOC4yIDEuOC05LjIgNi44TDI5LjUgNTNoMjFsLTEuMy00LjJjLTEtNS00LjQtNi44LTkuMi02LjhaTTIxIDU1aDM4djIuOEgyMVY1NVptNi4yIDUuMmMtMi4yIDAtNCAxLjgtNCA0djEuNWMwIDMuMiAyLjYgNS44IDUuOCA1LjhoMi42YzIuNiAwIDQuOC0xLjcgNS41LTQuMWg1LjhjLjcgMi40IDIuOSA0LjEgNS41IDQuMUg1MWMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=" alt="soviak" class="w-5 h-5 shrink-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">Skills</span>
+          </a>
+          <span class="hidden md:inline-block h-4 w-px bg-border-subtle shrink-0" aria-hidden="true"></span>
+          <nav aria-label="Application contextual navigation" class="hidden md:flex items-center gap-1 overflow-x-auto">
+            <a href="../skills-library/SkillsLibrary.html" class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Library</span></a>
+            <a href="../skill-studio/SkillStudio.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Studio</span></a>
+            <a href="../skill-detail/SkillDetail.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Homologation</span></a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="hidden xl:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface">
+            <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Search...</span>
+            <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
+          </button>
+          <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Meridian Financial</span>
+          </button>
+          <div role="group" aria-label="Environment selector" class="hidden sm:inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5 shrink-0">
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-on-surface">
+              <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">PROD</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">SANDBOX</span>
+            </button>
+          </div>
+          <a href="../approvals/Approvals.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
+          </a>
+          <a href="../settings/Settings.html" title="Elena Vance — Principal AI SecOps" class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0"><span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">EV</span></a>
+        </div>
+      </header>
+
+      <!-- Main Skills Library Content -->
+      <main class="flex-1 px-4 py-5 lg:px-6 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Header -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">Skills Library</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-0.5 text-pretty">
+              Govern, reuse and standardize executable AI skills across your organization.
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 self-start sm:self-auto shrink-0">
+            <!-- Secondary action: Import Skill -->
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="btn-import-skill" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-surface-elevated text-on-surface-elevated px-4 py-2 border border-border hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change shrink-0">
+              <i data-lucide="upload" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Import Skill</span>
+            </button>
+
+            <!-- Primary action: Create Skill -->
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="btn-create-skill" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary text-on-primary px-4 py-2 border border-accent/40 hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change shrink-0">
+              <i data-lucide="plus" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Create Skill</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Top Summary Strip -->
+        <section aria-label="Library summary metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+          <!-- Metric 1: Total Skills -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full rounded-md bg-surface border border-border-subtle p-4 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Total Skills</span>
+              <i data-lucide="layers" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">142</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">GET /library</span>
+            </div>
+          </article>
+
+          <!-- Metric 2: Canonical Skills -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full rounded-md bg-surface border border-border-subtle p-4 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Canonical Skills</span>
+              <i data-lucide="award" class="w-4 h-4 text-allow-text shrink-0" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">118</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-allow-surface border border-allow-border px-2 py-0.5">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-allow-text">OFFICIAL STD</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Metric 3: Homologated Skills -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full rounded-md bg-surface border border-border-subtle p-4 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Homologated Skills</span>
+              <i data-lucide="git-merge" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">17</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-container border border-accent/30 rounded-full px-2 py-0.5 tabular-nums">92% reuse</span>
+            </div>
+          </article>
+
+          <!-- Metric 4: Pending Standardization -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full rounded-md bg-surface border border-border-subtle p-4 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Pending Standardization</span>
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-review-text shrink-0" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">7</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-review-surface border border-review-border px-2 py-0.5">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-review-text">2 duplicates</span>
+              </span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Duplicate Detection Alert Strip (Direct entry to Homologation flow) -->
+        <section aria-label="Duplicate detection notice" class="rounded-md bg-review-surface border border-review-border px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <i data-lucide="copy-check" class="w-4 h-4 text-review-text shrink-0" aria-hidden="true"></i>
+            <div class="min-w-0">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+                <span class="font-mono text-mono-sm text-review-text">teams.incident.notify_channel</span> — Ya existe una skill similar. Reutilízala u homológala.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="btn-open-homologation-banner" class="rounded-full bg-primary text-on-primary px-3.5 py-1.5 border border-accent/40 hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Compare &amp; Homologate</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Library Table Panel -->
+        <section aria-label="Executable AI Skills Registry" class="rounded-lg bg-surface border border-border-subtle flex flex-col">
+
+          <!-- Toolbar: Search, Status Filter, System Filter, Sort, State Preview -->
+          <div class="p-4 border-b border-border-subtle flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1 min-w-0">
+              <!-- Search Input -->
+              <div class="relative flex-1 min-w-[220px] max-w-sm">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                <input id="library-search" type="search" placeholder="Search skill, objective, or contract hash..." aria-label="Search skills library" class="w-full rounded-full bg-background border border-border-subtle pl-8 pr-3 py-1.5 text-body-sm text-on-surface placeholder:text-text-secondary focus:border-accent focus:ring-1 focus:ring-accent">
+              </div>
+
+              <!-- Status Segmented Filter -->
+              <div role="group" aria-label="Filter by standardization status" class="inline-flex items-center rounded-full bg-background border border-border-subtle p-0.5 shrink-0">
+                <button type="button" data-status="ALL" class="status-btn rounded-full bg-surface-elevated border border-border px-3 py-1 text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">All</span>
+                </button>
+                <button type="button" data-status="Canonical" class="status-btn rounded-full px-3 py-1 text-text-secondary hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Canonical</span>
+                </button>
+                <button type="button" data-status="Homologated" class="status-btn rounded-full px-3 py-1 text-text-secondary hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Homologated</span>
+                </button>
+                <button type="button" data-status="Draft" class="status-btn rounded-full px-3 py-1 text-text-secondary hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Draft</span>
+                </button>
+              </div>
+
+              <!-- Connected System Filter -->
+              <select id="system-filter" aria-label="Filter by connected system" class="rounded-full bg-background border border-border-subtle px-3 py-1.5 text-label-md text-on-surface focus:border-accent focus:ring-1 focus:ring-accent">
+                <option value="ALL">All Systems</option>
+                <option value="Slack Grid">Slack Grid</option>
+                <option value="MS Teams">MS Teams</option>
+                <option value="Salesforce">Salesforce</option>
+                <option value="Okta">Okta</option>
+                <option value="Jira">Jira</option>
+              </select>
+
+              <!-- Sort Control -->
+              <select id="sort-select" aria-label="Sort skills" class="rounded-full bg-background border border-border-subtle px-3 py-1.5 text-label-md text-on-surface focus:border-accent focus:ring-1 focus:ring-accent">
+                <option value="updated">Sort: Last updated</option>
+                <option value="name">Sort: Skill name (A–Z)</option>
+                <option value="status">Sort: Status</option>
+              </select>
+            </div>
+
+            <!-- UI State Switcher (Demonstrates Loading Skeletons, Empty, Error states) -->
+            <div role="group" aria-label="Preview table state" class="inline-flex items-center rounded-full bg-background border border-border-subtle p-0.5 self-start xl:self-auto shrink-0">
+              <button type="button" data-view-state="data" class="state-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-on-surface">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">Live</span>
+              </button>
+              <button type="button" data-view-state="loading" class="state-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">Loading</span>
+              </button>
+              <button type="button" data-view-state="empty" class="state-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">Empty</span>
+              </button>
+              <button type="button" data-view-state="error" class="state-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">Error</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Data Table Container -->
+          <div id="state-data" data-component-id="table-compact" data-component-type="table" data-component-variant="compact" class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border-subtle bg-surface-elevated/40 whitespace-nowrap">
+                  <th scope="col" class="px-4 py-2.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Skill &amp; Objective</span>
+                  </th>
+                  <th scope="col" class="px-4 py-2.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Version</span>
+                  </th>
+                  <th scope="col" class="px-4 py-2.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Status</span>
+                  </th>
+                  <th scope="col" class="px-4 py-2.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Connected Systems</span>
+                  </th>
+                  <th scope="col" class="px-4 py-2.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Reusable Modules</span>
+                  </th>
+                  <th scope="col" class="px-4 py-2.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Contract Hash</span>
+                  </th>
+                  <th scope="col" class="px-4 py-2.5 text-right">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Updated</span>
+                  </th>
+                  <th scope="col" class="px-4 py-2.5 text-right">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Actions</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="library-tbody" class="divide-y divide-border-subtle">
+                <!-- Row 1: Canonical Official Standard -->
+                <tr data-skill-id="slack.incident.page_oncall" data-status="Canonical" data-systems="Slack Grid,Jira" class="skill-row cursor-pointer hover:bg-surface-elevated/60 transition-colors duration-state-change">
+                  <td class="px-4 py-3 max-w-[280px]">
+                    <div class="flex flex-col gap-0.5">
+                      <div class="flex items-center gap-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface truncate">slack.incident.page_oncall</span>
+                        <span class="inline-flex items-center gap-1 rounded-sm bg-allow-surface border border-allow-border px-1.5 py-0.5 font-label text-label-sm text-allow-text shrink-0">Official Standard</span>
+                      </div>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">Escalate Sev-1 incidents to Slack Grid on-call channel</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">v2.4.1</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 font-mono text-mono-sm text-allow-text">Canonical</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface-elevated border border-border-subtle rounded-sm px-2 py-0.5 text-on-surface">Slack Grid</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface-elevated border border-border-subtle rounded-sm px-2 py-0.5 text-text-secondary">Jira</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex flex-wrap items-center gap-1">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-background border border-border-subtle rounded-sm px-1.5 py-0.5 text-text-secondary">mod.auth.verify</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-background border border-border-subtle rounded-sm px-1.5 py-0.5 text-text-secondary">mod.audit.sign</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">sha256:9f4a…c81e</span>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">2h ago</span>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <button type="button" class="inspect-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-md text-on-surface hover:border-accent transition-colors duration-state-change">Inspect</button>
+                  </td>
+                </tr>
+
+                <!-- Row 2: Draft with Duplicate Detected (Triggers Homologation) -->
+                <tr data-skill-id="teams.incident.notify_channel" data-status="Draft" data-systems="MS Teams,Slack Grid" class="skill-row cursor-pointer bg-review-surface/20 hover:bg-review-surface/35 transition-colors duration-state-change">
+                  <td class="px-4 py-3 max-w-[280px]">
+                    <div class="flex flex-col gap-0.5">
+                      <div class="flex items-center gap-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface truncate">teams.incident.notify_channel</span>
+                        <span class="inline-flex items-center gap-1 rounded-sm bg-review-surface border border-review-border px-1.5 py-0.5 font-label text-label-sm text-review-text shrink-0">Duplicate</span>
+                      </div>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">Post Sev-1 alert card to MS Teams SecOps channel</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">v0.9.0-rc1</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-review-surface border border-review-border px-2.5 py-0.5 font-mono text-mono-sm text-review-text">Draft</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface-elevated border border-border-subtle rounded-sm px-2 py-0.5 text-on-surface">MS Teams</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface-elevated border border-border-subtle rounded-sm px-2 py-0.5 text-text-secondary">Slack Grid</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex flex-wrap items-center gap-1">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-background border border-border-subtle rounded-sm px-1.5 py-0.5 text-text-secondary">mod.teams.card</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">sha256:4c12…7e09</span>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">18m ago</span>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <button type="button" class="homologate-row-btn rounded-full bg-primary text-on-primary px-2.5 py-1 text-label-md hover:bg-accent hover:text-on-accent transition-colors duration-state-change">Homologate</button>
+                  </td>
+                </tr>
+
+                <!-- Row 3: Canonical MS Teams -->
+                <tr data-skill-id="teams.secops.lock_channel" data-status="Canonical" data-systems="MS Teams,Okta" class="skill-row cursor-pointer hover:bg-surface-elevated/60 transition-colors duration-state-change">
+                  <td class="px-4 py-3 max-w-[280px]">
+                    <div class="flex flex-col gap-0.5">
+                      <div class="flex items-center gap-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface truncate">teams.secops.lock_channel</span>
+                        <span class="inline-flex items-center gap-1 rounded-sm bg-allow-surface border border-allow-border px-1.5 py-0.5 font-label text-label-sm text-allow-text shrink-0">Official Standard</span>
+                      </div>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">Restrict MS Teams workspace posting during containment</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">v1.9.0</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 font-mono text-mono-sm text-allow-text">Canonical</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface-elevated border border-border-subtle rounded-sm px-2 py-0.5 text-on-surface">MS Teams</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface-elevated border border-border-subtle rounded-sm px-2 py-0.5 text-text-secondary">Okta</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex flex-wrap items-center gap-1">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-background border border-border-subtle rounded-sm px-1.5 py-0.5 text-text-secondary">mod.okta.mfa</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-background border border-border-subtle rounded-sm px-1.5 py-0.5 text-text-secondary">mod.audit.sign</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">sha256:b31d…a04f</span>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">5h ago</span>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <button type="button" class="inspect-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-md text-on-surface hover:border-accent transition-colors duration-state-change">Inspect</button>
+                  </td>
+                </tr>
+
+                <!-- Row 4: Homologated Skill -->
+                <tr data-skill-id="crm.salesforce.upsert_account" data-status="Homologated" data-systems="Salesforce,Slack Grid" class="skill-row cursor-pointer hover:bg-surface-elevated/60 transition-colors duration-state-change">
+                  <td class="px-4 py-3 max-w-[280px]">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface truncate">crm.salesforce.upsert_account</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">Standardized enterprise account write with schema lock</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">v3.0.0</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-primary-container border border-accent/30 px-2.5 py-0.5 font-mono text-mono-sm text-on-primary-container">Homologated</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface-elevated border border-border-subtle rounded-sm px-2 py-0.5 text-on-surface">Salesforce</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface-elevated border border-border-subtle rounded-sm px-2 py-0.5 text-text-secondary">Slack Grid</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex flex-wrap items-center gap-1">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-background border border-border-subtle rounded-sm px-1.5 py-0.5 text-text-secondary">mod.pii.mask</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">sha256:e72c…11b4</span>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">1d ago</span>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <button type="button" class="inspect-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-md text-on-surface hover:border-accent transition-colors duration-state-change">Inspect</button>
+                  </td>
+                </tr>
+
+                <!-- Row 5: Canonical Okta -->
+                <tr data-skill-id="okta.access.revoke_session" data-status="Canonical" data-systems="Okta,MS Teams" class="skill-row cursor-pointer hover:bg-surface-elevated/60 transition-colors duration-state-change">
+                  <td class="px-4 py-3 max-w-[280px]">
+                    <div class="flex flex-col gap-0.5">
+                      <div class="flex items-center gap-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface truncate">okta.access.revoke_session</span>
+                        <span class="inline-flex items-center gap-1 rounded-sm bg-allow-surface border border-allow-border px-1.5 py-0.5 font-label text-label-sm text-allow-text shrink-0">Official Standard</span>
+                      </div>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">Revoke compromised SSO tokens and notify MS Teams</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">v2.1.4</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 font-mono text-mono-sm text-allow-text">Canonical</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface-elevated border border-border-subtle rounded-sm px-2 py-0.5 text-on-surface">Okta</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface-elevated border border-border-subtle rounded-sm px-2 py-0.5 text-text-secondary">MS Teams</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex flex-wrap items-center gap-1">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-background border border-border-subtle rounded-sm px-1.5 py-0.5 text-text-secondary">mod.okta.mfa</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">sha256:18fa…62d0</span>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">2d ago</span>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <button type="button" class="inspect-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-md text-on-surface hover:border-accent transition-colors duration-state-change">Inspect</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Loading Skeleton State -->
+          <div id="state-loading" class="hidden p-4 flex flex-col gap-3" aria-busy="true" aria-label="Loading skills library">
+            <div class="h-10 rounded-DEFAULT bg-surface-elevated animate-pulse"></div>
+            <div class="h-12 rounded-DEFAULT bg-surface-elevated/70 animate-pulse"></div>
+            <div class="h-12 rounded-DEFAULT bg-surface-elevated/50 animate-pulse"></div>
+            <div class="h-12 rounded-DEFAULT bg-surface-elevated/40 animate-pulse"></div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="state-empty" class="hidden p-10 flex flex-col items-center justify-center text-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-surface-elevated border border-border flex items-center justify-center">
+              <i data-lucide="search-x" class="w-5 h-5 text-text-secondary" aria-hidden="true"></i>
+            </div>
+            <div>
+              <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">No executable skills match your filters</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-1">Adjust your status or system filter, or register a new contract-backed skill.</p>
+            </div>
+            <button type="button" id="btn-reset-filters" class="rounded-full bg-surface-elevated border border-border px-4 py-1.5 text-label-md text-on-surface hover:border-accent">Reset filters</button>
+          </div>
+
+          <!-- API Error State -->
+          <div id="state-error" class="hidden p-10 flex flex-col items-center justify-center text-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-deny-surface border border-deny-border flex items-center justify-center">
+              <i data-lucide="alert-octagon" class="w-5 h-5 text-deny-text" aria-hidden="true"></i>
+            </div>
+            <div>
+              <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Failed to fetch GET /api/skill-studio/library</p>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-deny-text mt-1">HTTP 503 · Registry upstream timeout (placeholder error state)</p>
+            </div>
+            <button type="button" id="btn-retry-fetch" class="rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md hover:bg-accent hover:text-on-accent">Retry request</button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Skill Detail Side Panel (Inspector Drawer) -->
+    <aside id="skill-detail-drawer" aria-label="Skill contract details" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-surface border-l border-border shadow-2xl flex flex-col transform translate-x-full transition-transform duration-surface-enter">
+      <div class="p-4 border-b border-border-subtle flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="detail-name" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface truncate">slack.incident.page_oncall</span>
+            <span id="detail-official-badge" class="inline-flex items-center rounded-sm bg-allow-surface border border-allow-border px-1.5 py-0.5 font-label text-label-sm text-allow-text shrink-0">Official Standard</span>
+          </div>
+          <p id="detail-objective" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-0.5 truncate">Escalate Sev-1 incidents to Slack Grid on-call channel</p>
+        </div>
+        <button id="detail-close-btn" type="button" aria-label="Close skill detail panel" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-elevated border border-border-subtle text-text-secondary hover:text-on-surface shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
+        <!-- Canonical Reference & Version -->
+        <div class="rounded-md bg-surface-elevated border border-border-subtle p-3.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase">Canonical Reference</span>
+            <span id="detail-version" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-container border border-accent/30 rounded-sm px-2 py-0.5">v2.4.1</span>
+          </div>
+          <p id="detail-canonical-ref" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface break-all">canonical://meridian/slack.incident.page_oncall</p>
+          <p id="detail-hash" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">sha256:9f4a8b12e4c70021…c81e</p>
+        </div>
+
+        <!-- Tool Governance: Allowed / Blocked / Approval-Required -->
+        <div class="rounded-md bg-surface-elevated border border-border-subtle p-3.5 flex flex-col gap-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase">Policy Tool Matrix</span>
+          <div class="flex flex-col gap-2">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-allow-text">Allowed tools</span>
+              <div class="flex flex-wrap gap-1.5 mt-1">
+                <span class="font-mono text-mono-sm bg-allow-surface border border-allow-border text-allow-text rounded-sm px-2 py-0.5">slack.chat.postMessage</span>
+                <span class="font-mono text-mono-sm bg-allow-surface border border-allow-border text-allow-text rounded-sm px-2 py-0.5">jira.issue.link</span>
+              </div>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-review-text">Approval-required tools</span>
+              <div class="flex flex-wrap gap-1.5 mt-1">
+                <span class="font-mono text-mono-sm bg-review-surface border border-review-border text-review-text rounded-sm px-2 py-0.5">slack.channel.inviteExternal</span>
+              </div>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-deny-text">Blocked tools</span>
+              <div class="flex flex-wrap gap-1.5 mt-1">
+                <span class="font-mono text-mono-sm bg-deny-surface border border-deny-border text-deny-text rounded-sm px-2 py-0.5">slack.admin.exportWorkspace</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Execution Limits & Idempotency & Audit -->
+        <div class="rounded-md bg-surface-elevated border border-border-subtle p-3.5 flex flex-col gap-2.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase">Runtime &amp; Audit Contract</span>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Execution limits</span>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface mt-0.5">60 req/min · 5s timeout</p>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Idempotency</span>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface mt-0.5">incident_id · TTL 24h</p>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-border-subtle">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Audit requirements</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface mt-0.5">Immutable SHA-256 ledger · PII redaction enforced · 7-yr retention</p>
+          </div>
+        </div>
+
+        <!-- Reusable Workflow Modules (Acyclic Dependencies) -->
+        <div class="rounded-md bg-surface-elevated border border-border-subtle p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase">Reusable Modules (DAG · Acyclic)</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-allow-text">No cycles</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-2.5 flex items-center justify-between gap-2">
+              <div>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">mod.auth.verify</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">v1.4.0 · Independent policy: pol_oidc_strict</p>
+              </div>
+              <span class="font-mono text-mono-sm text-allow-text">ALLOW</span>
+            </div>
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-2.5 flex items-center justify-between gap-2">
+              <div>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">mod.audit.sign</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">v2.0.1 · Independent policy: pol_ledger_w3c</p>
+              </div>
+              <span class="font-mono text-mono-sm text-allow-text">ALLOW</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Version History -->
+        <div class="rounded-md bg-surface-elevated border border-border-subtle p-3.5 flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase">Version History</span>
+          <div class="divide-y divide-border-subtle">
+            <div class="py-1.5 flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-on-surface">v2.4.1</span>
+              <span class="font-label text-label-sm text-text-secondary">Elena Vance · 2h ago</span>
+            </div>
+            <div class="py-1.5 flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-text-secondary">v2.4.0</span>
+              <span class="font-label text-label-sm text-text-secondary">Marcus Chen · 6d ago</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Homologation / Duplicate Detection Modal -->
+    <div id="homologation-modal" role="dialog" aria-modal="true" aria-labelledby="homologation-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-background/80 p-4">
+      <div class="w-full max-w-3xl rounded-lg bg-surface border border-border shadow-2xl flex flex-col overflow-hidden">
+        <!-- Modal Header -->
+        <div class="p-4 border-b border-border-subtle flex items-start justify-between gap-3 bg-review-surface/40">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-review-surface border border-review-border flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="git-compare" class="w-4 h-4 text-review-text" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h2 id="homologation-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Ya existe una skill similar. Reutilízala u homológala.</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary mt-0.5">POST /api/skill-studio/library/teams.incident.notify_channel/homologate</p>
+            </div>
+          </div>
+          <button id="homologation-close-btn" type="button" aria-label="Close homologation dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-elevated border border-border-subtle text-text-secondary hover:text-on-surface shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Side-by-Side Comparison -->
+        <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Proposed Skill -->
+          <div class="rounded-md bg-surface-elevated border border-review-border/60 p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-review-text uppercase">Proposed Skill</span>
+              <span class="font-mono text-mono-sm text-review-text bg-review-surface border border-review-border rounded-full px-2 py-0.5">Draft</span>
+            </div>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">teams.incident.notify_channel</p>
+            <div class="flex flex-col gap-2 pt-2 border-t border-border-subtle">
+              <div>
+                <span class="font-label text-label-sm text-text-secondary">Policies</span>
+                <p class="font-mono text-mono-sm text-review-text mt-0.5">pol_notify_unthrottled (No rate cap)</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-text-secondary">Connected systems</span>
+                <p class="font-body text-body-sm text-on-surface mt-0.5">MS Teams, Slack Grid</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-text-secondary">Contract hash</span>
+                <p class="font-mono text-mono-sm text-text-secondary mt-0.5">sha256:4c12f8a1…7e09</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recommended Canonical Skill -->
+          <div class="rounded-md bg-surface-elevated border border-allow-border/60 p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-allow-text uppercase">Recommended Canonical Skill</span>
+              <span class="font-mono text-mono-sm text-allow-text bg-allow-surface border border-allow-border rounded-full px-2 py-0.5">Official Standard</span>
+            </div>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">slack.incident.page_oncall</p>
+            <div class="flex flex-col gap-2 pt-2 border-t border-border-subtle">
+              <div>
+                <span class="font-label text-label-sm text-text-secondary">Policies</span>
+                <p class="font-mono text-mono-sm text-allow-text mt-0.5">pol_oncall_rate_v4 (60 req/min + PII guard)</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-text-secondary">Connected systems</span>
+                <p class="font-body text-body-sm text-on-surface mt-0.5">Slack Grid, Jira</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-text-secondary">Contract hash</span>
+                <p class="font-mono text-mono-sm text-text-secondary mt-0.5">sha256:9f4a8b12…c81e</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Actions -->
+        <div class="p-4 border-t border-border-subtle bg-surface-elevated/40 flex flex-wrap items-center justify-end gap-2.5">
+          <button id="btn-homologation-cancel" type="button" class="rounded-full bg-surface-elevated border border-border px-4 py-2 text-label-md text-text-secondary hover:text-on-surface transition-colors duration-state-change">Cancel</button>
+          <button id="btn-reuse-canonical" type="button" class="rounded-full bg-surface-elevated border border-accent/50 px-4 py-2 text-label-md text-on-surface hover:bg-primary-container transition-colors duration-state-change">Reuse canonical skill</button>
+          <button id="btn-confirm-homologate" type="button" class="rounded-full bg-primary text-on-primary px-4 py-2 text-label-md border border-accent/40 hover:bg-accent hover:text-on-accent transition-colors duration-state-change">Homologate</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Feedback Toast -->
+    <div id="toast-feedback" role="status" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-full bg-allow-surface border border-allow-border px-4 py-2.5 text-allow-text shadow-lg">
+      <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+      <span id="toast-message" data-design-text-token="label-md" class="font-label text-label-md">Skill homologated as Official Standard.</span>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Mobile sidebar drawer
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('sidebar-open-btn');
+      const closeBtn = document.getElementById('sidebar-close-btn');
+      const toggleSidebar = (open) => {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.classList.toggle('hidden', !open);
+      };
+      if (openBtn) openBtn.addEventListener('click', () => toggleSidebar(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => toggleSidebar(false));
+      if (backdrop) backdrop.addEventListener('click', () => toggleSidebar(false));
+
+      // Toast helper
+      const toast = document.getElementById('toast-feedback');
+      const toastMsg = document.getElementById('toast-message');
+      const showToast = (msg) => {
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('inline-flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('inline-flex');
+        }, 3200);
+      };
+
+      // Filtering & Search
+      const searchInput = document.getElementById('library-search');
+      const systemFilter = document.getElementById('system-filter');
+      const statusBtns = document.querySelectorAll('.status-btn');
+      const rows = document.querySelectorAll('#library-tbody .skill-row');
+      let activeStatus = 'ALL';
+
+      const applyFilters = () => {
+        const q = (searchInput?.value || '').toLowerCase();
+        const sys = systemFilter?.value || 'ALL';
+        let visibleCount = 0;
+
+        rows.forEach((row) => {
+          const text = row.textContent.toLowerCase();
+          const rStatus = row.getAttribute('data-status');
+          const rSystems = row.getAttribute('data-systems') || '';
+          const match = (!q || text.includes(q)) &&
+                        (activeStatus === 'ALL' || rStatus === activeStatus) &&
+                        (sys === 'ALL' || rSystems.includes(sys));
+          row.classList.toggle('hidden', !match);
+          if (match) visibleCount++;
+        });
+
+        if (currentViewState === 'data') {
+          document.getElementById('state-data').classList.toggle('hidden', visibleCount === 0);
+          document.getElementById('state-empty').classList.toggle('hidden', visibleCount > 0);
+        }
+      };
+
+      statusBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeStatus = btn.getAttribute('data-status');
+          statusBtns.forEach((b) => {
+            b.classList.remove('bg-surface-elevated', 'border', 'border-border', 'text-on-surface');
+            b.classList.add('text-text-secondary');
+          });
+          btn.classList.add('bg-surface-elevated', 'border', 'border-border', 'text-on-surface');
+          btn.classList.remove('text-text-secondary');
+          applyFilters();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (systemFilter) systemFilter.addEventListener('change', applyFilters);
+
+      // View State Switcher (Live / Loading / Empty / Error)
+      let currentViewState = 'data';
+      const stateBtns = document.querySelectorAll('.state-btn');
+      const setViewState = (state) => {
+        currentViewState = state;
+        stateBtns.forEach((b) => {
+          const active = b.getAttribute('data-view-state') === state;
+          b.classList.toggle('bg-surface-elevated', active);
+          b.classList.toggle('border', active);
+          b.classList.toggle('border-border', active);
+          b.classList.toggle('text-on-surface', active);
+          b.classList.toggle('text-text-secondary', !active);
+        });
+        document.getElementById('state-data').classList.toggle('hidden', state !== 'data');
+        document.getElementById('state-loading').classList.toggle('hidden', state !== 'loading');
+        document.getElementById('state-empty').classList.toggle('hidden', state !== 'empty');
+        document.getElementById('state-error').classList.toggle('hidden', state !== 'error');
+      };
+
+      stateBtns.forEach((btn) => btn.addEventListener('click', () => setViewState(btn.getAttribute('data-view-state'))));
+      document.getElementById('btn-retry-fetch')?.addEventListener('click', () => setViewState('data'));
+      document.getElementById('btn-reset-filters')?.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        if (systemFilter) systemFilter.value = 'ALL';
+        activeStatus = 'ALL';
+        setViewState('data');
+        applyFilters();
+      });
+
+      // Skill Detail Drawer
+      const drawer = document.getElementById('skill-detail-drawer');
+      const openDrawer = (row) => {
+        if (!drawer) return;
+        const name = row.getAttribute('data-skill-id');
+        const status = row.getAttribute('data-status');
+        document.getElementById('detail-name').textContent = name;
+        document.getElementById('detail-canonical-ref').textContent = `canonical://meridian/${name}`;
+        document.getElementById('detail-official-badge').classList.toggle('hidden', status !== 'Canonical');
+        drawer.classList.remove('translate-x-full');
+      };
+
+      document.querySelectorAll('.inspect-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openDrawer(btn.closest('.skill-row'));
+        });
+      });
+      rows.forEach((row) => {
+        row.addEventListener('click', () => openDrawer(row));
+      });
+      document.getElementById('detail-close-btn')?.addEventListener('click', () => drawer.classList.add('translate-x-full'));
+
+      // Homologation Modal
+      const modal = document.getElementById('homologation-modal');
+      const toggleModal = (open) => {
+        if (!modal) return;
+        modal.classList.toggle('hidden', !open);
+        modal.classList.toggle('flex', open);
+      };
+      document.getElementById('btn-open-homologation-banner')?.addEventListener('click', () => toggleModal(true));
+      document.querySelectorAll('.homologate-row-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleModal(true);
+        });
+      });
+      document.getElementById('homologation-close-btn')?.addEventListener('click', () => toggleModal(false));
+      document.getElementById('btn-homologation-cancel')?.addEventListener('click', () => toggleModal(false));
+      document.getElementById('btn-reuse-canonical')?.addEventListener('click', () => {
+        toggleModal(false);
+        showToast('Reusing canonical skill slack.incident.page_oncall (Official Standard).');
+      });
+      document.getElementById('btn-confirm-homologate')?.addEventListener('click', () => {
+        toggleModal(false);
+        showToast('Homologated teams.incident.notify_channel · Official Standard updated.');
+      });
+    });
+  </script>
+
+
+</body></html>

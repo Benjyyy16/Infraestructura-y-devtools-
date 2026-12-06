@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Employee Onboarding</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Employee Onboarding Header -->
+    <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-8 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMTEwIiBmaWxsPSJub25lIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9InNvdmlhayI+CiAgPCEtLSBzIC0tPgogIDxwYXRoIGQ9Ik00Ni41IDg1LjVjLTE1LjIgMC0yNC44LTcuNC0yNi4yLTE4LjhoMTMuNWMxLjEgNS4yIDUuNCA4LjIgMTIuOCA4LjIgNy4xIDAgMTEuMi0yLjcgMTEuMi02LjggMC00LjEtMy40LTUuOS0xMS41LTcuNGwtNy41LTEuNGMtMTEuOC0yLjItMTcuNi03LjYtMTcuNi0xNi43IDAtMTAuNyA5LjQtMTcuOSAyMy42LTE3LjkgMTQuMSAwIDIzLjEgNi44IDI0LjQgMTcuNkg1NmMtMS4xLTQuNi00LjktNy4yLTExLjItNy4yLTYuNCAwLTEwLjEgMi41LTEwLjEgNi4zIDAgMy43IDMuMSA1LjQgMTAuNiA2LjhsNy42IDEuNGMxMi43IDIuMyAxOC42IDcuNyAxOC42IDE3LjEgMCAxMS41LTkuNiAxOS0yNSAxOVoiIGZpbGw9IiNmZmZmZmYiLz4KICA8IS0tIG86IHBhZGxvY2sgd2l0aCBpbmNvZ25pdG8gaGF0ICYgZ2xhc3NlcyAtLT4KICA8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTg4IDM4VjI4YzAtMTEgOC44LTE5LjUgMTkuNS0xOS41UzEyNyAxNyAxMjcgMjh2MTBoMi41YzUuOCAwIDEwLjUgNC43IDEwLjUgMTAuNXYyNWMwIDYuNi01LjQgMTItMTIgMTJIODdjLTYuNiAwLTEyLTUuNC0xMi0xMnYtMjVDNzUgNDIuNyA3OS43IDM4IDg1LjUgMzhIODhabTkuNS0xMHYxMGgyMFYyOGMwLTUuNS00LjUtMTAtMTAtMTBzLTEwIDQuNS0xMCAxMFptMTAgMTcuNWMtNC44IDAtOC4yIDEuOC05LjIgNi44bC0xLjMgNC4yaDIxbC0xLjMtNC4yYy0xLTUtNC40LTYuOC05LjItNi44Wk04OC41IDU4LjVoMzh2Mi44aC0zOHYtMi44Wm02LjIgNS4yYy0yLjIgMC00IDEuOC00IDR2MS41YzAgMy4yIDIuNiA1LjggNS44IDUuOGgyLjZjMi42IDAgNC44LTEuNyA1LjUtNC4xaDUuOGMuNyAyLjQgMi45IDQuMSA1LjUgNC4xaDIuNmMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSB2IC0tPgogIDxwYXRoIGQ9Ik0xNDQuNSAyNi41aDE1LjJsMTMuOCA0MS44TDE4Ny4zIDI2LjVoMTQuOGwtMjEuMiA1Ny41aC0xNS4ybC0yMS4yLTU3LjVaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSBpOiB2ZXJ0aWNhbCBrZXkgLS0+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMTkuNSAxNmMtNi45IDAtMTIuNSA1LjYtMTIuNSAxMi41IDAgNS41IDMuNiAxMC4yIDguNSAxMS44Vjc5YzAgMi44IDIuMiA1IDUgNXM1LTIuMiA1LTV2LTQuNWg2LjVjMS45IDAgMy41LTEuNiAzLjUtMy41cy0xLjYtMy41LTMuNS0zLjVoLTYuNXYtNS41aDYuNWMxLjkgMCAzLjUtMS42IDMuNS0zLjVzLTEuNi0zLjUtMy41LTMuNWgtNi41VjQwLjNjNC45LTEuNiA4LjUtNi4zIDguNS0xMS44IDAtNi45LTUuNi0xMi41LTEyLjUtMTIuNVptMCA3LjVhNSA1IDAgMSAwIDAgMTAgNSA1IDAgMCAwIDAtMTBaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSBhIC0tPgogIDxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjYxLjIgODUuNWMtMTIgMC0yMC4yLTYuOC0yMC4yLTE3LjIgMC0xMC42IDguNS0xNi40IDIyLjgtMTcuMmwxMS43LS43di0yLjJjMC01LjgtMy43LTktMTAuNS05LTYgMC05LjcgMi40LTEwLjcgNi44aC0xMy4yYzEuMi0xMS4xIDEwLjItMTggMjQuNC0xOCAxNS4xIDAgMjMuOCA3LjUgMjMuOCAyMC41Vjg0aC0xMy40di03LjVjLTMuMyA1LjUtOC40IDktMTQuNyA5Wm00LjEtMTAuOGM2LjIgMCAxMC4yLTQuMiAxMC4yLTEwLjR2LTQuMmwtOS41LjZjLTYuOS40LTEwLjYgMi44LTEwLjYgNy4xIDAgNC4zIDMuNyA2LjkgOS45IDYuOVoiIGZpbGw9IiNmZmZmZmYiLz4KICA8IS0tIGsgLS0+CiAgPHBhdGggZD0iTTI5OSAxMmgxNHY0MS4ybDIyLjgtMjYuN2gxNi41bC0yMi40IDI1LjRMMzU0IDg0aC0xNi42bC0xOC4xLTIzLjUtNi4zIDdWODRoLTE0VjEyWiIgZmlsbD0iI2ZmZmZmZiIvPgo8L3N2Zz4K" alt="soviak" class="h-6 w-auto shrink-0">
+      </div>
+      <span class="inline-flex items-center gap-2 rounded-full bg-surface-elevated border border-border-subtle px-3 py-1 text-label-sm text-on-surface">
+        <span class="w-2 h-2 rounded-full bg-accent"></span>
+        <span>Meridian Financial</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-4 py-8 lg:py-12 max-w-2xl w-full mx-auto flex flex-col gap-6">
+
+      <!-- Welcome -->
+      <section class="bg-surface border border-border-subtle rounded-lg p-6 sm:p-8 flex flex-col gap-5">
+        <div>
+          <span class="inline-flex items-center rounded-full bg-primary-container border border-accent/40 px-2.5 py-0.5 text-label-sm text-on-primary-container">Welcome</span>
+          <h1 class="font-headline text-headline-lg text-on-background mt-2">Welcome to Meridian Financial</h1>
+          <p class="font-body text-body-md text-text-secondary mt-1">Your organization has set up SOVIAK to help you complete everyday business tasks safely with company-approved AI skills.</p>
+        </div>
+
+        <!-- Confirm Profile Information -->
+        <div class="rounded-md bg-background border border-border-subtle p-4 flex flex-col gap-3">
+          <h2 class="font-title text-title-sm text-on-surface">Confirm your profile information</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="flex flex-col gap-1">
+              <label for="emp-name" class="font-label text-label-sm text-text-secondary">Display name</label>
+              <input id="emp-name" type="text" value="Elena Rostova" class="bg-surface border border-border-subtle rounded-DEFAULT px-3 py-1.5 text-body-sm text-on-surface focus:border-accent focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="emp-dept" class="font-label text-label-sm text-text-secondary">Department</label>
+              <input id="emp-dept" type="text" value="Operations &amp; Logistics" readonly class="bg-surface border border-border-subtle rounded-DEFAULT px-3 py-1.5 text-body-sm text-text-secondary">
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-label-sm pt-1">
+            <span class="text-text-secondary">Assigned workspace role</span>
+            <span class="rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 font-mono text-label-sm text-allow-text">Employee (Admin-assigned)</span>
+          </div>
+        </div>
+
+        <!-- Discover Authorized Skills -->
+        <div class="flex flex-col gap-2.5">
+          <h2 class="font-title text-title-sm text-on-surface">Authorized skills ready for your team</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-3 flex flex-col gap-1">
+              <i data-lucide="package-check" class="w-4 h-4 text-accent" aria-hidden="true"></i>
+              <span class="font-title text-title-sm text-on-surface">Inventory Assistant</span>
+              <span class="text-label-sm text-text-secondary">Check stock levels across warehouses</span>
+            </div>
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-3 flex flex-col gap-1">
+              <i data-lucide="shield-check" class="w-4 h-4 text-accent" aria-hidden="true"></i>
+              <span class="font-title text-title-sm text-on-surface">Supplier Validation</span>
+              <span class="text-label-sm text-text-secondary">Verify vendor details before onboarding</span>
+            </div>
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-3 flex flex-col gap-1">
+              <i data-lucide="file-text" class="w-4 h-4 text-accent" aria-hidden="true"></i>
+              <span class="font-title text-title-sm text-on-surface">Document Analyzer</span>
+              <span class="text-label-sm text-text-secondary">Extract key figures from PDFs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explore AI Assistant & Enter Workspace -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-border-subtle">
+          <a href="../employee-assistant/EmployeeAssistant.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-surface-elevated border border-border px-4 py-2 text-label-md text-on-surface hover:border-accent">
+            <i data-lucide="sparkles" class="w-4 h-4 text-accent" aria-hidden="true"></i>
+            <span>Explore the AI Assistant</span>
+          </a>
+          <a href="../employee-home/EmployeeHome.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2 text-label-md hover:bg-accent hover:text-on-accent">
+            <span>Enter Employee Workspace</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+
+
+</body></html>

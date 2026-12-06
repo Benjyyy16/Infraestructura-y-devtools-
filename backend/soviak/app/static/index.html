@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOVIAK · AI Governance</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; background: #0e0e0e; }
+    body { overflow: hidden; font: 13px Inter, system-ui, sans-serif; color: #fff; }
+    #app { width: 100%; height: 100%; position: relative; }
+    #screen { width: 100%; height: 100%; border: 0; display: block; background: #0e0e0e; }
+    #loading { position: absolute; inset: 0; display: grid; place-items: center; background: #0e0e0e; z-index: 2; }
+    #loading[hidden] { display: none; }
+    .loader { display: flex; align-items: center; gap: 10px; color: #a7a9ac; }
+    .loader img { width: 24px; height: 24px; object-fit: contain; }
+    .loader span { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .error { max-width: 520px; padding: 24px; border: 1px solid #414042; border-radius: 12px; background: #191919; }
+    .error h1 { margin: 0 0 8px; font-size: 18px; }
+    .error p { margin: 0; color: #a7a9ac; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="loading"><div class="loader"><img src="/static/stitch/soviak_compact_padlock.svg" alt="SOVIAK"><span>Cargando workspace</span></div></div>
+    <iframe id="screen" title="SOVIAK workspace"></iframe>
+  </div>
+  <script>
+    const aliases = {
+      activity: 'soviak_activity_audit_trail',
+      approvals: 'soviak_approvals',
+      'auth-login': 'soviak_authentication_role_routing',
+      connections: 'soviak_connections_integrations',
+      'developer-docs': 'soviak_developer_documentation',
+      'employee-assistant': 'soviak_employee_ai_assistant',
+      'employee-execution': 'soviak_employee_skill_execution',
+      'employee-home': 'soviak_employee_workspace',
+      'employee-launcher': 'soviak_employee_application_launcher',
+      'employee-onboarding': 'soviak_employee_onboarding',
+      'employee-skills': 'soviak_explore_skills',
+      'employee-tasks': 'soviak_employee_my_tasks_activity',
+      explore: 'soviak_explore_skills',
+      launcher: 'soviak_admin_application_launcher',
+      landing: 'soviak_commercial_landing_page',
+      login: 'soviak_shared_sign_in_role_routing',
+      onboarding: 'soviak_organization_onboarding',
+      'onboarding-org': 'soviak_organization_onboarding',
+      overview: 'soviak_overview',
+      playground: 'soviak_agent_playground',
+      'policy-engine': 'soviak_policy_engine',
+      settings: 'soviak_settings_organization',
+      'skill-detail': 'soviak_skill_detail_homologation',
+      'skill-studio': 'soviak_skill_studio',
+      'skills-library': 'soviak_skills_library',
+      'request-skill': 'soviak_employee_request_a_skill',
+      'workflow-editor': 'soviak_workflow_editor',
+      workflows: 'soviak_workflows_library',
+      requests: 'soviak_admin_skill_requests'
+    };
+    const frame = document.getElementById('screen');
+    const loading = document.getElementById('loading');
+    const params = new URLSearchParams(location.search);
+    const initial = params.get('screen') || 'overview';
+
+    function slugForScreen(name) {
+      return aliases[name] || (name.startsWith('soviak_') ? name : aliases.overview);
+    }
+
+    function navigate(name) {
+      const slug = slugForScreen(name);
+      const url = `/static/stitch/${slug}/code.html`;
+      loading.hidden = false;
+      frame.src = url;
+      const next = new URL(location.href);
+      next.searchParams.set('screen', name);
+      history.replaceState({}, '', next);
+    }
+
+    function navigateFromHref(href) {
+      if (!href || href.startsWith('#') || href.startsWith('http')) return;
+      const match = href.match(/\.\.\/([^/]+)\//);
+      if (match && aliases[match[1]]) navigate(match[1]);
+    }
+
+    // La exportación Stitch es la fuente visual. Traducimos en el shell para
+    // mantener una sola navegación y no duplicar las 27 pantallas.
+    const translations = {
+      'Activity & Audit Trail': 'Actividad y auditoría',
+      'Admin Application Launcher': 'Lanzador de aplicaciones de administración',
+      'Admin Console': 'Consola de administración',
+      'AI Assistant': 'Asistente de IA',
+      'AI Model': 'Modelo de IA',
+      'AI Providers': 'Proveedores de IA',
+      'Activity': 'Actividad',
+      'Activity & Audit': 'Actividad y auditoría',
+      'Activity History': 'Historial de actividad',
+      'Actions': 'Acciones',
+      'Approval-required tools': 'Herramientas con aprobación',
+      'Add Connection': 'Agregar conexión',
+      'Add to Favorites': 'Agregar a favoritos',
+      'All Categories': 'Todas las categorías',
+      'All Departments': 'Todos los departamentos',
+      'All Priorities': 'Todas las prioridades',
+      'All Skills': 'Todas las skills',
+      'All Statuses': 'Todos los estados',
+      'All Tasks': 'Todas las tareas',
+      'All time': 'Todo el período',
+      'All Systems': 'Todos los sistemas',
+      'Approvals': 'Aprobaciones',
+      'Approval History': 'Historial de aprobaciones',
+      'Approval Needed': 'Aprobación requerida',
+      'Approval Queue': 'Cola de aprobaciones',
+      'Approval Checkpoint': 'Punto de aprobación',
+      'Assigned to me': 'Asignadas a mí',
+      'Back to Dashboard': 'Volver al panel',
+      'Browse Integrations': 'Explorar integraciones',
+      'Business objective': 'Objetivo de negocio',
+      'Business Opportunity': 'Oportunidad de negocio',
+      'Business System': 'Sistema de negocio',
+      'Canonical Skills': 'Skills canónicas',
+      'Canonical': 'Canónica',
+      'Canonical Skills': 'Skills canónicas',
+      'Can\'t find what you need? Request a Skill': '¿No encuentras lo que necesitas? Solicita una skill',
+      'Check current stock for SKU-4091 in Warehouse EU-02 and increase it by 1,200 units.': 'Revisa el stock actual del SKU-4091 en el almacén EU-02 y aumenta 1.200 unidades.',
+      'Check Warehouse Stock': 'Revisar stock del almacén',
+      'Choose another skill': 'Elegir otra skill',
+      'Choose the warehouse you want to inspect.': 'Elige el almacén que quieres inspeccionar.',
+      'Communication Channels': 'Canales de comunicación',
+      'Compare & Homologate': 'Comparar y homologar',
+      'Company-approved tools only': 'Solo herramientas aprobadas por la empresa',
+      'Company-Approved': 'Aprobada por la empresa',
+      'Connected Systems': 'Sistemas conectados',
+      'Connected systems': 'Sistemas conectados',
+      'Contract': 'Contrato',
+      'Contract Hash': 'Hash del contrato',
+      'Contract version': 'Versión del contrato',
+      'Copy': 'Copiar',
+      'Copy spec': 'Copiar especificación',
+      'Configure MCP Server': 'Configurar servidor MCP',
+      'Connections': 'Conexiones',
+      'Continue with Google': 'Continuar con Google',
+      'Continue Anyway': 'Continuar de todas formas',
+      'Create Organization': 'Crear organización',
+      'Create Policy': 'Crear política',
+      'Create Skill': 'Crear skill',
+      'Create Workflow': 'Crear workflow',
+      'Dashboard': 'Panel',
+      'Data & Privacy': 'Datos y privacidad',
+      'Decline': 'Rechazar',
+      'Department': 'Área',
+      'Describe your business need': 'Describe tu necesidad de negocio',
+      'Describe your current process.': 'Describe tu proceso actual.',
+      'Developer Documentation': 'Documentación para desarrolladores',
+      'Discover what your organization can help you accomplish.': 'Descubre lo que tu organización puede ayudarte a realizar.',
+      'Discard': 'Descartar',
+      'Document Analyzer': 'Analizador de documentos',
+      'Documentation Menu': 'Menú de documentación',
+      'Edit Skill': 'Editar skill',
+      'Employee Application Launcher': 'Lanzador de aplicaciones del empleado',
+      'Employee Home': 'Inicio del empleado',
+      'Employee Onboarding': 'Incorporación del empleado',
+      'Employee Workspace': 'Espacio de trabajo del empleado',
+      'Enter Employee Workspace': 'Entrar al espacio de trabajo del empleado',
+      'Executable Contract': 'Contrato ejecutable',
+      'Execution History': 'Historial de ejecuciones',
+      'Execution limits': 'Límites de ejecución',
+      'Explore Documentation': 'Explorar documentación',
+      'Explore Skills': 'Explorar skills',
+      'Featured organizational skills': 'Skills destacadas de la organización',
+      'Filter:': 'Filtrar:',
+      'First-Time': 'Primera vez',
+      'General': 'General',
+      'Global search...': 'Búsqueda global...',
+      'Good morning, Elena.': 'Buenos días, Elena.',
+      'Help': 'Ayuda',
+      'Help & Support': 'Ayuda y soporte',
+      'Homologate': 'Homologar',
+      'Homologation': 'Homologación',
+      'Homologated': 'Homologada',
+      'Human Resources': 'Recursos humanos',
+      'Import Policy': 'Importar política',
+      'Import Skill': 'Importar skill',
+      'Include incoming shipments scheduled for the next 14 days': 'Incluir envíos entrantes programados para los próximos 14 días',
+      'Infrastructure': 'Infraestructura',
+      'Integration Catalog': 'Catálogo de integraciones',
+      'Item or SKU': 'Artículo o SKU',
+      'Skills': 'Skills',
+      'Library': 'Biblioteca',
+      'Studio': 'Estudio',
+      'Live': 'En vivo',
+      'Live Feed: ON': 'Feed en vivo: ACTIVADO',
+      'Loading': 'Cargando',
+      'My Activity': 'Mi actividad',
+      'My Requests': 'Mis solicitudes',
+      'My Tasks': 'Mis tareas',
+      'New conversation': 'Nueva conversación',
+      'New Request': 'Nueva solicitud',
+      'New Task': 'Nueva tarea',
+      'No organization membership found': 'No se encontró membresía de organización',
+      'Notifications': 'Notificaciones',
+      'Optional Details': 'Detalles opcionales',
+      'Organization': 'Organización',
+      'Organization Setup': 'Configuración de organización',
+      'Organization-Approved': 'Aprobada por la organización',
+      'Overview': 'Resumen',
+      'Pending approvals': 'Aprobaciones pendientes',
+      'Pending Standardization': 'Estandarización pendiente',
+      'Policies': 'Políticas',
+      'Policy Editor': 'Editor de políticas',
+      'Policy Engine': 'Motor de políticas',
+      'Policy Library': 'Biblioteca de políticas',
+      'Policy Simulator': 'Simulador de políticas',
+      'POLICY TOOL MATRIX': 'MATRIZ DE HERRAMIENTAS Y POLÍTICAS',
+      'Prepare': 'Preparar',
+      'Prepare your task': 'Prepara tu tarea',
+      'Product': 'Producto',
+      'Request Access': 'Solicitar acceso',
+      'Request a Demo': 'Solicitar una demo',
+      'Request a Skill': 'Solicitar una skill',
+      'Request Queue': 'Cola de solicitudes',
+      'Reset Session': 'Reiniciar sesión',
+      'Results': 'Resultados',
+      'Results Library': 'Biblioteca de resultados',
+      'Review': 'Revisar',
+      'Review before running': 'Revisar antes de ejecutar',
+      'Save Changes': 'Guardar cambios',
+      'Save Draft': 'Guardar borrador',
+      'Save Preferences': 'Guardar preferencias',
+      'Search...': 'Buscar...',
+      'Search skills library': 'Buscar en la biblioteca de skills',
+      'Search skills or tasks...': 'Buscar skills o tareas...',
+      'Security': 'Seguridad',
+      'Select verified organization': 'Seleccionar organización verificada',
+      'Settings': 'Configuración',
+      'Setup': 'Configurar',
+      'Shared Resource Locks': 'Bloqueos de recursos compartidos',
+      'Sign In': 'Iniciar sesión',
+      'Sign out': 'Cerrar sesión',
+      'Skill Configuration': 'Configuración de skill',
+      'Skill Detail & Homologation': 'Detalle y homologación de skill',
+      'Skill Requests': 'Solicitudes de skills',
+      'Skill Studio': 'Estudio de skills',
+      'Skills Library': 'Biblioteca de skills',
+      'Skill & Objective': 'Skill y objetivo',
+      'Start': 'Iniciar',
+      'Start Skill': 'Iniciar skill',
+      'Status: All': 'Estado: Todos',
+      'Status': 'Estado',
+      'Version': 'Versión',
+      'Updated': 'Actualizada',
+      'Draft': 'Borrador',
+      'Dependencies': 'Dependencias',
+      'Official Standard': 'Estándar oficial',
+      'Allowed tools': 'Herramientas permitidas',
+      'Blocked tools': 'Herramientas bloqueadas',
+      'Audit requirements': 'Requisitos de auditoría',
+      'No cycles': 'Sin ciclos',
+      'CANONICAL REFERENCE': 'REFERENCIA CANÓNICA',
+      'VERSION HISTORY': 'HISTORIAL DE VERSIONES',
+      '2 duplicates': '2 duplicadas',
+      'Filter by connected system': 'Filtrar por sistema conectado',
+      'Sort skills': 'Ordenar skills',
+      'Sort: Last updated': 'Ordenar: última actualización',
+      'Sort: Skill name (A–Z)': 'Ordenar: nombre de skill (A–Z)',
+      'Sort: Status': 'Ordenar: estado',
+      'Library summary metrics': 'Métricas de la biblioteca',
+      'Duplicate detection notice': 'Aviso de detección de duplicados',
+      'Executable AI Skills Registry': 'Registro de skills de IA ejecutables',
+      'Submit': 'Enviar',
+      'Supplier Validation': 'Validación de proveedores',
+      'Systemic Policy Conflicts': 'Conflictos sistémicos de políticas',
+      'Test in Sandbox': 'Probar en sandbox',
+      'Test Policy': 'Probar política',
+      'Test Skill': 'Probar skill',
+      'The SOVIAK Platform': 'La plataforma SOVIAK',
+      'Tool Request': 'Solicitud de herramienta',
+      'Under Review': 'En revisión',
+      'Upload Logo': 'Subir logo',
+      'Validate Contract': 'Validar contrato',
+      'Validation': 'Validación',
+      'Tools': 'Herramientas',
+      'Workflow': 'Workflow',
+      'Publish Skill': 'Publicar skill',
+      'Validate Supplier': 'Validar proveedor',
+      'Validate Workflow': 'Validar workflow',
+      'Voice (Soon)': 'Voz (próximamente)',
+      'Welcome': 'Bienvenido',
+      'Welcome to SOVIAK': 'Bienvenido a SOVIAK',
+      'What would you like to accomplish?': '¿Qué te gustaría lograr?',
+      'What would you like to accomplish today?': '¿Qué te gustaría lograr hoy?',
+      'Govern, reuse and standardize executable AI skills across your organization.': 'Gobierna, reutiliza y estandariza skills de IA ejecutables en toda tu organización.',
+      'RUNTIME & AUDIT CONTRACT': 'CONTRATO DE RUNTIME Y AUDITORÍA',
+      'Immutable SHA-256 ledger · PII redaction enforced · 7-yr retention': 'Ledger SHA-256 inmutable · redacción de PII obligatoria · retención de 7 años',
+      'Workflows Library': 'Biblioteca de workflows',
+      'Your approved tools': 'Tus herramientas aprobadas',
+      'Your organization has set up SOVIAK to help you complete everyday business tasks safely with company-approved AI skills.': 'Tu organización configuró SOVIAK para ayudarte a completar tareas de negocio de forma segura con skills de IA aprobadas por la empresa.',
+      'Your organization\'s governed AI workspace.': 'Tu espacio de trabajo de IA gobernado por la organización.',
+      'pending': 'pendiente',
+      'approved': 'aprobada',
+      'rejected': 'rechazada',
+      'Completed': 'Completadas',
+      'In Progress': 'En progreso',
+      'Awaiting Approval': 'Esperando aprobación',
+      'Action required': 'Acción requerida',
+      'Failed': 'Fallida',
+      'Empty': 'Vacío',
+      'Unavailable': 'No disponible',
+      'Error': 'Error',
+      'Duplicate': 'Duplicada',
+      'Missing Info': 'Falta información',
+      'Declined': 'Rechazada',
+      'All': 'Todas',
+      'List': 'Lista',
+      'Kanban': 'Kanban',
+      'Last 7 days': 'Últimos 7 días',
+      'Last 24h': 'Últimas 24 h',
+      'Last 30d': 'Últimos 30 días',
+      'Last 7d': 'Últimos 7 días',
+      'Last updated': 'Última actualización',
+      'Current': 'Actual',
+      'Organization Name': 'Nombre de la organización',
+      'Company logo': 'Logo de la empresa',
+      'Company size': 'Tamaño de la empresa',
+      'Industry': 'Industria',
+      'Preferred language': 'Idioma preferido',
+      'Connect Tools': 'Conectar herramientas',
+      'Get Started': 'Comenzar',
+      'Invite Team': 'Invitar equipo',
+      'Workspace': 'Espacio de trabajo',
+      'Continue to Workspace': 'Continuar al espacio de trabajo',
+      'Department': 'Área',
+      'Finance': 'Finanzas',
+      'Operations': 'Operaciones',
+      'Procurement': 'Compras',
+      'Sales': 'Ventas',
+      'Documents': 'Documentos',
+      'Research': 'Investigación',
+      'IT & Support': 'TI y soporte',
+      'Communication': 'Comunicación',
+      'Research & Knowledge': 'Investigación y conocimiento',
+      'Developer Infrastructure': 'Infraestructura de desarrollo',
+      'Enterprise Systems': 'Sistemas empresariales',
+      'SOVIAK — Skill Studio': 'SOVIAK — Estudio de skills',
+      'Open Application Launcher': 'Abrir lanzador de aplicaciones',
+      'Application contextual navigation': 'Navegación contextual de aplicación',
+      'Environment selector': 'Selector de entorno',
+      'Advisory only': 'Solo asesoría',
+      'Translated objective into 4 contract steps. Missing rate-limit policy detected on': 'Objetivo traducido a 4 pasos de contrato. Falta una política de límite de tasa en',
+      'Incident Escalation': 'Escalamiento de incidentes',
+      'Reusable Module': 'Módulo reutilizable',
+      'Independent policy': 'Política independiente',
+      'Branch: severity == SEV-1': 'Rama: severity == SEV-1',
+      'Safe Path': 'Ruta segura',
+      'Approval Gate': 'Punto de aprobación',
+      'Human sign-off': 'Aprobación humana',
+      'Audit Ledger': 'Ledger de auditoría',
+      'Zoom out': 'Alejar',
+      'Zoom in': 'Acercar',
+      'Fit canvas': 'Ajustar lienzo',
+      'Acyclic DAG · 0 cycles': 'DAG acíclico · 0 ciclos',
+      'Contract inspector tabs': 'Pestañas del inspector de contratos',
+      'Execution & Audit Rules': 'Reglas de ejecución y auditoría',
+      'Limits: 60 req/min · 5s timeout': 'Límites: 60 solicitudes/min · 5 s de espera',
+      'Idempotency: incident_id (24h TTL)': 'Idempotencia: incident_id (TTL de 24 h)',
+      'Audit: Immutable SHA-256 ledger + PII redaction': 'Auditoría: ledger SHA-256 inmutable + redacción de PII',
+      'Acyclic DAG Verified': 'DAG acíclico verificado',
+      'Policy consistency': 'Consistencia de políticas',
+      'Dependency validation': 'Validación de dependencias',
+      'Circular dependency detection': 'Detección de dependencias circulares',
+      'Contract integrity (SHA-256)': 'Integridad del contrato (SHA-256)',
+      'VERIFIED': 'VERIFICADO',
+      'Missing permissions / rate cap': 'Permisos faltantes / límite de tasa',
+      'pol_notify_unthrottled requires rate limit before PROD.': 'pol_notify_unthrottled requiere límite de tasa antes de PROD.',
+      'Duplicate skill detection': 'Detección de skill duplicada',
+      'CONFLICT': 'CONFLICTO',
+      'Similar canonical skill:': 'Skill canónica similar:',
+      'Resolve duplicate': 'Resolver duplicado',
+      'Duplicate Canonical Skill Detected': 'Skill canónica duplicada detectada',
+      'Publishing': 'Publicar',
+      'overlaps with an existing Official Standard.': 'se solapa con un estándar oficial existente.',
+      'Recommended Canonical Skill': 'Skill canónica recomendada',
+      'Official Standard': 'Estándar oficial',
+      'Reuse canonical skill': 'Reutilizar skill canónica',
+      'Cancel': 'Cancelar',
+      'Homologate': 'Homologar',
+      'Close modal': 'Cerrar ventana',
+      'Action completed.': 'Acción completada.'
+    };
+
+    function localizeDocument(doc) {
+      doc.documentElement.lang = 'es';
+      if (translations[doc.title]) doc.title = translations[doc.title];
+      const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach((node) => {
+        if (!node.nodeValue.trim() || /^(SCRIPT|STYLE|CODE|PRE)$/.test(node.parentElement?.tagName)) return;
+        const original = node.nodeValue;
+        const trimmed = original.trim();
+        let value = translations[trimmed] || original;
+        if (value === original) {
+          Object.entries(translations)
+            .sort(([left], [right]) => right.length - left.length)
+            .forEach(([from, to]) => {
+              const escaped = from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+              const pattern = /^[A-Za-z]+$/.test(from) ? `\\b${escaped}\\b` : escaped;
+              value = value.replace(new RegExp(pattern, 'g'), to);
+            });
+        }
+        const leading = original.match(/^\s*/)?.[0] || '';
+        const trailing = original.match(/\s*$/)?.[0] || '';
+        if (value !== original && !translations[trimmed]) value = leading + value.trim() + trailing;
+        node.nodeValue = value;
+      });
+      ['aria-label', 'placeholder', 'title'].forEach((attribute) => {
+        doc.querySelectorAll(`[${attribute}]`).forEach((element) => {
+          let value = element.getAttribute(attribute);
+          const exact = translations[value];
+          if (exact) value = exact;
+          else Object.entries(translations).forEach(([from, to]) => {
+            const escaped = from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const pattern = /^[A-Za-z]+$/.test(from) ? `\\b${escaped}\\b` : escaped;
+            value = value.replace(new RegExp(pattern, 'g'), to);
+          });
+          element.setAttribute(attribute, value);
+        });
+      });
+    }
+
+    frame.addEventListener('load', () => {
+      loading.hidden = true;
+      try {
+        localizeDocument(frame.contentDocument);
+        const observer = new MutationObserver(() => localizeDocument(frame.contentDocument));
+        observer.observe(frame.contentDocument.body, { childList: true, subtree: true, characterData: true });
+        frame.contentDocument.addEventListener('click', (event) => {
+          const anchor = event.target.closest('a');
+          if (!anchor) return;
+          const href = anchor.getAttribute('href');
+          if (href && href.startsWith('../')) {
+            event.preventDefault();
+            navigateFromHref(href);
+          }
+        });
+      } catch (_) {
+        loading.hidden = true;
+      }
+    });
+    frame.addEventListener('error', () => {
+      loading.innerHTML = '<div class="error"><h1>No se pudo cargar la pantalla</h1><p>El recurso visual exportado no está disponible.</p></div>';
+    });
+    window.addEventListener('popstate', () => navigate(new URLSearchParams(location.search).get('screen') || 'overview'));
+    navigate(initial);
+  </script>
+</body>
+</html>

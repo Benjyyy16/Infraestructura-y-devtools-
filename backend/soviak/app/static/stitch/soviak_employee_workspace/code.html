@@ -1,0 +1,427 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Employee Home</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Odoo-Inspired Top Navigation Bar (No Permanent Left Sidebar) -->
+    <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../launcher/EmployeeLauncher.html" title="Open Application Launcher" aria-label="Open Application Launcher" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
+          <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+        </a>
+        <a href="../launcher/EmployeeLauncher.html" class="flex items-center gap-2 shrink-0">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA5MiIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJzb3ZpYWsgaWNvbiI+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC41IDM0LjVWMjQuNWMwLTExIDguOC0xOS41IDE5LjUtMTkuNXMxOS41IDguNSAxOS41IDE5LjV2MTBINjJjNS44IDAgMTAuNSA0LjcgMTAuNSAxMC41djI1YzAgNi42LTUuNCAxMi0xMiAxMmgtNDFjLTYuNiAwLTEyLTUuNC0xMi0xMlY0NWMwLTUuOCA0LjctMTAuNSAxMC41LTEwLjVoMi41Wm05LjUtMTB2MTBoMjB2LTEwYzAtNS41LTQuNS0xMC0xMC0xMHMtMTAgNC41LTEwIDEwWk00MCA0MmMtNC44IDAtOC4yIDEuOC05LjIgNi44TDI5LjUgNTNoMjFsLTEuMy00LjJjLTEtNS00LjQtNi44LTkuMi02LjhaTTIxIDU1aDM4djIuOEgyMVY1NVptNi4yIDUuMmMtMi4yIDAtNCAxLjgtNCA0djEuNWMwIDMuMiAyLjYgNS44IDUuOCA1LjhoMi42YzIuNiAwIDQuOC0xLjcgNS41LTQuMWg1LjhjLjcgMi40IDIuOSA0LjEgNS41IDQuMUg1MWMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=" alt="soviak" class="w-5 h-5 shrink-0">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">SOVIAK</span>
+        </a>
+        <span class="hidden md:inline-block h-4 w-px bg-border-subtle shrink-0" aria-hidden="true"></span>
+        <span data-design-text-token="label-md" class="hidden md:inline font-label text-label-md text-text-secondary truncate">Meridian Financial</span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1.5 text-text-secondary hover:text-on-surface">
+          <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Search skills or tasks...</span>
+          <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
+        </button>
+
+        <a href="#notifications" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
+          <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
+        </a>
+
+        <a href="#profile" title="Elena — Operations" class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">E</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Employee Home Content -->
+    <main class="flex-1 px-4 py-8 lg:px-8 max-w-5xl w-full mx-auto flex flex-col gap-8">
+
+      <!-- State Preview Bar (Quiet Top Strip) -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 text-allow-text">
+          <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Employee Workspace</span>
+        </span>
+        <div role="group" aria-label="Employee view state preview" class="inline-flex flex-wrap items-center rounded-full bg-surface border border-border-subtle p-0.5">
+          <button type="button" data-estate="live" class="estate-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Live</span></button>
+          <button type="button" data-estate="first" class="estate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">First-Time</span></button>
+          <button type="button" data-estate="empty" class="estate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Empty</span></button>
+          <button type="button" data-estate="loading" class="estate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Loading</span></button>
+          <button type="button" data-estate="unavailable" class="estate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Unavailable</span></button>
+        </div>
+      </div>
+
+      <!-- 1. WELCOME SECTION + PROMINENT AI INPUT -->
+      <section class="flex flex-col items-center text-center gap-5 pt-2">
+        <div>
+          <h1 data-design-text-token="display-md" class="font-headline text-display-md-mobile sm:text-display-md text-on-background">Good morning, Elena.</h1>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-text-secondary mt-1.5">What would you like to accomplish today?</p>
+        </div>
+
+        <form id="emp-ai-form" class="w-full max-w-2xl bg-surface border border-border rounded-lg p-2.5 flex flex-col gap-2 focus-within:border-accent transition-colors duration-state-change">
+          <div class="flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-accent ml-2 shrink-0" aria-hidden="true"></i>
+            <input id="emp-ai-input" type="text" placeholder="Describe what you need to do..." aria-label="Describe what you need to do" class="flex-1 min-w-0 bg-transparent border-0 text-body-md text-on-surface placeholder:text-text-secondary focus:ring-0">
+            <button type="submit" class="rounded-full bg-primary text-on-primary px-4 py-2 text-label-md hover:bg-accent hover:text-on-accent shrink-0">Start</button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-1 border-t border-border-subtle">
+            <div class="flex items-center gap-2">
+              <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border-subtle hover:border-border px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface">
+                <i data-lucide="paperclip" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Attach file (PDF, CSV)</span>
+              </button>
+              <button type="button" title="Voice input coming soon" class="inline-flex items-center gap-1.5 rounded-full bg-background border border-border-subtle px-2.5 py-1 text-label-sm text-text-secondary">
+                <i data-lucide="mic" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Voice (Soon)</span>
+              </button>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Company-approved tools only</span>
+          </div>
+        </form>
+
+        <!-- 2. QUICK ACTIONS (Raycast-style compact pills) -->
+        <div aria-label="Quick actions" class="flex flex-wrap items-center justify-center gap-2 max-w-2xl">
+          <button type="button" class="quick-btn inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-accent px-3 py-1.5 text-label-sm text-on-surface transition-colors duration-state-change">
+            <i data-lucide="package-search" class="w-3.5 h-3.5 text-accent" aria-hidden="true"></i>
+            <span>Check inventory</span>
+          </button>
+          <button type="button" class="quick-btn inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-accent px-3 py-1.5 text-label-sm text-on-surface transition-colors duration-state-change">
+            <i data-lucide="file-search" class="w-3.5 h-3.5 text-accent" aria-hidden="true"></i>
+            <span>Analyze a document</span>
+          </button>
+          <button type="button" class="quick-btn inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-accent px-3 py-1.5 text-label-sm text-on-surface transition-colors duration-state-change">
+            <i data-lucide="building-2" class="w-3.5 h-3.5 text-accent" aria-hidden="true"></i>
+            <span>Validate a supplier</span>
+          </button>
+          <button type="button" class="quick-btn inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-accent px-3 py-1.5 text-label-sm text-on-surface transition-colors duration-state-change">
+            <i data-lucide="file-bar-chart" class="w-3.5 h-3.5 text-accent" aria-hidden="true"></i>
+            <span>Generate a report</span>
+          </button>
+          <button type="button" class="quick-btn inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-accent px-3 py-1.5 text-label-sm text-on-surface transition-colors duration-state-change">
+            <i data-lucide="book-open" class="w-3.5 h-3.5 text-accent" aria-hidden="true"></i>
+            <span>Search company information</span>
+          </button>
+          <button type="button" class="quick-btn inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-accent px-3 py-1.5 text-label-sm text-text-secondary hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Request a new capability</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. ODOO-INSPIRED APPLICATION LAUNCHER GRID -->
+      <section aria-label="Employee applications" class="flex flex-col gap-3">
+        <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-text-secondary">Applications</h2>
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-3">
+          <a href="#assistant" class="group flex flex-col items-center gap-2 p-3 rounded-md bg-surface border border-border-subtle hover:border-accent transition-colors duration-state-change">
+            <span class="w-11 h-11 rounded-DEFAULT bg-primary-container border border-accent/30 flex items-center justify-center"><i data-lucide="sparkles" class="w-5 h-5 text-accent"></i></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">AI Assistant</span>
+          </a>
+          <a href="#explore" class="group flex flex-col items-center gap-2 p-3 rounded-md bg-surface border border-border-subtle hover:border-accent transition-colors duration-state-change">
+            <span class="w-11 h-11 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center"><i data-lucide="compass" class="w-5 h-5 text-on-surface group-hover:text-accent"></i></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">Explore Skills</span>
+          </a>
+          <a href="#tasks" class="group flex flex-col items-center gap-2 p-3 rounded-md bg-surface border border-border-subtle hover:border-accent transition-colors duration-state-change">
+            <span class="w-11 h-11 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center"><i data-lucide="check-circle-2" class="w-5 h-5 text-on-surface group-hover:text-accent"></i></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">My Tasks</span>
+          </a>
+          <a href="#activity" class="group flex flex-col items-center gap-2 p-3 rounded-md bg-surface border border-border-subtle hover:border-accent transition-colors duration-state-change">
+            <span class="w-11 h-11 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center"><i data-lucide="clock" class="w-5 h-5 text-on-surface group-hover:text-accent"></i></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">My Activity</span>
+          </a>
+          <a href="#favorites" class="group flex flex-col items-center gap-2 p-3 rounded-md bg-surface border border-border-subtle hover:border-accent transition-colors duration-state-change">
+            <span class="w-11 h-11 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center"><i data-lucide="star" class="w-5 h-5 text-on-surface group-hover:text-accent"></i></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">Favorites</span>
+          </a>
+          <a href="#help" class="group flex flex-col items-center gap-2 p-3 rounded-md bg-surface border border-border-subtle hover:border-accent transition-colors duration-state-change">
+            <span class="w-11 h-11 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center"><i data-lucide="life-buoy" class="w-5 h-5 text-text-secondary group-hover:text-accent"></i></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">Help &amp; Support</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- LIVE CONTENT: Recommended Skills + Recent Activity + Pending Actions -->
+      <div id="emp-live-content" class="flex flex-col gap-8">
+
+        <!-- 4. RECOMMENDED SKILLS -->
+        <section class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Recommended for your team</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Procurement &amp; Operations</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <article class="bg-surface border border-border-subtle hover:border-border rounded-md p-4 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent">Procurement</span>
+                  <button type="button" aria-label="Favorite skill" class="fav-btn text-text-secondary hover:text-review-text"><i data-lucide="star" class="w-4 h-4"></i></button>
+                </div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Validate a Supplier</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Verify tax registration, compliance standing, and onboarding status before placing an order.</p>
+                <div class="flex flex-wrap items-center gap-2 pt-1 text-label-sm text-text-secondary">
+                  <span>~30 sec</span>
+                  <span>·</span>
+                  <span class="text-allow-text">No approval needed</span>
+                </div>
+              </div>
+              <button type="button" class="self-start rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md hover:bg-accent hover:text-on-accent">Start</button>
+            </article>
+
+            <article class="bg-surface border border-border-subtle hover:border-border rounded-md p-4 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent">Operations</span>
+                  <button type="button" aria-label="Favorite skill" class="fav-btn text-text-secondary hover:text-review-text"><i data-lucide="star" class="w-4 h-4"></i></button>
+                </div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Check Warehouse Stock</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">View current inventory levels and reorder thresholds across regional warehouses.</p>
+                <div class="flex flex-wrap items-center gap-2 pt-1 text-label-sm text-text-secondary">
+                  <span>~15 sec</span>
+                  <span>·</span>
+                  <span class="text-allow-text">No approval needed</span>
+                </div>
+              </div>
+              <button type="button" class="self-start rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md hover:bg-accent hover:text-on-accent">Start</button>
+            </article>
+
+            <article class="bg-surface border border-border-subtle hover:border-border rounded-md p-4 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent">Finance Ops</span>
+                  <button type="button" aria-label="Favorite skill" class="fav-btn text-text-secondary hover:text-review-text"><i data-lucide="star" class="w-4 h-4"></i></button>
+                </div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Update Supplier Bank Details</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Submit an IBAN or routing update for an existing supplier account.</p>
+                <div class="flex flex-wrap items-center gap-2 pt-1 text-label-sm text-text-secondary">
+                  <span>~2 min</span>
+                  <span>·</span>
+                  <span class="text-review-text">Requires manager approval</span>
+                </div>
+              </div>
+              <button type="button" class="self-start rounded-full bg-surface-elevated border border-border hover:border-accent px-4 py-1.5 text-label-md text-on-surface">Start</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- 5. RECENT ACTIVITY + PENDING ACTIONS -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Recent Activity (7 cols) -->
+          <div class="lg:col-span-7 bg-surface border border-border-subtle rounded-md p-5 flex flex-col gap-3">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Recent activity</h2>
+            <div class="divide-y divide-border-subtle">
+              <div class="py-3 flex items-center justify-between gap-3">
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Quarterly Supplier Summary</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Drafted from approved vendor records · 18m ago</p>
+                </div>
+                <span class="rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 text-allow-text text-label-sm whitespace-nowrap">Completed</span>
+              </div>
+              <div class="py-3 flex items-center justify-between gap-3">
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">EU-02 Inventory Reorder Check</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Gathering warehouse stock figures · Just now</p>
+                </div>
+                <span class="rounded-full bg-primary-container border border-accent/30 px-2.5 py-0.5 text-on-primary-container text-label-sm whitespace-nowrap">In progress</span>
+              </div>
+              <div class="py-3 flex items-center justify-between gap-3">
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Nordic Logistics Bank Update</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Sent to Marcus Chen for sign-off · 42m ago</p>
+                </div>
+                <span class="rounded-full bg-review-surface border border-review-border px-2.5 py-0.5 text-review-text text-label-sm whitespace-nowrap">Awaiting approval</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pending Actions (5 cols) -->
+          <div class="lg:col-span-5 bg-surface border border-border-subtle rounded-md p-5 flex flex-col gap-3">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Needs your attention</h2>
+            <div class="rounded-DEFAULT bg-review-surface/60 border border-review-border p-3.5 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Missing tax certificate</span>
+                <span class="rounded-full bg-review-surface border border-review-border px-2 py-0.5 text-review-text text-label-sm">Action required</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Upload the 2026 W-9 form for Apex Freight to finish vendor onboarding.</p>
+              <button type="button" class="self-start rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent">Upload Document</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- EDGE STATES: First-time / Empty / Loading / Unavailable -->
+      <section id="emp-state-panel" class="hidden bg-surface border border-border-subtle rounded-md p-10 flex flex-col items-center justify-center text-center gap-3 min-h-[260px]">
+        <h2 id="emp-state-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Welcome to SOVIAK</h2>
+        <p id="emp-state-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary max-w-md">Start by typing what you need above, or pick a quick action to run your first company-approved skill.</p>
+        <button type="button" onclick="setEmpState(&#39;live&#39;)" class="rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md">Show Live Workspace</button>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      document.querySelectorAll('.quick-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('emp-ai-input').value = btn.textContent.trim();
+          document.getElementById('emp-ai-input').focus();
+        });
+      });
+
+      document.querySelectorAll('.fav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('text-review-text');
+        });
+      });
+
+      const estateMeta = {
+        first: { title: 'Welcome to your SOVIAK workspace', desc: 'You have not run any tasks yet. Describe what you need above or choose a quick action to get started.' },
+        empty: { title: 'No recent tasks yet', desc: 'Your completed tasks and pending approvals will appear here once you run a skill.' },
+        loading: { title: 'Loading your approved skills...', desc: 'Fetching personalized recommendations for Procurement & Operations.' },
+        unavailable: { title: 'Skill temporarily unavailable', desc: 'This capability is currently paused by your workspace administrator. Try again later or request assistance.' }
+      };
+
+      window.setEmpState = function (st) {
+        document.querySelectorAll('.estate-btn').forEach((b) => {
+          const on = b.dataset.estate === st;
+          b.className = on
+            ? 'estate-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-on-surface whitespace-nowrap'
+            : 'estate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap';
+        });
+        const live = document.getElementById('emp-live-content');
+        const panel = document.getElementById('emp-state-panel');
+        if (st === 'live') {
+          panel.classList.add('hidden');
+          live.classList.remove('hidden');
+        } else {
+          live.classList.add('hidden');
+          panel.classList.remove('hidden');
+          document.getElementById('emp-state-title').textContent = estateMeta[st].title;
+          document.getElementById('emp-state-desc').textContent = estateMeta[st].desc;
+        }
+      };
+
+      document.querySelectorAll('.estate-btn').forEach((b) => {
+        b.addEventListener('click', () => window.setEmpState(b.dataset.estate));
+      });
+    })();
+  </script>
+
+
+</body></html>

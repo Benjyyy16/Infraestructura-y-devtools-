@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Sign In</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <main class="min-h-[1024px] flex flex-col items-center justify-center p-4 lg:p-8 relative overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Subtle Violet-Blue Ambient Glow -->
+    <div aria-hidden="true" class="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[640px] h-[320px] rounded-full opacity-20" style="background: radial-gradient(circle, #405bff 0%, transparent 70%);"></div>
+
+    <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch relative z-10">
+
+      <!-- Left: Shared Google Sign-In Card -->
+      <section aria-label="Sign in to SOVIAK" class="lg:col-span-6 bg-surface border border-border-subtle rounded-lg p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div class="flex flex-col gap-5">
+          <!-- Original SOVIAK Logo -->
+          <div class="flex items-center gap-2.5">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMTEwIiBmaWxsPSJub25lIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9InNvdmlhayI+CiAgPCEtLSBzIC0tPgogIDxwYXRoIGQ9Ik00Ni41IDg1LjVjLTE1LjIgMC0yNC44LTcuNC0yNi4yLTE4LjhoMTMuNWMxLjEgNS4yIDUuNCA4LjIgMTIuOCA4LjIgNy4xIDAgMTEuMi0yLjcgMTEuMi02LjggMC00LjEtMy40LTUuOS0xMS41LTcuNGwtNy41LTEuNGMtMTEuOC0yLjItMTcuNi03LjYtMTcuNi0xNi43IDAtMTAuNyA5LjQtMTcuOSAyMy42LTE3LjkgMTQuMSAwIDIzLjEgNi44IDI0LjQgMTcuNkg1NmMtMS4xLTQuNi00LjktNy4yLTExLjItNy4yLTYuNCAwLTEwLjEgMi41LTEwLjEgNi4zIDAgMy43IDMuMSA1LjQgMTAuNiA2LjhsNy42IDEuNGMxMi43IDIuMyAxOC42IDcuNyAxOC42IDE3LjEgMCAxMS41LTkuNiAxOS0yNSAxOVoiIGZpbGw9IiNmZmZmZmYiLz4KICA8IS0tIG86IHBhZGxvY2sgd2l0aCBpbmNvZ25pdG8gaGF0ICYgZ2xhc3NlcyAtLT4KICA8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTg4IDM4VjI4YzAtMTEgOC44LTE5LjUgMTkuNS0xOS41UzEyNyAxNyAxMjcgMjh2MTBoMi41YzUuOCAwIDEwLjUgNC43IDEwLjUgMTAuNXYyNWMwIDYuNi01LjQgMTItMTIgMTJIODdjLTYuNiAwLTEyLTUuNC0xMi0xMnYtMjVDNzUgNDIuNyA3OS43IDM4IDg1LjUgMzhIODhabTkuNS0xMHYxMGgyMFYyOGMwLTUuNS00LjUtMTAtMTAtMTBzLTEwIDQuNS0xMCAxMFptMTAgMTcuNWMtNC44IDAtOC4yIDEuOC05LjIgNi44bC0xLjMgNC4yaDIxbC0xLjMtNC4yYy0xLTUtNC40LTYuOC05LjItNi44Wk04OC41IDU4LjVoMzh2Mi44aC0zOHYtMi44Wm02LjIgNS4yYy0yLjIgMC00IDEuOC00IDR2MS41YzAgMy4yIDIuNiA1LjggNS44IDUuOGgyLjZjMi42IDAgNC44LTEuNyA1LjUtNC4xaDUuOGMuNyAyLjQgMi45IDQuMSA1LjUgNC4xaDIuNmMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSB2IC0tPgogIDxwYXRoIGQ9Ik0xNDQuNSAyNi41aDE1LjJsMTMuOCA0MS44TDE4Ny4zIDI2LjVoMTQuOGwtMjEuMiA1Ny41aC0xNS4ybC0yMS4yLTU3LjVaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSBpOiB2ZXJ0aWNhbCBrZXkgLS0+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMTkuNSAxNmMtNi45IDAtMTIuNSA1LjYtMTIuNSAxMi41IDAgNS41IDMuNiAxMC4yIDguNSAxMS44Vjc5YzAgMi44IDIuMiA1IDUgNXM1LTIuMiA1LTV2LTQuNWg2LjVjMS45IDAgMy41LTEuNiAzLjUtMy41cy0xLjYtMy41LTMuNS0zLjVoLTYuNXYtNS41aDYuNWMxLjkgMCAzLjUtMS42IDMuNS0zLjVzLTEuNi0zLjUtMy41LTMuNWgtNi41VjQwLjNjNC45LTEuNiA4LjUtNi4zIDguNS0xMS44IDAtNi45LTUuNi0xMi41LTEyLjUtMTIuNVptMCA3LjVhNSA1IDAgMSAwIDAgMTAgNSA1IDAgMCAwIDAtMTBaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSBhIC0tPgogIDxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjYxLjIgODUuNWMtMTIgMC0yMC4yLTYuOC0yMC4yLTE3LjIgMC0xMC42IDguNS0xNi40IDIyLjgtMTcuMmwxMS43LS43di0yLjJjMC01LjgtMy43LTktMTAuNS05LTYgMC05LjcgMi40LTEwLjcgNi44aC0xMy4yYzEuMi0xMS4xIDEwLjItMTggMjQuNC0xOCAxNS4xIDAgMjMuOCA3LjUgMjMuOCAyMC41Vjg0aC0xMy40di03LjVjLTMuMyA1LjUtOC40IDktMTQuNyA5Wm00LjEtMTAuOGM2LjIgMCAxMC4yLTQuMiAxMC4yLTEwLjR2LTQuMmwtOS41LjZjLTYuOS40LTEwLjYgMi44LTEwLjYgNy4xIDAgNC4zIDMuNyA2LjkgOS45IDYuOVoiIGZpbGw9IiNmZmZmZmYiLz4KICA8IS0tIGsgLS0+CiAgPHBhdGggZD0iTTI5OSAxMmgxNHY0MS4ybDIyLjgtMjYuN2gxNi41bC0yMi40IDI1LjRMMzU0IDg0aC0xNi42bC0xOC4xLTIzLjUtNi4zIDdWODRoLTE0VjEyWiIgZmlsbD0iI2ZmZmZmZiIvPgo8L3N2Zz4K" alt="soviak" class="h-6 w-auto shrink-0">
+          </div>
+
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">Sign in to your organization</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-1.5">Use your verified Google Workspace account. SOVIAK routes you to the Admin Console or Employee Workspace based on your assigned permissions.</p>
+          </div>
+
+          <!-- Shared Google Sign-In CTA -->
+          <button id="btn-google-signin" type="button" class="w-full inline-flex items-center justify-center gap-3 rounded-full bg-surface-elevated border border-border hover:border-accent px-5 py-3 text-on-surface transition-colors duration-state-change">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+            </svg>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">Continue with Google</span>
+          </button>
+
+          <div class="flex items-center justify-between text-mono-sm font-mono bg-background border border-border-subtle rounded-DEFAULT px-3 py-2">
+            <span class="text-text-secondary">Identity Provider</span>
+            <span class="text-allow-text">Firebase Auth · Google SSO</span>
+          </div>
+        </div>
+
+        <!-- Backend Authorization Notice -->
+        <div class="rounded-DEFAULT bg-primary-container/40 border border-accent/30 p-3 flex items-start gap-2.5">
+          <i data-lucide="shield-check" class="w-4 h-4 text-accent shrink-0 mt-0.5" aria-hidden="true"></i>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Access to the Admin Console is enforced independently by backend authorization after verifying organization membership and role claims.</p>
+        </div>
+      </section>
+
+      <!-- Right: Role-Based Workspace Routing Preview -->
+      <section aria-label="Role-based workspace routing" class="lg:col-span-6 bg-surface border border-border-subtle rounded-lg p-6 sm:p-8 flex flex-col justify-between gap-5">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent uppercase tracking-wider">Role-Based Routing Specification</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-1">Two experiences, one governed platform</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-1">Select a verified role below to preview post-login routing:</p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <!-- Admin Console Route -->
+          <a href="../overview/Overview.html" class="group rounded-md bg-surface-elevated border border-border hover:border-accent p-4 flex items-start justify-between gap-3 transition-colors duration-state-change">
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">SOVIAK Admin Console</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-primary-container border border-accent/30 text-on-primary-container px-2 py-0.5 rounded-full whitespace-nowrap">ADMIN / ENG / APPROVER</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Technical control plane for executable contracts, Policy Engine rules, approvals, and audit trails.</p>
+            </div>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-text-secondary group-hover:text-accent shrink-0 mt-1" aria-hidden="true"></i>
+          </a>
+
+          <!-- Employee Workspace Route -->
+          <a href="../employee-home/EmployeeHome.html" class="group rounded-md bg-surface-elevated border border-border hover:border-accent p-4 flex items-start justify-between gap-3 transition-colors duration-state-change">
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">SOVIAK Employee Workspace</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-allow-surface border border-allow-border text-allow-text px-2 py-0.5 rounded-full whitespace-nowrap">EMPLOYEE</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Approachable, task-oriented workspace to run approved company AI skills and track requests in plain language.</p>
+            </div>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-text-secondary group-hover:text-accent shrink-0 mt-1" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="pt-3 border-t border-border-subtle flex items-center justify-between text-label-sm text-text-secondary">
+          <span>Organization: Meridian Financial</span>
+          <span class="font-mono text-mono-sm">org_meridian</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Policy Engine</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Main Workspace Area (Odoo-Inspired Horizontal Application Shell) -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="../launcher/AdminLauncher.html" title="Open Application Launcher" aria-label="Open Application Launcher" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
+            <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+          <a href="../launcher/AdminLauncher.html" class="flex items-center gap-2 shrink-0">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA5MiIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJzb3ZpYWsgaWNvbiI+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC41IDM0LjVWMjQuNWMwLTExIDguOC0xOS41IDE5LjUtMTkuNXMxOS41IDguNSAxOS41IDE5LjV2MTBINjJjNS44IDAgMTAuNSA0LjcgMTAuNSAxMC41djI1YzAgNi42LTUuNCAxMi0xMiAxMmgtNDFjLTYuNiAwLTEyLTUuNC0xMi0xMlY0NWMwLTUuOCA0LjctMTAuNSAxMC41LTEwLjVoMi41Wm05LjUtMTB2MTBoMjB2LTEwYzAtNS41LTQuNS0xMC0xMC0xMHMtMTAgNC41LTEwIDEwWk00MCA0MmMtNC44IDAtOC4yIDEuOC05LjIgNi44TDI5LjUgNTNoMjFsLTEuMy00LjJjLTEtNS00LjQtNi44LTkuMi02LjhaTTIxIDU1aDM4djIuOEgyMVY1NVptNi4yIDUuMmMtMi4yIDAtNCAxLjgtNCA0djEuNWMwIDMuMiAyLjYgNS44IDUuOCA1LjhoMi42YzIuNiAwIDQuOC0xLjcgNS41LTQuMWg1LjhjLjcgMi40IDIuOSA0LjEgNS41IDQuMUg1MWMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=" alt="soviak" class="w-5 h-5 shrink-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">Governance</span>
+          </a>
+          <span class="hidden md:inline-block h-4 w-px bg-border-subtle shrink-0" aria-hidden="true"></span>
+          <nav aria-label="Application contextual navigation" class="hidden md:flex items-center gap-1 overflow-x-auto">
+            <a href="../policy-engine/PolicyEngine.html" class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Policies</span></a>
+            <a href="../approvals/Approvals.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Approvals</span></a>
+            <a href="../activity/Activity.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Activity</span></a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="hidden xl:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface">
+            <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Search...</span>
+            <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
+          </button>
+          <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Meridian Financial</span>
+          </button>
+          <div role="group" aria-label="Environment selector" class="hidden sm:inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5 shrink-0">
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-on-surface">
+              <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">PROD</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">SANDBOX</span>
+            </button>
+          </div>
+          <a href="../approvals/Approvals.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
+          </a>
+          <a href="../settings/Settings.html" title="Elena Vance — Principal AI SecOps" class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0"><span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">EV</span></a>
+        </div>
+      </header>
+
+      <!-- Main Policy Engine Content -->
+      <main class="flex-1 px-4 py-5 lg:px-6 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Header -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">Policy Engine</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-0.5 text-pretty">
+              Define the boundaries of autonomous execution. Deterministic pre-execution evaluation independent of model recommendations.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
+            <button id="btn-test-policy" type="button" class="rounded-full bg-surface-elevated border border-border px-3.5 py-1.5 text-label-md text-on-surface hover:border-accent whitespace-nowrap">Test Policy</button>
+            <button id="btn-import-policy" type="button" class="rounded-full bg-surface-elevated border border-border px-3.5 py-1.5 text-label-md text-on-surface hover:bg-surface-hover whitespace-nowrap">Import Policy</button>
+            <button id="btn-create-policy" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md border border-accent/40 hover:bg-accent hover:text-on-accent whitespace-nowrap">
+              <i data-lucide="plus" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Create Policy</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Sub-Workspace Tabs + State Preview -->
+        <div class="border-b border-border-subtle flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div role="tablist" aria-label="Policy Engine sections" class="flex items-center gap-5 overflow-x-auto">
+            <button type="button" role="tab" aria-selected="true" data-tab="library" class="pe-tab pb-2.5 border-b-2 border-accent font-label text-label-md text-on-surface whitespace-nowrap">Policy Library</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="editor" class="pe-tab pb-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Policy Editor</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="invariants" class="pe-tab pb-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Business Invariants</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="simulator" class="pe-tab pb-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Policy Simulator</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="integrity" class="pe-tab pb-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Policy Integrity</button>
+          </div>
+
+          <div role="group" aria-label="Preview state" class="inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5 self-start lg:self-auto mb-2 lg:mb-1 shrink-0">
+            <button type="button" data-pstate="live" class="pstate-btn rounded-full bg-surface-elevated border border-border px-2.5 py-0.5 font-mono text-mono-sm text-on-surface">Live</button>
+            <button type="button" data-pstate="loading" class="pstate-btn rounded-full px-2.5 py-0.5 font-mono text-mono-sm text-text-secondary">Loading</button>
+            <button type="button" data-pstate="empty" class="pstate-btn rounded-full px-2.5 py-0.5 font-mono text-mono-sm text-text-secondary">Empty</button>
+            <button type="button" data-pstate="conflict" class="pstate-btn rounded-full px-2.5 py-0.5 font-mono text-mono-sm text-text-secondary">Conflict</button>
+            <button type="button" data-pstate="error" class="pstate-btn rounded-full px-2.5 py-0.5 font-mono text-mono-sm text-text-secondary">Error</button>
+          </div>
+        </div>
+
+        <!-- TAB 1: POLICY LIBRARY -->
+        <section id="pe-library" class="pe-panel rounded-lg bg-surface border border-border-subtle flex flex-col">
+          <div class="p-4 border-b border-border-subtle flex flex-wrap items-center gap-2.5">
+            <div class="relative flex-1 min-w-[220px] max-w-sm">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+              <input id="pol-search" type="search" placeholder="Search policies, rules, or skills..." aria-label="Search policies" class="w-full rounded-full bg-background border border-border-subtle pl-8 pr-3 py-1.5 text-body-sm text-on-surface placeholder:text-text-secondary focus:border-accent focus:ring-1 focus:ring-accent">
+            </div>
+            <select aria-label="Filter by scope" class="rounded-full bg-background border border-border-subtle px-3 py-1.5 text-label-md text-on-surface">
+              <option>Scope: All</option>
+              <option>Organization</option>
+              <option>Workflow</option>
+              <option>Skill</option>
+            </select>
+            <select aria-label="Filter by enforcement status" class="rounded-full bg-background border border-border-subtle px-3 py-1.5 text-label-md text-on-surface">
+              <option>Status: All</option>
+              <option>Enforcing</option>
+              <option>Review Only</option>
+            </select>
+            <select aria-label="Filter by risk level" class="rounded-full bg-background border border-border-subtle px-3 py-1.5 text-label-md text-on-surface">
+              <option>Risk: All</option>
+              <option>Critical</option>
+              <option>High</option>
+              <option>Standard</option>
+            </select>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border-subtle bg-surface-elevated/40 whitespace-nowrap">
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Policy Name</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Scope</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Version</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Associated Skills</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Enforcement</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Risk</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary text-right">Modified</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle">
+                <tr class="hover:bg-surface-elevated/50 transition-colors">
+                  <td class="px-4 py-3 font-mono text-mono-sm text-on-surface">pol_zero_trust_priv</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-text-secondary">Organization</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-on-surface">v4.1.0</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-text-secondary tabular-nums">142 skills</td>
+                  <td class="px-4 py-3"><span class="rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 font-mono text-mono-sm text-allow-text">Enforcing</span></td>
+                  <td class="px-4 py-3"><span class="rounded-full bg-deny-surface border border-deny-border px-2 py-0.5 font-mono text-label-sm text-deny-text">Critical</span></td>
+                  <td class="px-4 py-3 text-right font-mono text-mono-sm text-text-secondary tabular-nums">2h ago</td>
+                  <td class="px-4 py-3 text-right"><button type="button" class="edit-pol-btn whitespace-nowrap rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-md text-on-surface hover:border-accent">Edit Rules</button></td>
+                </tr>
+                <tr class="hover:bg-surface-elevated/50 transition-colors">
+                  <td class="px-4 py-3 font-mono text-mono-sm text-on-surface">pol_pii_egress_02</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-text-secondary">Organization</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-on-surface">v2.0.4</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-text-secondary tabular-nums">38 skills</td>
+                  <td class="px-4 py-3"><span class="rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 font-mono text-mono-sm text-allow-text">Enforcing</span></td>
+                  <td class="px-4 py-3"><span class="rounded-full bg-review-surface border border-review-border px-2 py-0.5 font-mono text-label-sm text-review-text">High</span></td>
+                  <td class="px-4 py-3 text-right font-mono text-mono-sm text-text-secondary tabular-nums">1d ago</td>
+                  <td class="px-4 py-3 text-right"><button type="button" class="edit-pol-btn whitespace-nowrap rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-md text-on-surface hover:border-accent">Edit Rules</button></td>
+                </tr>
+                <tr class="hover:bg-surface-elevated/50 transition-colors">
+                  <td class="px-4 py-3 font-mono text-mono-sm text-on-surface">pol_sap_ledger_lock</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-text-secondary">Workflow</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-on-surface">v1.3.0</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-text-secondary tabular-nums">6 workflows</td>
+                  <td class="px-4 py-3"><span class="rounded-full bg-review-surface border border-review-border px-2.5 py-0.5 font-mono text-mono-sm text-review-text">Shadow</span></td>
+                  <td class="px-4 py-3"><span class="rounded-full bg-review-surface border border-review-border px-2 py-0.5 font-mono text-label-sm text-review-text">High</span></td>
+                  <td class="px-4 py-3 text-right font-mono text-mono-sm text-text-secondary tabular-nums">3d ago</td>
+                  <td class="px-4 py-3 text-right"><button type="button" class="edit-pol-btn whitespace-nowrap rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-md text-on-surface hover:border-accent">Edit Rules</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 2: POLICY EDITOR (Split-Panel Visual Rule Builder + Policy as Code) -->
+        <section id="pe-editor" class="pe-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Left: Visual Rule Builder -->
+          <div class="lg:col-span-6 rounded-lg bg-surface border border-border-subtle p-4 flex flex-col gap-3.5">
+            <div class="flex items-center justify-between pb-2 border-b border-border-subtle">
+              <span class="font-title text-title-sm text-on-surface">Visual Rule Builder · pol_zero_trust_priv</span>
+              <span class="font-mono text-mono-sm text-accent">v4.1.0</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-md bg-surface-elevated border border-border-subtle p-3">
+                <span class="font-label text-label-sm text-allow-text uppercase">Allowed operations</span>
+                <p class="font-mono text-mono-sm text-on-surface mt-1">slack.chat.postMessage</p>
+              </div>
+              <div class="rounded-md bg-surface-elevated border border-border-subtle p-3">
+                <span class="font-label text-label-sm text-deny-text uppercase">Blocked operations</span>
+                <p class="font-mono text-mono-sm text-on-surface mt-1">okta.access.grant_admin</p>
+              </div>
+              <div class="rounded-md bg-surface-elevated border border-border-subtle p-3">
+                <span class="font-label text-label-sm text-review-text uppercase">Approval-required</span>
+                <p class="font-mono text-mono-sm text-on-surface mt-1">sap.vendor.upsertBank</p>
+              </div>
+              <div class="rounded-md bg-surface-elevated border border-border-subtle p-3">
+                <span class="font-label text-label-sm text-text-secondary uppercase">Financial &amp; Freq Limits</span>
+                <p class="font-mono text-mono-sm text-on-surface mt-1">$5,000 max · 30 req/min</p>
+              </div>
+              <div class="rounded-md bg-surface-elevated border border-border-subtle p-3">
+                <span class="font-label text-label-sm text-text-secondary uppercase">Data &amp; Argument Rules</span>
+                <p class="font-mono text-mono-sm text-on-surface mt-1">Mask SSN/IBAN · No * wildcards</p>
+              </div>
+              <div class="rounded-md bg-surface-elevated border border-border-subtle p-3">
+                <span class="font-label text-label-sm text-text-secondary uppercase">Concurrency &amp; Continuity</span>
+                <p class="font-mono text-mono-sm text-on-surface mt-1">Cap: 1/pool · Min 1 healthy node</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Policy as Code -->
+          <div class="lg:col-span-6 rounded-lg bg-surface border border-border-subtle flex flex-col overflow-hidden">
+            <div class="px-4 py-2.5 border-b border-border-subtle bg-surface-elevated/40 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-mono-sm text-on-surface">pol_zero_trust_priv.yaml</span>
+                <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 font-mono text-label-sm text-allow-text">Valid</span>
+              </div>
+              <button id="btn-copy-policy-code" type="button" class="rounded-full bg-surface-elevated border border-border px-2.5 py-0.5 font-label text-label-sm text-on-surface hover:border-accent">Copy YAML</button>
+            </div>
+            <div class="p-4 bg-background font-mono text-mono-sm leading-relaxed overflow-x-auto flex gap-4">
+              <div class="text-text-secondary select-none text-right">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8</div>
+              <pre class="text-text-secondary"><code><span class="text-accent">policy:</span> <span class="text-allow-text">pol_zero_trust_priv</span>
+<span class="text-accent">scope:</span> <span class="text-on-surface">organization</span>
+<span class="text-accent">deny_tools:</span> [<span class="text-deny-text">&#34;okta.access.grant_admin&#34;</span>]
+<span class="text-accent">review_tools:</span> [<span class="text-review-text">&#34;sap.vendor.upsertBank&#34;</span>]
+<span class="text-accent">limits:</span>
+  <span class="text-accent">financial_usd_max:</span> <span class="text-on-surface">5000</span>
+  <span class="text-accent">concurrency_per_pool:</span> <span class="text-on-surface">1</span>
+<span class="text-accent">continuity:</span> <span class="text-allow-text">&#34;min_healthy_prod &gt;= 1&#34;</span></code></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: BUSINESS INVARIANTS -->
+        <section id="pe-invariants" class="pe-panel hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article class="rounded-lg bg-surface border border-border-subtle p-4 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-accent">inv_prod_continuity_01</span>
+              <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 font-mono text-label-sm text-allow-text">ENFORCING</span>
+            </div>
+            <p class="font-title text-title-sm text-on-surface">Maintain at least one healthy production service.</p>
+            <p class="font-body text-body-sm text-text-secondary">Blocks drain, restart, or scale-to-zero skills if active replica count would drop below 1.</p>
+          </article>
+
+          <article class="rounded-lg bg-surface border border-border-subtle p-4 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-accent">inv_pii_egress_02</span>
+              <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 font-mono text-label-sm text-allow-text">ENFORCING</span>
+            </div>
+            <p class="font-title text-title-sm text-on-surface">Never expose sensitive customer information.</p>
+            <p class="font-body text-body-sm text-text-secondary">Redacts SSN, IBAN, and unmasked email payloads before external Slack or MS Teams dispatch.</p>
+          </article>
+
+          <article class="rounded-lg bg-surface border border-border-subtle p-4 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-accent">inv_fin_threshold_03</span>
+              <span class="rounded-full bg-review-surface border border-review-border px-2 py-0.5 font-mono text-label-sm text-review-text">REVIEW &gt; $5K</span>
+            </div>
+            <p class="font-title text-title-sm text-on-surface">Require human approval for purchases above a configured threshold.</p>
+            <p class="font-body text-body-sm text-text-secondary">Routes SAP or Stripe commitments exceeding $5,000 USD to dual-control Finance sign-off.</p>
+          </article>
+
+          <article class="rounded-lg bg-surface border border-border-subtle p-4 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-accent">inv_shared_lock_04</span>
+              <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 font-mono text-label-sm text-allow-text">ENFORCING</span>
+            </div>
+            <p class="font-title text-title-sm text-on-surface">Prevent conflicting operations on shared resources.</p>
+            <p class="font-body text-body-sm text-text-secondary">Serializes concurrent write skills targeting SAP_LEDGER_WRITE_POOL.</p>
+          </article>
+        </section>
+
+        <!-- TAB 4: POLICY SIMULATOR -->
+        <section id="pe-simulator" class="pe-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 rounded-lg bg-surface border border-border-subtle p-4 flex flex-col gap-3">
+            <span class="font-title text-title-sm text-on-surface">Simulation Input</span>
+            <div class="flex flex-col gap-1">
+              <label class="font-label text-label-sm text-text-secondary">Selected skill</label>
+              <input type="text" readonly value="procurement.vendor.supplier_validation" class="rounded-DEFAULT bg-background border border-border-subtle px-3 py-1.5 font-mono text-mono-sm text-on-surface">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label class="font-label text-label-sm text-text-secondary">Tool &amp; arguments</label>
+              <textarea rows="3" readonly class="rounded-DEFAULT bg-background border border-border-subtle px-3 py-2 font-mono text-mono-sm text-text-secondary">tool: sap.vendor.upsertBankRouting
+amount_usd: 12500
+env: PROD</textarea>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" data-sim="ALLOW" class="sim-btn rounded-full bg-allow-surface border border-allow-border px-3 py-1 font-mono text-mono-sm text-allow-text">Simulate ALLOW</button>
+              <button type="button" data-sim="REVIEW" class="sim-btn rounded-full bg-review-surface border border-review-border px-3 py-1 font-mono text-mono-sm text-review-text">Simulate REVIEW</button>
+              <button type="button" data-sim="DENY" class="sim-btn rounded-full bg-deny-surface border border-deny-border px-3 py-1 font-mono text-mono-sm text-deny-text">Simulate DENY</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 rounded-lg bg-surface border border-border-subtle p-4 flex flex-col gap-3.5">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-sm text-on-surface">Evaluation Result</span>
+              <span id="sim-verdict-badge" class="rounded-full bg-review-surface border border-review-border px-3 py-0.5 font-mono text-mono-sm text-review-text">REVIEW — Human approval required</span>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-text-secondary uppercase">Triggered Rules &amp; Explanation</span>
+              <p id="sim-explanation" class="font-body text-body-sm text-on-surface">
+                Rule <span class="font-mono text-accent">inv_fin_threshold_03</span> matched: amount_usd (12,500) exceeds $5,000 threshold on PROD. Execution paused pending dual-control approval.
+              </p>
+            </div>
+            <div class="rounded-md bg-background border border-border-subtle p-3 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-accent uppercase">Suggested Safe Alternative (Separate Proposal)</span>
+              <p class="font-body text-body-sm text-text-secondary">
+                Execute <span class="font-mono text-on-surface">sap.vendor.stageBankDraft</span> (read-only staging). Requires independent Policy Engine evaluation before execution.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: POLICY INTEGRITY -->
+        <section id="pe-integrity" class="pe-panel hidden rounded-lg bg-surface border border-border-subtle p-5 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Policy Integrity &amp; Tamper Protection</h2>
+              <p class="font-body text-body-sm text-text-secondary">Cryptographic policy hashes, conflict detection, and dual-approval change audit.</p>
+            </div>
+            <span class="rounded-full bg-allow-surface border border-allow-border px-3 py-1 font-mono text-mono-sm text-allow-text">SHA-256 Verified · 0 Unauthorized Edits</span>
+          </div>
+          <div class="divide-y divide-border-subtle">
+            <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="font-mono text-mono-sm text-on-surface">pol_zero_trust_priv · v4.1.0</span>
+                <p class="font-label text-label-sm text-text-secondary">Hash: sha256:88a1…9f02 · Approved by Elena Vance &amp; CISO</p>
+              </div>
+              <button type="button" class="rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-text-secondary hover:text-on-surface">Restore v4.0.2</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Preview States (Loading / Empty / Conflict / Error) -->
+        <section id="pe-state-loading" class="hidden rounded-lg bg-surface border border-border-subtle p-5 flex flex-col gap-3" aria-busy="true">
+          <div class="h-10 rounded-DEFAULT bg-surface-elevated animate-pulse"></div>
+          <div class="h-32 rounded-DEFAULT bg-surface-elevated/70 animate-pulse"></div>
+        </section>
+        <section id="pe-state-empty" class="hidden rounded-lg bg-surface border border-border-subtle p-10 text-center">
+          <p class="font-title text-title-sm text-on-surface">No policies match the selected scope</p>
+        </section>
+        <section id="pe-state-conflict" class="hidden rounded-lg bg-review-surface border border-review-border p-5 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-title text-title-sm text-review-text">Conflicting Policy Rules Detected</p>
+            <p class="font-body text-body-sm text-on-surface mt-0.5">pol_sap_ledger_lock (ALLOW) conflicts with pol_zero_trust_priv (DENY) on sap.payment.releaseWire.</p>
+          </div>
+          <span class="rounded-full bg-deny-surface border border-deny-border px-3 py-1 font-mono text-mono-sm text-deny-text">DENY Wins</span>
+        </section>
+        <section id="pe-state-error" class="hidden rounded-lg bg-surface border border-deny-border p-10 text-center">
+          <p class="font-title text-title-sm text-deny-text">Policy Engine sync error (illustrative placeholder state)</p>
+        </section>
+
+      </main>
+    </div>
+
+    <div id="toast-feedback" role="status" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-full bg-allow-surface border border-allow-border px-4 py-2.5 text-allow-text shadow-lg">
+      <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+      <span id="toast-message" class="font-label text-label-md">Action completed.</span>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const toggleSidebar = (open) => {
+        sidebar?.classList.toggle('-translate-x-full', !open);
+        backdrop?.classList.toggle('hidden', !open);
+      };
+      document.getElementById('sidebar-open-btn')?.addEventListener('click', () => toggleSidebar(true));
+      document.getElementById('sidebar-close-btn')?.addEventListener('click', () => toggleSidebar(false));
+      backdrop?.addEventListener('click', () => toggleSidebar(false));
+
+      const toast = document.getElementById('toast-feedback');
+      const toastMsg = document.getElementById('toast-message');
+      const showToast = (msg) => {
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('inline-flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('inline-flex');
+        }, 3000);
+      };
+
+      const tabs = document.querySelectorAll('.pe-tab');
+      const panels = document.querySelectorAll('.pe-panel');
+      let activeTab = 'library';
+      let activeState = 'live';
+
+      const activateTab = (name) => {
+        activeTab = name;
+        tabs.forEach((t) => {
+          const active = t.getAttribute('data-tab') === name;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('border-accent', active);
+          t.classList.toggle('text-on-surface', active);
+          t.classList.toggle('border-transparent', !active);
+          t.classList.toggle('text-text-secondary', !active);
+        });
+        if (activeState === 'live') {
+          panels.forEach((p) => p.classList.toggle('hidden', p.id !== `pe-${name}`));
+        }
+      };
+      tabs.forEach((t) => t.addEventListener('click', () => activateTab(t.getAttribute('data-tab'))));
+      document.querySelectorAll('.edit-pol-btn').forEach((b) => b.addEventListener('click', () => activateTab('editor')));
+      document.getElementById('btn-test-policy')?.addEventListener('click', () => activateTab('simulator'));
+      document.getElementById('btn-create-policy')?.addEventListener('click', () => activateTab('editor'));
+      document.getElementById('btn-import-policy')?.addEventListener('click', () => showToast('Import policy dialog ready (illustrative).'));
+      document.getElementById('btn-copy-policy-code')?.addEventListener('click', () => showToast('Policy YAML copied.'));
+
+      // State switcher
+      const pBtns = document.querySelectorAll('.pstate-btn');
+      pBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          activeState = b.getAttribute('data-pstate');
+          pBtns.forEach((x) => {
+            const active = x.getAttribute('data-pstate') === activeState;
+            x.classList.toggle('bg-surface-elevated', active);
+            x.classList.toggle('border', active);
+            x.classList.toggle('border-border', active);
+            x.classList.toggle('text-on-surface', active);
+            x.classList.toggle('text-text-secondary', !active);
+          });
+          panels.forEach((p) => p.classList.toggle('hidden', activeState !== 'live' || p.id !== `pe-${activeTab}`));
+          document.getElementById('pe-state-loading').classList.toggle('hidden', activeState !== 'loading');
+          document.getElementById('pe-state-empty').classList.toggle('hidden', activeState !== 'empty');
+          document.getElementById('pe-state-conflict').classList.toggle('hidden', activeState !== 'conflict');
+          document.getElementById('pe-state-error').classList.toggle('hidden', activeState !== 'error');
+        });
+      });
+
+      // Simulator buttons
+      const badge = document.getElementById('sim-verdict-badge');
+      const exp = document.getElementById('sim-explanation');
+      document.querySelectorAll('.sim-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          const s = b.getAttribute('data-sim');
+          if (s === 'ALLOW') {
+            badge.className = 'rounded-full bg-allow-surface border border-allow-border px-3 py-0.5 font-mono text-mono-sm text-allow-text';
+            badge.textContent = 'ALLOW — Execution permitted';
+            exp.textContent = 'All invariants and rate limits satisfied. Execution permitted under pol_zero_trust_priv.';
+          } else if (s === 'REVIEW') {
+            badge.className = 'rounded-full bg-review-surface border border-review-border px-3 py-0.5 font-mono text-mono-sm text-review-text';
+            badge.textContent = 'REVIEW — Human approval required';
+            exp.textContent = 'Rule inv_fin_threshold_03 matched: amount_usd (12,500) exceeds $5,000 threshold on PROD.';
+          } else {
+            badge.className = 'rounded-full bg-deny-surface border border-deny-border px-3 py-0.5 font-mono text-mono-sm text-deny-text';
+            badge.textContent = 'DENY — Execution blocked';
+            exp.textContent = 'Rule pol_zero_trust_priv blocked unapproved tool escalation before execution.';
+          }
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

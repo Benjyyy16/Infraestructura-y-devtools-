@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Workflows Library</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Main Workspace Area (Odoo-Inspired Horizontal Application Shell) -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="../launcher/AdminLauncher.html" title="Open Application Launcher" aria-label="Open Application Launcher" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
+            <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+          <a href="../launcher/AdminLauncher.html" class="flex items-center gap-2 shrink-0">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA5MiIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJzb3ZpYWsgaWNvbiI+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC41IDM0LjVWMjQuNWMwLTExIDguOC0xOS41IDE5LjUtMTkuNXMxOS41IDguNSAxOS41IDE5LjV2MTBINjJjNS44IDAgMTAuNSA0LjcgMTAuNSAxMC41djI1YzAgNi42LTUuNCAxMi0xMiAxMmgtNDFjLTYuNiAwLTEyLTUuNC0xMi0xMlY0NWMwLTUuOCA0LjctMTAuNSAxMC41LTEwLjVoMi41Wm05LjUtMTB2MTBoMjB2LTEwYzAtNS41LTQuNS0xMC0xMC0xMHMtMTAgNC41LTEwIDEwWk00MCA0MmMtNC44IDAtOC4yIDEuOC05LjIgNi44TDI5LjUgNTNoMjFsLTEuMy00LjJjLTEtNS00LjQtNi44LTkuMi02LjhaTTIxIDU1aDM4djIuOEgyMVY1NVptNi4yIDUuMmMtMi4yIDAtNCAxLjgtNCA0djEuNWMwIDMuMiAyLjYgNS44IDUuOCA1LjhoMi42YzIuNiAwIDQuOC0xLjcgNS41LTQuMWg1LjhjLjcgMi40IDIuOSA0LjEgNS41IDQuMUg1MWMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=" alt="soviak" class="w-5 h-5 shrink-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">Workflows</span>
+          </a>
+          <span class="hidden md:inline-block h-4 w-px bg-border-subtle shrink-0" aria-hidden="true"></span>
+          <nav aria-label="Application contextual navigation" class="hidden md:flex items-center gap-1 overflow-x-auto">
+            <a href="../workflows/WorkflowsLibrary.html" class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Library</span></a>
+            <a href="../workflow-editor/WorkflowEditor.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Editor</span></a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="hidden xl:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface">
+            <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Search...</span>
+            <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
+          </button>
+          <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Meridian Financial</span>
+          </button>
+          <div role="group" aria-label="Environment selector" class="hidden sm:inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5 shrink-0">
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-on-surface">
+              <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">PROD</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">SANDBOX</span>
+            </button>
+          </div>
+          <a href="../approvals/Approvals.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
+          </a>
+          <a href="../settings/Settings.html" title="Elena Vance — Principal AI SecOps" class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0"><span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">EV</span></a>
+        </div>
+      </header>
+
+      <!-- Main Workflows Library Content -->
+      <main class="flex-1 px-4 py-5 lg:px-6 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Header -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">Workflows Library</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-0.5 text-pretty">
+              Orchestrate governed AI skills with collective execution contracts, shared resource locks, and systemic risk controls.
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 self-start sm:self-auto shrink-0">
+            <a href="../workflow-editor/WorkflowEditor.html" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary text-on-primary px-4 py-2 border border-accent/40 hover:bg-accent hover:text-on-accent transition-colors duration-state-change whitespace-nowrap">
+              <i data-lucide="plus" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Create Workflow</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Summary Strip -->
+        <section aria-label="Workflow summary metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+          <article class="h-full rounded-md bg-surface border border-border-subtle p-4 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Active Workflows</span>
+              <i data-lucide="git-branch" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">28</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-allow-text">24 enforcing</span>
+            </div>
+          </article>
+
+          <article class="h-full rounded-md bg-surface border border-border-subtle p-4 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Shared Resource Locks</span>
+              <i data-lucide="lock" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">12</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">SAP / Okta / Slack</span>
+            </div>
+          </article>
+
+          <article class="h-full rounded-md bg-surface border border-border-subtle p-4 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Deferred Operations</span>
+              <i data-lucide="clock" class="w-4 h-4 text-review-text shrink-0" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">4</span>
+              <span class="rounded-full bg-review-surface border border-review-border px-2 py-0.5 font-mono text-mono-sm text-review-text">DEFERRED</span>
+            </div>
+          </article>
+
+          <article class="h-full rounded-md bg-surface border border-border-subtle p-4 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Systemic Policy Conflicts</span>
+              <i data-lucide="shield-alert" class="w-4 h-4 text-deny-text shrink-0" aria-hidden="true"></i>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">2</span>
+              <span class="rounded-full bg-deny-surface border border-deny-border px-2 py-0.5 font-mono text-mono-sm text-deny-text">DENY · ISOLATED</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Workflows Table Panel -->
+        <section aria-label="Workflows Registry" class="rounded-lg bg-surface border border-border-subtle flex flex-col">
+          <div class="p-4 border-b border-border-subtle flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1 min-w-0">
+              <div class="relative flex-1 min-w-[220px] max-w-sm">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                <input id="wf-search" type="search" placeholder="Search workflows, departments, modules..." aria-label="Search workflows" class="w-full rounded-full bg-background border border-border-subtle pl-8 pr-3 py-1.5 text-body-sm text-on-surface placeholder:text-text-secondary focus:border-accent focus:ring-1 focus:ring-accent">
+              </div>
+
+              <div role="group" aria-label="Filter by execution status" class="inline-flex items-center rounded-full bg-background border border-border-subtle p-0.5 shrink-0">
+                <button type="button" data-status="ALL" class="wf-status-btn rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-md text-on-surface">All</button>
+                <button type="button" data-status="ALLOW" class="wf-status-btn rounded-full px-3 py-1 text-label-md text-text-secondary hover:text-on-surface">ALLOW</button>
+                <button type="button" data-status="DEFERRED" class="wf-status-btn rounded-full px-3 py-1 text-label-md text-text-secondary hover:text-on-surface">DEFERRED</button>
+                <button type="button" data-status="DENY" class="wf-status-btn rounded-full px-3 py-1 text-label-md text-text-secondary hover:text-on-surface">DENY</button>
+              </div>
+            </div>
+
+            <div role="group" aria-label="Preview table state" class="inline-flex items-center rounded-full bg-background border border-border-subtle p-0.5 self-start xl:self-auto shrink-0">
+              <button type="button" data-view-state="live" class="state-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 font-mono text-mono-sm text-on-surface">Live</button>
+              <button type="button" data-view-state="loading" class="state-btn rounded-full px-2.5 py-1 font-mono text-mono-sm text-text-secondary">Loading</button>
+              <button type="button" data-view-state="empty" class="state-btn rounded-full px-2.5 py-1 font-mono text-mono-sm text-text-secondary">Empty</button>
+              <button type="button" data-view-state="error" class="state-btn rounded-full px-2.5 py-1 font-mono text-mono-sm text-text-secondary">Failure</button>
+            </div>
+          </div>
+
+          <div id="state-live" class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border-subtle bg-surface-elevated/40 whitespace-nowrap">
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Workflow &amp; Objective</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Department</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Version</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Status</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Systems</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Skill Modules</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Conflicts</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary text-right">Last Exec</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="wf-tbody" class="divide-y divide-border-subtle">
+                <tr data-status="ALLOW" class="wf-row hover:bg-surface-elevated/50 transition-colors">
+                  <td class="px-4 py-3 max-w-[260px]">
+                    <p class="font-mono text-mono-sm text-on-surface truncate">wf.secops.incident_triage</p>
+                    <p class="font-body text-body-sm text-text-secondary truncate">Automated Sev-1 alert routing &amp; containment</p>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-sm text-text-secondary whitespace-nowrap">SecOps</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-on-surface">v3.2.0</td>
+                  <td class="px-4 py-3"><span class="rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 font-mono text-mono-sm text-allow-text">ALLOW</span></td>
+                  <td class="px-4 py-3">
+                    <div class="flex flex-wrap gap-1">
+                      <span class="rounded-sm bg-surface-elevated border border-border-subtle px-1.5 py-0.5 font-label text-label-sm text-on-surface whitespace-nowrap">Slack Grid</span>
+                      <span class="rounded-sm bg-surface-elevated border border-border-subtle px-1.5 py-0.5 font-label text-label-sm text-on-surface whitespace-nowrap">MS Teams</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-text-secondary">3 modules</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-allow-text">0 conflicts</td>
+                  <td class="px-4 py-3 text-right font-mono text-mono-sm text-text-secondary tabular-nums">4m ago</td>
+                  <td class="px-4 py-3 text-right">
+                    <a href="../workflow-editor/WorkflowEditor.html" class="rounded-full bg-surface-elevated border border-border px-2.5 py-1 font-label text-label-md text-on-surface hover:border-accent whitespace-nowrap">Open Editor</a>
+                  </td>
+                </tr>
+
+                <tr data-status="DEFERRED" class="wf-row hover:bg-surface-elevated/50 transition-colors">
+                  <td class="px-4 py-3 max-w-[260px]">
+                    <p class="font-mono text-mono-sm text-on-surface truncate">wf.finance.vendor_settlement</p>
+                    <p class="font-body text-body-sm text-text-secondary truncate">Parallel invoice &amp; bank routing settlement</p>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-sm text-text-secondary whitespace-nowrap">Finance Ops</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-on-surface">v2.1.0-rc1</td>
+                  <td class="px-4 py-3"><span class="rounded-full bg-review-surface border border-review-border px-2.5 py-0.5 font-mono text-mono-sm text-review-text">DEFERRED</span></td>
+                  <td class="px-4 py-3">
+                    <div class="flex flex-wrap gap-1">
+                      <span class="rounded-sm bg-surface-elevated border border-border-subtle px-1.5 py-0.5 font-label text-label-sm text-on-surface whitespace-nowrap">SAP S/4HANA</span>
+                      <span class="rounded-sm bg-surface-elevated border border-border-subtle px-1.5 py-0.5 font-label text-label-sm text-on-surface whitespace-nowrap">MS Teams</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-text-secondary">4 modules</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-review-text">Shared SAP lock</td>
+                  <td class="px-4 py-3 text-right font-mono text-mono-sm text-text-secondary tabular-nums">12m ago</td>
+                  <td class="px-4 py-3 text-right">
+                    <a href="../workflow-editor/WorkflowEditor.html" class="rounded-full bg-primary text-on-primary px-2.5 py-1 font-label text-label-md hover:bg-accent hover:text-on-accent whitespace-nowrap">Inspect Risk</a>
+                  </td>
+                </tr>
+
+                <tr data-status="DENY" class="wf-row hover:bg-surface-elevated/50 transition-colors">
+                  <td class="px-4 py-3 max-w-[260px]">
+                    <p class="font-mono text-mono-sm text-on-surface truncate">wf.iam.bulk_role_provision</p>
+                    <p class="font-body text-body-sm text-text-secondary truncate">Cross-tenant Okta &amp; Slack admin elevation</p>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-sm text-text-secondary whitespace-nowrap">IAM</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-on-surface">v1.4.0</td>
+                  <td class="px-4 py-3"><span class="rounded-full bg-deny-surface border border-deny-border px-2.5 py-0.5 font-mono text-mono-sm text-deny-text">DENY</span></td>
+                  <td class="px-4 py-3">
+                    <div class="flex flex-wrap gap-1">
+                      <span class="rounded-sm bg-surface-elevated border border-border-subtle px-1.5 py-0.5 font-label text-label-sm text-on-surface whitespace-nowrap">Okta</span>
+                      <span class="rounded-sm bg-surface-elevated border border-border-subtle px-1.5 py-0.5 font-label text-label-sm text-on-surface whitespace-nowrap">Slack Grid</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-text-secondary">2 modules</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-deny-text">Policy collision</td>
+                  <td class="px-4 py-3 text-right font-mono text-mono-sm text-text-secondary tabular-nums">1h ago</td>
+                  <td class="px-4 py-3 text-right">
+                    <a href="../workflow-editor/WorkflowEditor.html" class="rounded-full bg-surface-elevated border border-border px-2.5 py-1 font-label text-label-md text-on-surface hover:border-accent whitespace-nowrap">Open Editor</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="state-loading" class="hidden p-4 flex flex-col gap-3" aria-busy="true">
+            <div class="h-10 rounded-DEFAULT bg-surface-elevated animate-pulse"></div>
+            <div class="h-12 rounded-DEFAULT bg-surface-elevated/70 animate-pulse"></div>
+          </div>
+          <div id="state-empty" class="hidden p-10 flex flex-col items-center justify-center text-center gap-2">
+            <p class="font-title text-title-sm text-on-surface">No workflows match your filters</p>
+            <p class="font-body text-body-sm text-text-secondary">Adjust filters or compose a new governed workflow.</p>
+          </div>
+          <div id="state-error" class="hidden p-10 flex flex-col items-center justify-center text-center gap-2">
+            <p class="font-title text-title-sm text-deny-text">Workflow execution registry unreachable (placeholder failure state)</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const toggleSidebar = (open) => {
+        sidebar?.classList.toggle('-translate-x-full', !open);
+        backdrop?.classList.toggle('hidden', !open);
+      };
+      document.getElementById('sidebar-open-btn')?.addEventListener('click', () => toggleSidebar(true));
+      document.getElementById('sidebar-close-btn')?.addEventListener('click', () => toggleSidebar(false));
+      backdrop?.addEventListener('click', () => toggleSidebar(false));
+
+      const stateBtns = document.querySelectorAll('.state-btn');
+      stateBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const s = btn.getAttribute('data-view-state');
+          stateBtns.forEach((b) => {
+            const active = b.getAttribute('data-view-state') === s;
+            b.classList.toggle('bg-surface-elevated', active);
+            b.classList.toggle('border', active);
+            b.classList.toggle('border-border', active);
+            b.classList.toggle('text-on-surface', active);
+            b.classList.toggle('text-text-secondary', !active);
+          });
+          document.getElementById('state-live').classList.toggle('hidden', s !== 'live');
+          document.getElementById('state-loading').classList.toggle('hidden', s !== 'loading');
+          document.getElementById('state-empty').classList.toggle('hidden', s !== 'empty');
+          document.getElementById('state-error').classList.toggle('hidden', s !== 'error');
+        });
+      });
+
+      const statusBtns = document.querySelectorAll('.wf-status-btn');
+      const rows = document.querySelectorAll('.wf-row');
+      statusBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-status');
+          statusBtns.forEach((b) => {
+            const active = b.getAttribute('data-status') === target;
+            b.classList.toggle('bg-surface-elevated', active);
+            b.classList.toggle('border', active);
+            b.classList.toggle('border-border', active);
+            b.classList.toggle('text-on-surface', active);
+            b.classList.toggle('text-text-secondary', !active);
+          });
+          rows.forEach((r) => r.classList.toggle('hidden', target !== 'ALL' && r.getAttribute('data-status') !== target));
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

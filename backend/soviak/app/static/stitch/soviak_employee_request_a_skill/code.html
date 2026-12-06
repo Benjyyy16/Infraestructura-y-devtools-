@@ -1,0 +1,686 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Request a Skill</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Odoo-Inspired Top Navigation Bar (No Permanent Left Sidebar) -->
+    <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../launcher/EmployeeLauncher.html" title="Open Application Launcher" aria-label="Open Application Launcher" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
+          <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+        </a>
+        <a href="../employee-home/EmployeeHome.html" class="flex items-center gap-2 shrink-0">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA5MiIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJzb3ZpYWsgaWNvbiI+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC41IDM0LjVWMjQuNWMwLTExIDguOC0xOS41IDE5LjUtMTkuNXMxOS41IDguNSAxOS41IDE5LjV2MTBINjJjNS44IDAgMTAuNSA0LjcgMTAuNSAxMC41djI1YzAgNi42LTUuNCAxMi0xMiAxMmgtNDFjLTYuNiAwLTEyLTUuNC0xMi0xMlY0NWMwLTUuOCA0LjctMTAuNSAxMC41LTEwLjVoMi41Wm05LjUtMTB2MTBoMjB2LTEwYzAtNS41LTQuNS0xMC0xMC0xMHMtMTAgNC41LTEwIDEwWk00MCA0MmMtNC44IDAtOC4yIDEuOC05LjIgNi44TDI5LjUgNTNoMjFsLTEuMy00LjJjLTEtNS00LjQtNi44LTkuMi02LjhaTTIxIDU1aDM4djIuOEgyMVY1NVptNi4yIDUuMmMtMi4yIDAtNCAxLjgtNCA0djEuNWMwIDMuMiAyLjYgNS44IDUuOCA1LjhoMi42YzIuNiAwIDQuOC0xLjcgNS41LTQuMWg1LjhjLjcgMi40IDIuOSA0LjEgNS41IDQuMUg1MWMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=" alt="soviak" class="w-5 h-5 shrink-0">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">Request a Skill</span>
+        </a>
+        <span class="hidden md:inline-block h-4 w-px bg-border-subtle shrink-0" aria-hidden="true"></span>
+        <nav aria-label="Employee contextual navigation" class="hidden md:flex items-center gap-1 overflow-x-auto">
+          <a href="../employee-home/EmployeeHome.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Home</span></a>
+          <a href="../employee-assistant/EmployeeAssistant.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">AI Assistant</span></a>
+          <a href="../employee-skills/EmployeeSkills.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Explore Skills</span></a>
+          <a href="../employee-tasks/EmployeeTasks.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">My Tasks</span></a>
+          <a href="#request-skill" class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Request a Skill</span></a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface">
+          <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Global search...</span>
+          <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
+        </button>
+        <a href="../employee-tasks/EmployeeTasks.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
+          <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
+        </a>
+        <a href="../employee-home/EmployeeHome.html" title="Elena — Operations" class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">E</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-4 py-6 lg:px-8 max-w-6xl w-full mx-auto flex flex-col gap-5">
+
+      <!-- Page Header -->
+      <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">Request a Skill</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-1">Tell us what you need. Make your everyday work easier.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div role="tablist" aria-label="Request workspace views" class="inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5">
+            <button type="button" data-rtab="new" class="rtab-btn rounded-full bg-surface-elevated border border-border px-3.5 py-1.5 text-label-md text-on-surface whitespace-nowrap">New Request</button>
+            <button type="button" data-rtab="tracking" class="rtab-btn rounded-full px-3.5 py-1.5 text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">My Requests <span class="ml-1 font-mono text-label-sm text-accent tabular-nums">5</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive State Preview Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-3">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Requests are reviewed by your organization&#39;s automation team before becoming approved skills.</span>
+        <div role="group" aria-label="State preview" class="inline-flex flex-wrap items-center rounded-full bg-surface border border-border-subtle p-0.5">
+          <button type="button" data-rstate="live" class="rstate-btn rounded-full bg-surface-elevated border border-border px-2.5 py-0.5 text-label-sm text-on-surface whitespace-nowrap">Live</button>
+          <button type="button" data-rstate="empty" class="rstate-btn rounded-full px-2.5 py-0.5 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Empty</button>
+          <button type="button" data-rstate="loading" class="rstate-btn rounded-full px-2.5 py-0.5 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Loading</button>
+          <button type="button" data-rstate="duplicate" class="rstate-btn rounded-full px-2.5 py-0.5 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Duplicate</button>
+          <button type="button" data-rstate="missing" class="rstate-btn rounded-full px-2.5 py-0.5 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Missing Info</button>
+          <button type="button" data-rstate="rejected" class="rstate-btn rounded-full px-2.5 py-0.5 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Declined</button>
+          <button type="button" data-rstate="error" class="rstate-btn rounded-full px-2.5 py-0.5 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Error</button>
+        </div>
+      </div>
+
+      <!-- STATE BANNERS (Contextual Alerts) -->
+      <div id="state-banner-duplicate" class="hidden rounded-md bg-review-surface border border-review-border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <i data-lucide="copy" class="w-4 h-4 text-review-text shrink-0 mt-0.5" aria-hidden="true"></i>
+          <div>
+            <p class="font-title text-title-sm text-on-surface">A similar request already exists in Operations</p>
+            <p class="font-body text-body-sm text-text-secondary mt-0.5">“Automated Customs Manifest Check” was submitted 3 days ago and is currently Under Review. You can add your team&#39;s needs to that request or continue with a separate one.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="switchTab(&#39;tracking&#39;)" class="rounded-full bg-surface-elevated border border-border px-3 py-1.5 text-label-md text-on-surface hover:border-accent whitespace-nowrap">View Existing Request</button>
+          <button type="button" onclick="setState(&#39;live&#39;)" class="rounded-full px-3 py-1.5 text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Continue Anyway</button>
+        </div>
+      </div>
+
+      <div id="state-banner-error" class="hidden rounded-md bg-deny-surface border border-deny-border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <i data-lucide="alert-circle" class="w-4 h-4 text-deny-text shrink-0 mt-0.5" aria-hidden="true"></i>
+          <div>
+            <p class="font-title text-title-sm text-on-surface">Unable to submit your request right now</p>
+            <p class="font-body text-body-sm text-text-secondary mt-0.5">Your draft is safely preserved on this page. Please check your connection and try submitting again.</p>
+          </div>
+        </div>
+        <button type="button" onclick="setState(&#39;live&#39;)" class="rounded-full bg-surface-elevated border border-border px-3.5 py-1.5 text-label-md text-on-surface hover:border-accent whitespace-nowrap shrink-0">Retry Submission</button>
+      </div>
+
+      <div id="state-banner-missing" class="hidden rounded-md bg-review-surface border border-review-border p-3.5 flex items-center gap-3">
+        <i data-lucide="alert-triangle" class="w-4 h-4 text-review-text shrink-0" aria-hidden="true"></i>
+        <p class="font-body text-body-sm text-on-surface">Please complete the highlighted fields before submitting your request.</p>
+      </div>
+
+      <!-- TAB 1: NEW REQUEST -->
+      <section id="rpanel-new" class="rpanel grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column: Guided Request Form (7 cols) -->
+        <form id="request-form" class="lg:col-span-7 bg-surface border border-border-subtle rounded-md p-5 lg:p-6 flex flex-col gap-5" onsubmit="return false;">
+          <div class="flex items-center justify-between gap-2 border-b border-border-subtle pb-3">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Describe your business need</h2>
+              <p class="font-body text-body-sm text-text-secondary mt-0.5">Use plain everyday language—no technical specifications required.</p>
+            </div>
+            <span class="font-label text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-2.5 py-1 rounded-full whitespace-nowrap">Draft saved</span>
+          </div>
+
+          <!-- 1. What would you like to accomplish? -->
+          <div class="flex flex-col gap-1.5">
+            <label for="req-accomplish" class="font-label text-label-md text-on-surface">What would you like to accomplish? <span class="text-deny-text">*</span></label>
+            <input id="req-accomplish" type="text" value="Automatically compare supplier freight invoices against our purchase orders before payment" placeholder="e.g., Summarize weekly supplier delivery delays from email attachments" class="bg-background border border-border-subtle rounded-DEFAULT px-3.5 py-2 text-body-md text-on-surface placeholder:text-text-muted focus:border-accent focus:ring-0">
+            <p id="err-accomplish" class="hidden text-label-sm text-deny-text">Please describe what you want to accomplish in a short sentence.</p>
+          </div>
+
+          <!-- 2. Describe your current process -->
+          <div class="flex flex-col gap-1.5">
+            <label for="req-process" class="font-label text-label-md text-on-surface">Describe your current process. <span class="text-deny-text">*</span></label>
+            <textarea id="req-process" rows="3" placeholder="Walk us through the steps you take today..." class="bg-background border border-border-subtle rounded-DEFAULT px-3.5 py-2 text-body-md text-on-surface placeholder:text-text-muted focus:border-accent focus:ring-0">Every Tuesday, I download 30–40 carrier PDFs from our shared inbox, open each purchase order in SAP, and manually check weight, fuel surcharges, and line-item totals in a spreadsheet.</textarea>
+            <p id="err-process" class="hidden text-label-sm text-deny-text">Please share a brief overview of how you handle this task today.</p>
+          </div>
+
+          <!-- 3 & 5 & 6: Department, Frequency, Time -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="req-dept" class="font-label text-label-md text-on-surface whitespace-nowrap">Which department? <span class="text-deny-text">*</span></label>
+              <select id="req-dept" class="bg-background border border-border-subtle rounded-DEFAULT px-3 py-2 text-body-sm text-on-surface focus:border-accent focus:ring-0">
+                <option selected>Operations &amp; Logistics</option>
+                <option>Finance &amp; Accounting</option>
+                <option>Human Resources</option>
+                <option>Sales &amp; Account Mgmt</option>
+                <option>Procurement</option>
+                <option>IT &amp; Support</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="req-freq" class="font-label text-label-md text-on-surface">How frequently?</label>
+              <select id="req-freq" class="bg-background border border-border-subtle rounded-DEFAULT px-3 py-2 text-body-sm text-on-surface focus:border-accent focus:ring-0">
+                <option>Daily</option>
+                <option selected>Weekly</option>
+                <option>Monthly</option>
+                <option>Ad-hoc</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="req-time" class="font-label text-label-md text-on-surface">Current time per task?</label>
+              <select id="req-time" class="bg-background border border-border-subtle rounded-DEFAULT px-3 py-2 text-body-sm text-on-surface focus:border-accent focus:ring-0">
+                <option>15–30 minutes</option>
+                <option>30–60 minutes</option>
+                <option selected>2–4 hours</option>
+                <option>Half day or more</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 4. Which business applications do you use? -->
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-on-surface">Which business applications do you use?</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="app-chip rounded-full bg-primary-container border border-accent px-3 py-1 text-label-sm text-on-primary-container">SAP S/4HANA</button>
+              <button type="button" class="app-chip rounded-full bg-primary-container border border-accent px-3 py-1 text-label-sm text-on-primary-container">Shared Email Inbox</button>
+              <button type="button" class="app-chip rounded-full bg-primary-container border border-accent px-3 py-1 text-label-sm text-on-primary-container">Excel / Spreadsheets</button>
+              <button type="button" class="app-chip rounded-full bg-background border border-border-subtle px-3 py-1 text-label-sm text-text-secondary hover:text-on-surface">NetSuite</button>
+              <button type="button" class="app-chip rounded-full bg-background border border-border-subtle px-3 py-1 text-label-sm text-text-secondary hover:text-on-surface">Salesforce</button>
+              <button type="button" class="app-chip rounded-full bg-background border border-border-subtle px-3 py-1 text-label-sm text-text-secondary hover:text-on-surface">Workday</button>
+              <button type="button" class="app-chip rounded-full bg-background border border-border-subtle px-3 py-1 text-label-sm text-text-secondary hover:text-on-surface">Google Drive</button>
+            </div>
+          </div>
+
+          <!-- 7. What result do you expect? -->
+          <div class="flex flex-col gap-1.5">
+            <label for="req-result" class="font-label text-label-md text-on-surface">What result do you expect?</label>
+            <textarea id="req-result" rows="2" placeholder="Describe the output that would help you most..." class="bg-background border border-border-subtle rounded-DEFAULT px-3.5 py-2 text-body-md text-on-surface placeholder:text-text-muted focus:border-accent focus:ring-0">A clear summary table highlighting any mismatched amounts or surcharges above 2%, ready to review before approving payment.</textarea>
+          </div>
+
+          <!-- 8. Optional supporting attachments -->
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-on-surface">Optional supporting attachments</span>
+            <div class="rounded-DEFAULT border border-dashed border-border bg-background/60 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="paperclip" class="w-4 h-4 text-text-secondary shrink-0" aria-hidden="true"></i>
+                <span class="font-body text-body-sm text-text-secondary">Attach sample templates, spreadsheets, or process notes (optional)</span>
+              </div>
+              <button type="button" class="rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent whitespace-nowrap self-start sm:self-auto">Add File</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-DEFAULT bg-surface-elevated border border-border-subtle px-2.5 py-1 text-label-sm text-on-surface">
+                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-accent" aria-hidden="true"></i>
+                <span>Freight_Check_Template.xlsx</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-DEFAULT bg-surface-elevated border border-border-subtle px-2.5 py-1 text-label-sm text-on-surface">
+                <i data-lucide="file-text" class="w-3.5 h-3.5 text-text-secondary" aria-hidden="true"></i>
+                <span>Weekly_SOP_Notes.pdf</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
+            <button type="button" class="rounded-full bg-surface-elevated border border-border px-4 py-2 text-label-md text-on-surface hover:bg-surface-hover whitespace-nowrap">Save Draft</button>
+            <button type="button" onclick="handleSubmit()" class="inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-5 py-2 text-label-md border border-accent/40 hover:bg-accent hover:text-on-accent whitespace-nowrap">
+              <i data-lucide="send" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Submit Request</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Right Column: Existing Skill Discovery (5 cols) -->
+        <aside aria-label="Existing authorized skills" class="lg:col-span-5 flex flex-col gap-4">
+          <div class="bg-surface border border-border-subtle rounded-md p-5 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Available skills that might help</h2>
+                <p class="font-body text-body-sm text-text-secondary mt-0.5">Before submitting, check if an approved skill already covers part of your task.</p>
+              </div>
+              <span class="rounded-full bg-surface-elevated border border-border-subtle px-2 py-0.5 font-label text-label-sm text-text-secondary whitespace-nowrap">Illustrative</span>
+            </div>
+
+            <!-- Recommended Skill Card 1 -->
+            <article class="rounded-md bg-background border border-border-subtle p-4 flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-DEFAULT bg-primary-container border border-accent/30 flex items-center justify-center shrink-0">
+                    <i data-lucide="file-check-2" class="w-4 h-4 text-on-primary-container" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-title text-title-sm text-on-surface">Supplier Invoice Reconciliation</h3>
+                    <span class="inline-flex items-center gap-1 text-label-sm text-allow-text">
+                      <i data-lucide="shield-check" class="w-3 h-3" aria-hidden="true"></i>
+                      <span>Authorized for your role</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="font-body text-body-sm text-text-secondary">Compares uploaded supplier PDFs against standard purchase orders and flags price or quantity differences.</p>
+
+              <div class="rounded-DEFAULT bg-surface border border-border-subtle p-2.5">
+                <p class="font-label text-label-sm text-on-surface">Why it may fit</p>
+                <p class="font-body text-body-sm text-text-secondary mt-0.5">Supports SAP S/4HANA purchase orders and PDF invoice line-item extraction, though freight surcharge rules may need customization.</p>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="rounded-full bg-surface-elevated border border-border-subtle px-2.5 py-0.5 text-label-sm text-text-secondary">PDF extraction</span>
+                <span class="rounded-full bg-surface-elevated border border-border-subtle px-2.5 py-0.5 text-label-sm text-text-secondary">PO line matching</span>
+                <span class="rounded-full bg-surface-elevated border border-border-subtle px-2.5 py-0.5 text-label-sm text-text-secondary">Variance summary</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <a href="../employee-execution/EmployeeSkillExecution.html" class="rounded-full bg-primary text-on-primary px-3.5 py-1.5 text-label-sm hover:bg-accent hover:text-on-accent whitespace-nowrap">Try Existing Skill</a>
+                <button type="button" onclick="document.getElementById(&#39;req-result&#39;).focus()" class="rounded-full bg-surface-elevated border border-border px-3.5 py-1.5 text-label-sm text-on-surface hover:border-accent whitespace-nowrap">Continue with Request</button>
+              </div>
+            </article>
+
+            <!-- Recommended Skill Card 2 -->
+            <article class="rounded-md bg-background border border-border-subtle p-4 flex flex-col gap-2.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle flex items-center justify-center shrink-0">
+                  <i data-lucide="truck" class="w-4 h-4 text-accent" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-sm text-on-surface">Shipment Discrepancy Checker</h3>
+                  <span class="text-label-sm text-text-secondary">Operations &amp; Logistics</span>
+                </div>
+              </div>
+              <p class="font-body text-body-sm text-text-secondary">Validates carrier weight manifests and delivery timestamps against warehouse receipts.</p>
+              <div class="flex items-center gap-2 pt-1">
+                <a href="../employee-execution/EmployeeSkillExecution.html" class="rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent whitespace-nowrap">Try Existing Skill</a>
+              </div>
+            </article>
+          </div>
+        </aside>
+      </section>
+
+      <!-- TAB 2: MY REQUESTS (PERSONAL TRACKING) -->
+      <section id="rpanel-tracking" class="rpanel hidden flex flex-col gap-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+          <!-- Request History Table (7 cols) -->
+          <div class="lg:col-span-7 bg-surface border border-border-subtle rounded-md overflow-hidden">
+            <div class="px-4 py-3 border-b border-border-subtle flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-sm text-on-surface">My Skill Requests</h2>
+              <span class="font-label text-label-sm text-text-secondary">Only your personal requests are shown</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border-subtle bg-surface-elevated/50 text-label-sm text-text-secondary whitespace-nowrap">
+                    <th class="px-4 py-2.5">Request title</th>
+                    <th class="px-3 py-2.5">Submitted</th>
+                    <th class="px-3 py-2.5">Department</th>
+                    <th class="px-3 py-2.5">Status</th>
+                    <th class="px-3 py-2.5">Related skill</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border-subtle text-body-sm">
+                  <tr onclick="selectReq(0)" class="req-row cursor-pointer bg-surface-elevated/40 hover:bg-surface-elevated/70">
+                    <td class="px-4 py-3">
+                      <p class="font-title text-title-sm text-on-surface">Freight Invoice vs PO Check</p>
+                      <p class="text-label-sm text-text-secondary mt-0.5">Reviewer asked for sample surcharge rules</p>
+                    </td>
+                    <td class="px-3 py-3 text-text-secondary whitespace-nowrap">Today</td>
+                    <td class="px-3 py-3 text-text-secondary whitespace-nowrap">Operations</td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center rounded-full bg-review-surface border border-review-border px-2.5 py-0.5 text-label-sm text-review-text">Under Review</span></td>
+                    <td class="px-3 py-3 text-text-secondary whitespace-nowrap">—</td>
+                  </tr>
+                  <tr onclick="selectReq(1)" class="req-row cursor-pointer hover:bg-surface-elevated/50">
+                    <td class="px-4 py-3">
+                      <p class="font-title text-title-sm text-on-surface">Vendor Tax ID Verification</p>
+                      <p class="text-label-sm text-text-secondary mt-0.5">Approved skill suggested for immediate use</p>
+                    </td>
+                    <td class="px-3 py-3 text-text-secondary whitespace-nowrap">3d ago</td>
+                    <td class="px-3 py-3 text-text-secondary whitespace-nowrap">Finance</td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center rounded-full bg-primary-container border border-accent/40 px-2.5 py-0.5 text-label-sm text-on-primary-container">Existing Skill Recommended</span></td>
+                    <td class="px-3 py-3 text-accent whitespace-nowrap">Supplier Validation</td>
+                  </tr>
+                  <tr onclick="selectReq(2)" class="req-row cursor-pointer hover:bg-surface-elevated/50">
+                    <td class="px-4 py-3">
+                      <p class="font-title text-title-sm text-on-surface">EU Customs Harmonized Code Lookup</p>
+                      <p class="text-label-sm text-text-secondary mt-0.5">Queued for Q4 engineering sprint</p>
+                    </td>
+                    <td class="px-3 py-3 text-text-secondary whitespace-nowrap">1w ago</td>
+                    <td class="px-3 py-3 text-text-secondary whitespace-nowrap">Operations</td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center rounded-full bg-surface-elevated border border-border px-2.5 py-0.5 text-label-sm text-on-surface">In Development</span></td>
+                    <td class="px-3 py-3 text-text-secondary whitespace-nowrap">Drafting</td>
+                  </tr>
+                  <tr onclick="selectReq(3)" class="req-row cursor-pointer hover:bg-surface-elevated/50">
+                    <td class="px-4 py-3">
+                      <p class="font-title text-title-sm text-on-surface">Weekly Warehouse Stockout Alert</p>
+                      <p class="text-label-sm text-text-secondary mt-0.5">Published and ready in Explore Skills</p>
+                    </td>
+                    <td class="px-3 py-3 text-text-secondary whitespace-nowrap">3w ago</td>
+                    <td class="px-3 py-3 text-text-secondary whitespace-nowrap">Operations</td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 text-label-sm text-allow-text">Available</span></td>
+                    <td class="px-3 py-3 text-allow-text whitespace-nowrap">Inventory Assistant</td>
+                  </tr>
+                  <tr onclick="selectReq(4)" class="req-row cursor-pointer hover:bg-surface-elevated/50">
+                    <td class="px-4 py-3">
+                      <p class="font-title text-title-sm text-on-surface">Auto-Approve Petty Cash Receipts</p>
+                      <p class="text-label-sm text-text-secondary mt-0.5">Requires manual finance sign-off by policy</p>
+                    </td>
+                    <td class="px-3 py-3 text-text-secondary whitespace-nowrap">1m ago</td>
+                    <td class="px-3 py-3 text-text-secondary whitespace-nowrap">Finance</td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center rounded-full bg-deny-surface border border-deny-border px-2.5 py-0.5 text-label-sm text-deny-text">Declined</span></td>
+                    <td class="px-3 py-3 text-text-secondary whitespace-nowrap">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Personal Request Detail & Updates Panel (5 cols) -->
+          <aside class="lg:col-span-5 bg-surface border border-border-subtle rounded-md p-5 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-2 border-b border-border-subtle pb-3">
+              <div>
+                <span id="det-status" class="inline-flex items-center rounded-full bg-review-surface border border-review-border px-2.5 py-0.5 text-label-sm text-review-text">Under Review</span>
+                <h3 id="det-title" class="font-title text-title-sm text-on-surface mt-2">Freight Invoice vs PO Check</h3>
+                <p id="det-meta" class="font-body text-body-sm text-text-secondary mt-0.5">Submitted Today • Operations</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <p class="font-label text-label-md text-on-surface">Latest update</p>
+              <div id="det-update" class="rounded-DEFAULT bg-background border border-border-subtle p-3 text-body-sm text-text-secondary">
+                Automation Team (Marcus): “Thanks Elena! Could you share 1–2 examples of fuel surcharge lines that vary from the PO so we can scope the tolerance rule?”
+              </div>
+            </div>
+
+            <div id="det-reply-box" class="flex flex-col gap-2">
+              <label for="det-reply" class="font-label text-label-md text-on-surface">Provide additional information</label>
+              <textarea id="det-reply" rows="2" placeholder="Add clarification or answer the reviewer&#39;s question..." class="bg-background border border-border-subtle rounded-DEFAULT px-3 py-2 text-body-sm text-on-surface placeholder:text-text-muted focus:border-accent focus:ring-0"></textarea>
+              <div class="flex items-center justify-end gap-2">
+                <button type="button" class="rounded-full bg-primary text-on-primary px-3.5 py-1.5 text-label-sm hover:bg-accent hover:text-on-accent">Send Update</button>
+              </div>
+            </div>
+
+            <div id="det-skill-cta" class="hidden rounded-DEFAULT bg-primary-container/40 border border-accent/30 p-3 flex items-center justify-between gap-3">
+              <div>
+                <p class="font-label text-label-md text-on-surface">Related Skill Available</p>
+                <p id="det-skill-name" class="font-body text-body-sm text-text-secondary">Inventory Assistant</p>
+              </div>
+              <a href="../employee-execution/EmployeeSkillExecution.html" class="rounded-full bg-primary text-on-primary px-3 py-1.5 text-label-sm hover:bg-accent hover:text-on-accent whitespace-nowrap">Open Skill</a>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+      <!-- EMPTY / LOADING / REJECTED STATE PANELS -->
+      <section id="rpanel-empty" class="hidden bg-surface border border-border-subtle rounded-md p-10 text-center flex flex-col items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-surface-elevated border border-border-subtle flex items-center justify-center">
+          <i data-lucide="inbox" class="w-5 h-5 text-text-secondary" aria-hidden="true"></i>
+        </div>
+        <h2 class="font-title text-title-sm text-on-surface">No skill requests yet</h2>
+        <p class="font-body text-body-sm text-text-secondary max-w-md">When you spot a repetitive task that could be automated for your team, submit a request here and track its progress.</p>
+        <button type="button" onclick="setState(&#39;live&#39;); switchTab(&#39;new&#39;);" class="rounded-full bg-primary text-on-primary px-4 py-2 text-label-md hover:bg-accent hover:text-on-accent">Create Your First Request</button>
+      </section>
+
+      <section id="rpanel-loading" class="hidden bg-surface border border-border-subtle rounded-md p-6 flex flex-col gap-4">
+        <div class="h-5 w-48 rounded bg-surface-elevated"></div>
+        <div class="h-10 w-full rounded bg-surface-elevated"></div>
+        <div class="h-24 w-full rounded bg-surface-elevated"></div>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="h-10 rounded bg-surface-elevated"></div>
+          <div class="h-10 rounded bg-surface-elevated"></div>
+          <div class="h-10 rounded bg-surface-elevated"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const reqData = [
+      {
+        title: "Freight Invoice vs PO Check",
+        meta: "Submitted Today • Operations",
+        status: "Under Review",
+        statusClass: "bg-review-surface border-review-border text-review-text",
+        update: "Automation Team (Marcus): “Thanks Elena! Could you share 1–2 examples of fuel surcharge lines that vary from the PO so we can scope the tolerance rule?”",
+        replyVisible: true,
+        skill: ""
+      },
+      {
+        title: "Vendor Tax ID Verification",
+        meta: "Submitted 3d ago • Finance",
+        status: "Existing Skill Recommended",
+        statusClass: "bg-primary-container border-accent/40 text-on-primary-container",
+        update: "An approved skill (Supplier Validation) already checks EU & US vendor tax IDs against your ERP records. Try it out and let us know if anything is missing.",
+        replyVisible: true,
+        skill: "Supplier Validation"
+      },
+      {
+        title: "EU Customs Harmonized Code Lookup",
+        meta: "Submitted 1w ago • Operations",
+        status: "In Development",
+        statusClass: "bg-surface-elevated border-border text-on-surface",
+        update: "Approved for development and assigned to Platform Engineering. Expected in sandbox testing next week.",
+        replyVisible: true,
+        skill: ""
+      },
+      {
+        title: "Weekly Warehouse Stockout Alert",
+        meta: "Submitted 3w ago • Operations",
+        status: "Available",
+        statusClass: "bg-allow-surface border-allow-border text-allow-text",
+        update: "Your requested capability is now live in Explore Skills under Inventory Assistant.",
+        replyVisible: false,
+        skill: "Inventory Assistant"
+      },
+      {
+        title: "Auto-Approve Petty Cash Receipts",
+        meta: "Submitted 1m ago • Finance",
+        status: "Declined",
+        statusClass: "bg-deny-surface border-deny-border text-deny-text",
+        update: "Declined by Finance Governance: Automated approval of cash disbursements is not permitted under company policy. You can still use Expense Summary to prepare receipts for manual review.",
+        replyVisible: false,
+        skill: ""
+      }
+    ];
+
+    function selectReq(idx) {
+      const item = reqData[idx];
+      const badge = document.getElementById('det-status');
+      badge.textContent = item.status;
+      badge.className = 'inline-flex items-center rounded-full border px-2.5 py-0.5 text-label-sm ' + item.statusClass;
+      document.getElementById('det-title').textContent = item.title;
+      document.getElementById('det-meta').textContent = item.meta;
+      document.getElementById('det-update').textContent = item.update;
+      document.getElementById('det-reply-box').classList.toggle('hidden', !item.replyVisible);
+      const skillCta = document.getElementById('det-skill-cta');
+      if (item.skill) {
+        skillCta.classList.remove('hidden');
+        document.getElementById('det-skill-name').textContent = item.skill;
+      } else {
+        skillCta.classList.add('hidden');
+      }
+    }
+
+    let currentTab = 'new';
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.rtab-btn').forEach(btn => {
+        const active = btn.dataset.rtab === tab;
+        btn.className = active
+          ? 'rtab-btn rounded-full bg-surface-elevated border border-border px-3.5 py-1.5 text-label-md text-on-surface whitespace-nowrap'
+          : 'rtab-btn rounded-full px-3.5 py-1.5 text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap';
+      });
+      document.getElementById('rpanel-new').classList.toggle('hidden', tab !== 'new');
+      document.getElementById('rpanel-tracking').classList.toggle('hidden', tab !== 'tracking');
+      document.getElementById('rpanel-empty').classList.add('hidden');
+      document.getElementById('rpanel-loading').classList.add('hidden');
+    }
+
+    document.querySelectorAll('.rtab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setState('live');
+        switchTab(btn.dataset.rtab);
+      });
+    });
+
+    function setState(state) {
+      document.querySelectorAll('.rstate-btn').forEach(btn => {
+        const active = btn.dataset.rstate === state;
+        btn.className = active
+          ? 'rstate-btn rounded-full bg-surface-elevated border border-border px-2.5 py-0.5 text-label-sm text-on-surface whitespace-nowrap'
+          : 'rstate-btn rounded-full px-2.5 py-0.5 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap';
+      });
+
+      document.getElementById('state-banner-duplicate').classList.toggle('hidden', state !== 'duplicate');
+      document.getElementById('state-banner-error').classList.toggle('hidden', state !== 'error');
+      document.getElementById('state-banner-missing').classList.toggle('hidden', state !== 'missing');
+      document.getElementById('err-accomplish').classList.toggle('hidden', state !== 'missing');
+      document.getElementById('err-process').classList.toggle('hidden', state !== 'missing');
+
+      const accInput = document.getElementById('req-accomplish');
+      const procInput = document.getElementById('req-process');
+      if (state === 'missing') {
+        accInput.classList.add('border-deny-border');
+        procInput.classList.add('border-deny-border');
+      } else {
+        accInput.classList.remove('border-deny-border');
+        procInput.classList.remove('border-deny-border');
+      }
+
+      if (state === 'empty') {
+        document.getElementById('rpanel-new').classList.add('hidden');
+        document.getElementById('rpanel-tracking').classList.add('hidden');
+        document.getElementById('rpanel-loading').classList.add('hidden');
+        document.getElementById('rpanel-empty').classList.remove('hidden');
+      } else if (state === 'loading') {
+        document.getElementById('rpanel-new').classList.add('hidden');
+        document.getElementById('rpanel-tracking').classList.add('hidden');
+        document.getElementById('rpanel-empty').classList.add('hidden');
+        document.getElementById('rpanel-loading').classList.remove('hidden');
+      } else if (state === 'rejected') {
+        switchTab('tracking');
+        selectReq(4);
+      } else {
+        switchTab(currentTab);
+      }
+    }
+
+    document.querySelectorAll('.rstate-btn').forEach(btn => {
+      btn.addEventListener('click', () => setState(btn.dataset.rstate));
+    });
+
+    document.querySelectorAll('.app-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const selected = chip.classList.contains('bg-primary-container');
+        if (selected) {
+          chip.className = 'app-chip rounded-full bg-background border border-border-subtle px-3 py-1 text-label-sm text-text-secondary hover:text-on-surface';
+        } else {
+          chip.className = 'app-chip rounded-full bg-primary-container border border-accent px-3 py-1 text-label-sm text-on-primary-container';
+        }
+      });
+    });
+
+    function handleSubmit() {
+      switchTab('tracking');
+    }
+  </script>
+
+
+</body></html>

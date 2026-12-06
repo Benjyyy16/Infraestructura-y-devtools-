@@ -1,0 +1,538 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Enterprise AI Execution Infrastructure</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+    .tech-grid {
+      background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- MINIMAL PREMIUM NAVIGATION BAR -->
+  <header class="h-16 border-b border-border-subtle bg-background/95 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto h-full px-4 lg:px-8 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-8">
+        <a href="#top" class="flex items-center gap-2.5 shrink-0">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMTEwIiBmaWxsPSJub25lIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9InNvdmlhayI+CiAgPCEtLSBzIC0tPgogIDxwYXRoIGQ9Ik00Ni41IDg1LjVjLTE1LjIgMC0yNC44LTcuNC0yNi4yLTE4LjhoMTMuNWMxLjEgNS4yIDUuNCA4LjIgMTIuOCA4LjIgNy4xIDAgMTEuMi0yLjcgMTEuMi02LjggMC00LjEtMy40LTUuOS0xMS41LTcuNGwtNy41LTEuNGMtMTEuOC0yLjItMTcuNi03LjYtMTcuNi0xNi43IDAtMTAuNyA5LjQtMTcuOSAyMy42LTE3LjkgMTQuMSAwIDIzLjEgNi44IDI0LjQgMTcuNkg1NmMtMS4xLTQuNi00LjktNy4yLTExLjItNy4yLTYuNCAwLTEwLjEgMi41LTEwLjEgNi4zIDAgMy43IDMuMSA1LjQgMTAuNiA2LjhsNy42IDEuNGMxMi43IDIuMyAxOC42IDcuNyAxOC42IDE3LjEgMCAxMS41LTkuNiAxOS0yNSAxOVoiIGZpbGw9IiNmZmZmZmYiLz4KICA8IS0tIG86IHBhZGxvY2sgd2l0aCBpbmNvZ25pdG8gaGF0ICYgZ2xhc3NlcyAtLT4KICA8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTg4IDM4VjI4YzAtMTEgOC44LTE5LjUgMTkuNS0xOS41UzEyNyAxNyAxMjcgMjh2MTBoMi41YzUuOCAwIDEwLjUgNC43IDEwLjUgMTAuNXYyNWMwIDYuNi01LjQgMTItMTIgMTJIODdjLTYuNiAwLTEyLTUuNC0xMi0xMnYtMjVDNzUgNDIuNyA3OS43IDM4IDg1LjUgMzhIODhabTkuNS0xMHYxMGgyMFYyOGMwLTUuNS00LjUtMTAtMTAtMTBzLTEwIDQuNS0xMCAxMFptMTAgMTcuNWMtNC44IDAtOC4yIDEuOC05LjIgNi44bC0xLjMgNC4yaDIxbC0xLjMtNC4yYy0xLTUtNC40LTYuOC05LjItNi44Wk04OC41IDU4LjVoMzh2Mi44aC0zOHYtMi44Wm02LjIgNS4yYy0yLjIgMC00IDEuOC00IDR2MS41YzAgMy4yIDIuNiA1LjggNS44IDUuOGgyLjZjMi42IDAgNC44LTEuNyA1LjUtNC4xaDUuOGMuNyAyLjQgMi45IDQuMSA1LjUgNC4xaDIuNmMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSB2IC0tPgogIDxwYXRoIGQ9Ik0xNDQuNSAyNi41aDE1LjJsMTMuOCA0MS44TDE4Ny4zIDI2LjVoMTQuOGwtMjEuMiA1Ny41aC0xNS4ybC0yMS4yLTU3LjVaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSBpOiB2ZXJ0aWNhbCBrZXkgLS0+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMTkuNSAxNmMtNi45IDAtMTIuNSA1LjYtMTIuNSAxMi41IDAgNS41IDMuNiAxMC4yIDguNSAxMS44Vjc5YzAgMi44IDIuMiA1IDUgNXM1LTIuMiA1LTV2LTQuNWg2LjVjMS45IDAgMy41LTEuNiAzLjUtMy41cy0xLjYtMy41LTMuNS0zLjVoLTYuNXYtNS41aDYuNWMxLjkgMCAzLjUtMS42IDMuNS0zLjVzLTEuNi0zLjUtMy41LTMuNWgtNi41VjQwLjNjNC45LTEuNiA4LjUtNi4zIDguNS0xMS44IDAtNi45LTUuNi0xMi41LTEyLjUtMTIuNVptMCA3LjVhNSA1IDAgMSAwIDAgMTAgNSA1IDAgMCAwIDAtMTBaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSBhIC0tPgogIDxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjYxLjIgODUuNWMtMTIgMC0yMC4yLTYuOC0yMC4yLTE3LjIgMC0xMC42IDguNS0xNi40IDIyLjgtMTcuMmwxMS43LS43di0yLjJjMC01LjgtMy43LTktMTAuNS05LTYgMC05LjcgMi40LTEwLjcgNi44aC0xMy4yYzEuMi0xMS4xIDEwLjItMTggMjQuNC0xOCAxNS4xIDAgMjMuOCA3LjUgMjMuOCAyMC41Vjg0aC0xMy40di03LjVjLTMuMyA1LjUtOC40IDktMTQuNyA5Wm00LjEtMTAuOGM2LjIgMCAxMC4yLTQuMiAxMC4yLTEwLjR2LTQuMmwtOS41LjZjLTYuOS40LTEwLjYgMi44LTEwLjYgNy4xIDAgNC4zIDMuNyA2LjkgOS45IDYuOVoiIGZpbGw9IiNmZmZmZmYiLz4KICA8IS0tIGsgLS0+CiAgPHBhdGggZD0iTTI5OSAxMmgxNHY0MS4ybDIyLjgtMjYuN2gxNi41bC0yMi40IDI1LjRMMzU0IDg0aC0xNi42bC0xOC4xLTIzLjUtNi4zIDdWODRoLTE0VjEyWiIgZmlsbD0iI2ZmZmZmZiIvPgo8L3N2Zz4K" alt="soviak" class="h-6 w-auto shrink-0">
+        </a>
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6 text-label-md text-text-secondary">
+          <a href="#platform" class="hover:text-on-surface transition-colors duration-state-change">Product</a>
+          <a href="#experiences" class="hover:text-on-surface transition-colors duration-state-change">Solutions</a>
+          <a href="#developers" class="hover:text-on-surface transition-colors duration-state-change">Developers</a>
+          <a href="#security" class="hover:text-on-surface transition-colors duration-state-change">Security</a>
+          <a href="../developer-docs/DeveloperDocs.html" class="hover:text-on-surface transition-colors duration-state-change">Documentation</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="../auth-login/AuthLogin.html" class="hidden sm:inline-flex px-3.5 py-1.5 rounded-full text-label-md text-text-secondary hover:text-on-surface">Sign In</a>
+        <a href="#demo" class="inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-4 py-2 text-label-md border border-accent/40 hover:bg-accent hover:text-on-accent transition-colors duration-state-change whitespace-nowrap">Request a Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden border-b border-border-subtle tech-grid">
+      <div aria-hidden="true" class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[720px] h-[360px] rounded-full opacity-20" style="background: radial-gradient(circle, #405bff 0%, transparent 70%);"></div>
+
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 py-16 lg:py-24 relative z-10 flex flex-col items-center text-center gap-6">
+        <span class="inline-flex items-center gap-2 rounded-full bg-surface border border-border-subtle px-3.5 py-1 font-mono text-mono-sm text-accent">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+          <span>Enterprise AI Execution Infrastructure</span>
+        </span>
+
+        <h1 data-design-text-token="display-md" class="font-headline text-display-md lg:text-5xl text-on-background max-w-3xl text-balance leading-tight">
+          Give AI autonomy. Keep your business in control.
+        </h1>
+
+        <p class="font-body text-body-md text-text-secondary max-w-2xl text-pretty">
+          Build, standardize and govern enterprise AI skills through executable contracts, controlled operations and human oversight.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="#demo" class="rounded-full bg-primary text-on-primary px-6 py-2.5 text-label-md border border-accent/40 hover:bg-accent hover:text-on-accent transition-colors duration-state-change">Request a Demo</a>
+          <a href="../developer-docs/DeveloperDocs.html" class="rounded-full bg-surface-elevated border border-border hover:border-accent px-6 py-2.5 text-label-md text-on-surface transition-colors duration-state-change">Explore Documentation</a>
+        </div>
+
+        <!-- Product Visualization (SOVIAK Control Plane Preview) -->
+        <div class="w-full max-w-5xl mt-10 rounded-lg bg-surface border border-border-subtle overflow-hidden text-left">
+          <div class="h-10 border-b border-border-subtle bg-surface-elevated/60 px-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-border"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-border"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-border"></span>
+              <span class="ml-2 font-mono text-label-sm text-text-secondary">SOVIAK Control Plane · PROD</span>
+            </div>
+            <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 font-mono text-label-sm text-allow-text">POLICY ENFORCED</span>
+          </div>
+          <div class="p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-md bg-background border border-border-subtle p-4 flex flex-col gap-2">
+              <span class="font-mono text-label-sm text-accent">01 · EXECUTABLE CONTRACT</span>
+              <p class="font-title text-title-sm text-on-surface">skill.invoice-reconcile</p>
+              <p class="font-body text-body-sm text-text-secondary">Typed schema, SAP S/4HANA read scope, and variance threshold rules.</p>
+            </div>
+            <div class="rounded-md bg-background border border-accent/40 p-4 flex flex-col gap-2">
+              <span class="font-mono text-label-sm text-review-text">02 · POLICY EVALUATION</span>
+              <p class="font-title text-title-sm text-on-surface">Deterministic Gate</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 font-mono text-label-sm text-allow-text">ALLOW</span>
+                <span class="rounded-full bg-review-surface border border-review-border px-2 py-0.5 font-mono text-label-sm text-review-text">REVIEW</span>
+                <span class="rounded-full bg-deny-surface border border-deny-border px-2 py-0.5 font-mono text-label-sm text-deny-text">DENY</span>
+              </div>
+            </div>
+            <div class="rounded-md bg-background border border-border-subtle p-4 flex flex-col gap-2">
+              <span class="font-mono text-label-sm text-allow-text">03 · AUDIT EVIDENCE</span>
+              <p class="font-title text-title-sm text-on-surface">Signed Execution Record</p>
+              <p class="font-mono text-mono-sm text-text-secondary">actor: elena.r · verdict: ALLOW</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02 — THE PROBLEM -->
+    <section class="border-b border-border-subtle py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <span class="font-mono text-mono-sm text-text-secondary uppercase tracking-wider">02 · The Problem</span>
+          <h2 class="font-headline text-headline-lg text-on-background">AI is easy to deploy. Hard to govern.</h2>
+          <p class="font-body text-body-md text-text-secondary">When teams build ad-hoc prompts and isolated agent scripts, organizations lose visibility, duplicate effort, and expose production systems to unverified actions.</p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-md bg-surface border border-border-subtle p-4 flex flex-col gap-1.5">
+            <span class="font-title text-title-sm text-on-surface">Duplicated AI capabilities</span>
+            <p class="font-body text-body-sm text-text-secondary">Departments rebuild the same integrations and prompts without shared canonical standards.</p>
+          </div>
+          <div class="rounded-md bg-surface border border-border-subtle p-4 flex flex-col gap-1.5">
+            <span class="font-title text-title-sm text-on-surface">Uncontrolled agent operations</span>
+            <p class="font-body text-body-sm text-text-secondary">Agents invoke sensitive tools without deterministic pre-execution policy checks.</p>
+          </div>
+          <div class="rounded-md bg-surface border border-border-subtle p-4 flex flex-col gap-1.5">
+            <span class="font-title text-title-sm text-on-surface">Fragmented permissions</span>
+            <p class="font-body text-body-sm text-text-secondary">Credentials and role scopes are scattered across scripts rather than isolated per organization.</p>
+          </div>
+          <div class="rounded-md bg-surface border border-border-subtle p-4 flex flex-col gap-1.5">
+            <span class="font-title text-title-sm text-on-surface">Limited execution visibility</span>
+            <p class="font-body text-body-sm text-text-secondary">Security and operations teams lack a unified audit trail of what ran and why.</p>
+          </div>
+          <div class="rounded-md bg-surface border border-border-subtle p-4 flex flex-col gap-1.5">
+            <span class="font-title text-title-sm text-on-surface">Operational conflicts</span>
+            <p class="font-body text-body-sm text-text-secondary">Independent workflows collide on shared enterprise records without coordination.</p>
+          </div>
+          <div class="rounded-md bg-surface border border-border-subtle p-4 flex flex-col gap-1.5">
+            <span class="font-title text-title-sm text-on-surface">Inconsistent standards</span>
+            <p class="font-body text-body-sm text-text-secondary">No homologation lifecycle to promote tested skills into approved company assets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03 — THE SOVIAK PLATFORM -->
+    <section id="platform" class="border-b border-border-subtle py-16 lg:py-24 bg-surface/40">
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 flex flex-col gap-8">
+        <div class="max-w-2xl">
+          <span class="font-mono text-mono-sm text-accent uppercase tracking-wider">03 · The SOVIAK Platform</span>
+          <h2 class="font-headline text-headline-lg text-on-background mt-1">One infrastructure. Every AI capability.</h2>
+        </div>
+
+        <div class="rounded-lg bg-surface border border-border-subtle p-6 flex flex-col gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-3 items-center text-center">
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-3.5">
+              <span class="font-title text-title-sm text-on-surface">AI Agents</span>
+              <span class="block text-label-sm text-text-secondary mt-0.5">Employee &amp; API callers</span>
+            </div>
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-3.5">
+              <span class="font-title text-title-sm text-on-surface">Executable Contracts</span>
+              <span class="block text-label-sm text-text-secondary mt-0.5">Typed schemas &amp; scopes</span>
+            </div>
+            <div class="rounded-DEFAULT bg-primary-container/50 border border-accent p-3.5">
+              <span class="font-title text-title-sm text-on-surface">Policy Engine</span>
+              <span class="block text-label-sm text-accent mt-0.5">ALLOW · REVIEW · DENY</span>
+            </div>
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-3.5">
+              <span class="font-title text-title-sm text-on-surface">Controlled Execution</span>
+              <span class="block text-label-sm text-text-secondary mt-0.5">Sandboxed or PROD run</span>
+            </div>
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-3.5">
+              <span class="font-title text-title-sm text-on-surface">Enterprise Systems</span>
+              <span class="block text-label-sm text-text-secondary mt-0.5">ERP, CRM, Slack, Data</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-border-subtle text-body-sm">
+            <div class="rounded-DEFAULT bg-review-surface border border-review-border px-3.5 py-2.5 text-review-text">Human Approvals — Pause sensitive operations for sign-off</div>
+            <div class="rounded-DEFAULT bg-background border border-border-subtle px-3.5 py-2.5 text-text-secondary">Safe Alternatives — Redirect blocked actions to compliant skills</div>
+            <div class="rounded-DEFAULT bg-allow-surface border border-allow-border px-3.5 py-2.5 text-allow-text">Audit Evidence — Immutable log of inputs, policies, and outcomes</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04 — PRODUCT CAPABILITIES (ALTERNATING EDITORIAL) -->
+    <section class="border-b border-border-subtle py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 flex flex-col gap-14">
+        <div class="max-w-2xl">
+          <span class="font-mono text-mono-sm text-text-secondary uppercase tracking-wider">04 · Core Capabilities</span>
+          <h2 class="font-headline text-headline-lg text-on-background mt-1">Built for deterministic control</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <article class="rounded-md bg-surface border border-border-subtle p-5 flex flex-col gap-2">
+            <span class="font-mono text-label-sm text-accent">SKILL STUDIO</span>
+            <h3 class="font-title text-title-sm text-on-surface">Build reusable AI capabilities with executable contracts.</h3>
+            <p class="font-body text-body-sm text-text-secondary">Author structured skills with explicit input schemas, tool bindings, and versioned contracts.</p>
+          </article>
+          <article class="rounded-md bg-surface border border-border-subtle p-5 flex flex-col gap-2">
+            <span class="font-mono text-label-sm text-accent">SKILL GOVERNANCE</span>
+            <h3 class="font-title text-title-sm text-on-surface">Standardize skills and reduce duplication through homologation.</h3>
+            <p class="font-body text-body-sm text-text-secondary">Promote vetted capabilities to Canonical Skills and deflect redundant employee requests.</p>
+          </article>
+          <article class="rounded-md bg-surface border border-border-subtle p-5 flex flex-col gap-2">
+            <span class="font-mono text-label-sm text-accent">POLICY ENGINE</span>
+            <h3 class="font-title text-title-sm text-on-surface">Define operational boundaries before execution.</h3>
+            <p class="font-body text-body-sm text-text-secondary">Enforce ALLOW, REVIEW, and DENY rules based on environment, role, and data sensitivity.</p>
+          </article>
+          <article class="rounded-md bg-surface border border-border-subtle p-5 flex flex-col gap-2">
+            <span class="font-mono text-label-sm text-accent">CONTROLLED WORKFLOWS</span>
+            <h3 class="font-title text-title-sm text-on-surface">Coordinate reusable skills and operational dependencies.</h3>
+            <p class="font-body text-body-sm text-text-secondary">Chain canonical skills into multi-step pipelines with deterministic state transitions.</p>
+          </article>
+          <article class="rounded-md bg-surface border border-border-subtle p-5 flex flex-col gap-2">
+            <span class="font-mono text-label-sm text-accent">HUMAN OVERSIGHT</span>
+            <h3 class="font-title text-title-sm text-on-surface">Keep people involved in sensitive decisions.</h3>
+            <p class="font-body text-body-sm text-text-secondary">Route high-impact operations to designated approvers with full execution context.</p>
+          </article>
+          <article class="rounded-md bg-surface border border-border-subtle p-5 flex flex-col gap-2">
+            <span class="font-mono text-label-sm text-accent">ACTIVITY &amp; AUDIT</span>
+            <h3 class="font-title text-title-sm text-on-surface">Understand every governed action and its outcome.</h3>
+            <p class="font-body text-body-sm text-text-secondary">Inspect chronological execution records, policy verdicts, and latency telemetry.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05 — TWO EXPERIENCES. ONE PLATFORM. -->
+    <section id="experiences" class="border-b border-border-subtle py-16 lg:py-24 bg-surface/40">
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 flex flex-col gap-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-mono-sm text-accent uppercase tracking-wider">05 · Two Experiences. One Platform.</span>
+            <h2 class="font-headline text-headline-lg text-on-background mt-1">Built for engineers. Designed for everyone.</h2>
+          </div>
+          <div role="tablist" aria-label="Workspace experience preview" class="inline-flex rounded-full bg-surface border border-border-subtle p-0.5 self-start">
+            <button type="button" onclick="setExp(&#39;admin&#39;)" id="exp-admin-btn" class="rounded-full bg-surface-elevated border border-border px-4 py-1.5 text-label-md text-on-surface">Admin Console</button>
+            <button type="button" onclick="setExp(&#39;employee&#39;)" id="exp-emp-btn" class="rounded-full px-4 py-1.5 text-label-md text-text-secondary hover:text-on-surface">Employee Workspace</button>
+          </div>
+        </div>
+
+        <div id="exp-admin-panel" class="rounded-lg bg-surface border border-border-subtle p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <span class="font-mono text-label-sm text-accent">ADMIN CONSOLE</span>
+            <h3 class="font-headline text-headline-md text-on-surface">Build, configure, govern and monitor enterprise AI capabilities.</h3>
+            <p class="font-body text-body-sm text-text-secondary">Engineers and security teams manage Skill Studio, Policy Engine rules, human approval queues, and organization-wide audit trails.</p>
+            <a href="../overview/Overview.html" class="text-label-md text-accent hover:underline inline-flex items-center gap-1">Explore Admin Console <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i></a>
+          </div>
+          <div class="lg:col-span-7 rounded-md bg-background border border-border-subtle p-4 flex flex-col gap-3 font-mono text-mono-sm">
+            <div class="flex items-center justify-between border-b border-border-subtle pb-2 text-text-secondary">
+              <span>SOVIAK · Skills / Policy / Approvals</span>
+              <span class="text-allow-text">PROD</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="rounded bg-surface p-2.5"><span class="text-text-secondary block text-label-sm">Canonical Skills</span><span class="text-on-surface">118</span></div>
+              <div class="rounded bg-surface p-2.5"><span class="text-text-secondary block text-label-sm">Policy Rules</span><span class="text-on-surface">42 active</span></div>
+              <div class="rounded bg-surface p-2.5"><span class="text-text-secondary block text-label-sm">Pending Reviews</span><span class="text-review-text">4</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="exp-emp-panel" class="hidden rounded-lg bg-surface border border-border-subtle p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <span class="font-mono text-label-sm text-allow-text">EMPLOYEE WORKSPACE</span>
+            <h3 class="font-headline text-headline-md text-on-surface">Discover approved skills, complete business tasks and track results.</h3>
+            <p class="font-body text-body-sm text-text-secondary">Non-technical teams run company-approved AI skills, use the governed AI Assistant, and request new automations without touching infrastructure.</p>
+            <a href="../employee-home/EmployeeHome.html" class="text-label-md text-accent hover:underline inline-flex items-center gap-1">Explore Employee Workspace <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i></a>
+          </div>
+          <div class="lg:col-span-7 rounded-md bg-background border border-border-subtle p-4 flex flex-col gap-3">
+            <p class="font-title text-title-sm text-on-surface">Good morning, Elena. What would you like to accomplish today?</p>
+            <div class="grid grid-cols-3 gap-2 text-label-sm">
+              <div class="rounded bg-surface p-2.5 text-on-surface">Check inventory</div>
+              <div class="rounded bg-surface p-2.5 text-on-surface">Validate a supplier</div>
+              <div class="rounded bg-surface p-2.5 text-on-surface">Request a Skill</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06 — SYSTEMIC RISK -->
+    <section class="border-b border-border-subtle py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-mono-sm text-text-secondary uppercase tracking-wider">06 · Systemic Risk</span>
+            <span class="rounded-full bg-review-surface border border-review-border px-2 py-0.5 font-mono text-label-sm text-review-text">Proposed Capability</span>
+          </div>
+          <h2 class="font-headline text-headline-lg text-on-background">Individual intelligence. Collective safety.</h2>
+          <p class="font-body text-body-sm text-text-secondary">Two individually authorized operations can become unsafe when executed simultaneously. SOVIAK&#39;s proposed coordination layer detects cross-workflow conflicts and sequences execution safely.</p>
+        </div>
+        <div class="lg:col-span-7 rounded-lg bg-surface border border-border-subtle p-5 flex flex-col gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-DEFAULT bg-background border border-allow-border p-3">
+              <span class="font-mono text-label-sm text-allow-text">OP A · AUTHORIZED</span>
+              <p class="font-title text-title-sm text-on-surface mt-1">Batch Vendor Payout</p>
+            </div>
+            <div class="rounded-DEFAULT bg-background border border-allow-border p-3">
+              <span class="font-mono text-label-sm text-allow-text">OP B · AUTHORIZED</span>
+              <p class="font-title text-title-sm text-on-surface mt-1">ERP Ledger Reconciliation</p>
+            </div>
+          </div>
+          <div class="rounded-DEFAULT bg-review-surface border border-review-border p-3 flex items-center justify-between gap-3">
+            <span class="font-body text-body-sm text-on-surface">Proposed Coordination Layer: Conflict detected on shared ledger lock — sequence OP B after OP A completes.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07 — INTEGRATIONS -->
+    <section class="border-b border-border-subtle py-16 lg:py-24 bg-surface/40">
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="font-mono text-mono-sm text-text-secondary uppercase tracking-wider">07 · Integrations</span>
+            <h2 class="font-headline text-headline-lg text-on-background mt-1">Works with your existing stack.</h2>
+          </div>
+          <span class="font-mono text-label-sm text-text-secondary">Distinguishing supported vs. planned integrations</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div class="rounded-md bg-surface border border-border-subtle p-4 flex items-center justify-between"><span class="font-title text-title-sm text-on-surface">REST APIs</span><span class="text-label-sm text-allow-text">Supported</span></div>
+          <div class="rounded-md bg-surface border border-border-subtle p-4 flex items-center justify-between"><span class="font-title text-title-sm text-on-surface">Velum Labs</span><span class="text-label-sm text-allow-text">Supported</span></div>
+          <div class="rounded-md bg-surface border border-border-subtle p-4 flex items-center justify-between"><span class="font-title text-title-sm text-on-surface">Mistral AI</span><span class="text-label-sm text-allow-text">Supported</span></div>
+          <div class="rounded-md bg-surface border border-border-subtle p-4 flex items-center justify-between"><span class="font-title text-title-sm text-on-surface">Firecrawl</span><span class="text-label-sm text-allow-text">Supported</span></div>
+          <div class="rounded-md bg-surface border border-border-subtle p-4 flex items-center justify-between"><span class="font-title text-title-sm text-on-surface">Docker</span><span class="text-label-sm text-allow-text">Supported</span></div>
+          <div class="rounded-md bg-surface border border-border-subtle p-4 flex items-center justify-between"><span class="font-title text-title-sm text-on-surface">Slack</span><span class="text-label-sm text-review-text">Planned</span></div>
+          <div class="rounded-md bg-surface border border-border-subtle p-4 flex items-center justify-between"><span class="font-title text-title-sm text-on-surface">Microsoft Teams</span><span class="text-label-sm text-review-text">Planned</span></div>
+          <div class="rounded-md bg-surface border border-border-subtle p-4 flex items-center justify-between"><span class="font-title text-title-sm text-on-surface">GitHub</span><span class="text-label-sm text-review-text">Planned</span></div>
+          <div class="rounded-md bg-surface border border-border-subtle p-4 flex items-center justify-between"><span class="font-title text-title-sm text-on-surface">MCP</span><span class="text-label-sm text-review-text">Planned</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 08 — BUILT FOR DEVELOPERS -->
+    <section id="developers" class="border-b border-border-subtle py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <span class="font-mono text-mono-sm text-accent uppercase tracking-wider">08 · Built for Developers</span>
+          <h2 class="font-headline text-headline-lg text-on-background">Infrastructure, not another AI wrapper.</h2>
+          <p class="font-body text-body-sm text-text-secondary">Integrate via verified REST APIs, configure AI providers, deploy self-hosted containers, and enforce executable contracts across your stack.</p>
+          <div>
+            <a href="../developer-docs/DeveloperDocs.html" class="inline-flex items-center gap-2 rounded-full bg-surface-elevated border border-border hover:border-accent px-5 py-2 text-label-md text-on-surface">Read the Documentation</a>
+          </div>
+        </div>
+        <div class="lg:col-span-7 rounded-md bg-surface border border-border-subtle overflow-hidden">
+          <div class="px-4 py-2 border-b border-border-subtle bg-surface-elevated/60 flex items-center justify-between font-mono text-label-sm text-text-secondary">
+            <span>Verified Skill Studio API</span>
+            <span>cURL</span>
+          </div>
+          <pre class="p-4 font-mono text-mono-sm text-on-surface overflow-x-auto leading-relaxed"><code>GET  /api/skill-studio/library
+POST /api/skill-studio/library/{skill_id}/homologate</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 09 — ENTERPRISE SECURITY -->
+    <section id="security" class="border-b border-border-subtle py-16 lg:py-24 bg-surface/40">
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 flex flex-col gap-6">
+        <div class="max-w-2xl">
+          <span class="font-mono text-mono-sm text-text-secondary uppercase tracking-wider">09 · Enterprise Security</span>
+          <h2 class="font-headline text-headline-lg text-on-background mt-1">Protect the business, not just the code.</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="rounded-md bg-surface border border-border-subtle p-4"><h3 class="font-title text-title-sm text-on-surface">Deterministic policy evaluation</h3><p class="font-body text-body-sm text-text-secondary mt-1">Every execution is evaluated against explicit rules before reaching target systems.</p></div>
+          <div class="rounded-md bg-surface border border-border-subtle p-4"><h3 class="font-title text-title-sm text-on-surface">Human authorization</h3><p class="font-body text-body-sm text-text-secondary mt-1">Sensitive operations require verified approver sign-off.</p></div>
+          <div class="rounded-md bg-surface border border-border-subtle p-4"><h3 class="font-title text-title-sm text-on-surface">Controlled permissions</h3><p class="font-body text-body-sm text-text-secondary mt-1">Backend-enforced role claims prevent privilege escalation.</p></div>
+          <div class="rounded-md bg-surface border border-border-subtle p-4"><h3 class="font-title text-title-sm text-on-surface">Organization isolation</h3><p class="font-body text-body-sm text-text-secondary mt-1">Skills, policies, and audit logs remain strictly scoped per tenant.</p></div>
+          <div class="rounded-md bg-surface border border-border-subtle p-4"><h3 class="font-title text-title-sm text-on-surface">Execution traceability</h3><p class="font-body text-body-sm text-text-secondary mt-1">End-to-end record of caller, contract version, and policy outcome.</p></div>
+          <div class="rounded-md bg-surface border border-border-subtle p-4"><h3 class="font-title text-title-sm text-on-surface">Data sovereignty options</h3><p class="font-body text-body-sm text-text-secondary mt-1">Support for EU-hosted providers and self-hosted infrastructure.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10 — FINAL CTA -->
+    <section id="demo" class="py-20 lg:py-28 relative overflow-hidden">
+      <div aria-hidden="true" class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[280px] rounded-full opacity-20" style="background: radial-gradient(circle, #405bff 0%, transparent 70%);"></div>
+      <div class="max-w-3xl mx-auto px-4 lg:px-8 text-center relative z-10 flex flex-col items-center gap-5">
+        <h2 class="font-headline text-display-md text-on-background text-balance">Make AI autonomy work for your business.</h2>
+        <p class="font-body text-body-md text-text-secondary">Give your teams the intelligence they need, within the boundaries your organization defines.</p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="../auth-login/AuthLogin.html" class="rounded-full bg-primary text-on-primary px-6 py-2.5 text-label-md border border-accent/40 hover:bg-accent hover:text-on-accent">Request a Demo</a>
+          <a href="../auth-login/AuthLogin.html" class="rounded-full bg-surface-elevated border border-border hover:border-accent px-6 py-2.5 text-label-md text-on-surface">Explore SOVIAK</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-border-subtle bg-surface/50 py-12">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div class="col-span-2 md:col-span-1 flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMTEwIiBmaWxsPSJub25lIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9InNvdmlhayI+CiAgPCEtLSBzIC0tPgogIDxwYXRoIGQ9Ik00Ni41IDg1LjVjLTE1LjIgMC0yNC44LTcuNC0yNi4yLTE4LjhoMTMuNWMxLjEgNS4yIDUuNCA4LjIgMTIuOCA4LjIgNy4xIDAgMTEuMi0yLjcgMTEuMi02LjggMC00LjEtMy40LTUuOS0xMS41LTcuNGwtNy41LTEuNGMtMTEuOC0yLjItMTcuNi03LjYtMTcuNi0xNi43IDAtMTAuNyA5LjQtMTcuOSAyMy42LTE3LjkgMTQuMSAwIDIzLjEgNi44IDI0LjQgMTcuNkg1NmMtMS4xLTQuNi00LjktNy4yLTExLjItNy4yLTYuNCAwLTEwLjEgMi41LTEwLjEgNi4zIDAgMy43IDMuMSA1LjQgMTAuNiA2LjhsNy42IDEuNGMxMi43IDIuMyAxOC42IDcuNyAxOC42IDE3LjEgMCAxMS41LTkuNiAxOS0yNSAxOVoiIGZpbGw9IiNmZmZmZmYiLz4KICA8IS0tIG86IHBhZGxvY2sgd2l0aCBpbmNvZ25pdG8gaGF0ICYgZ2xhc3NlcyAtLT4KICA8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTg4IDM4VjI4YzAtMTEgOC44LTE5LjUgMTkuNS0xOS41UzEyNyAxNyAxMjcgMjh2MTBoMi41YzUuOCAwIDEwLjUgNC43IDEwLjUgMTAuNXYyNWMwIDYuNi01LjQgMTItMTIgMTJIODdjLTYuNiAwLTEyLTUuNC0xMi0xMnYtMjVDNzUgNDIuNyA3OS43IDM4IDg1LjUgMzhIODhabTkuNS0xMHYxMGgyMFYyOGMwLTUuNS00LjUtMTAtMTAtMTBzLTEwIDQuNS0xMCAxMFptMTAgMTcuNWMtNC44IDAtOC4yIDEuOC05LjIgNi44bC0xLjMgNC4yaDIxbC0xLjMtNC4yYy0xLTUtNC40LTYuOC05LjItNi44Wk04OC41IDU4LjVoMzh2Mi44aC0zOHYtMi44Wm02LjIgNS4yYy0yLjIgMC00IDEuOC00IDR2MS41YzAgMy4yIDIuNiA1LjggNS44IDUuOGgyLjZjMi42IDAgNC44LTEuNyA1LjUtNC4xaDUuOGMuNyAyLjQgMi45IDQuMSA1LjUgNC4xaDIuNmMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSB2IC0tPgogIDxwYXRoIGQ9Ik0xNDQuNSAyNi41aDE1LjJsMTMuOCA0MS44TDE4Ny4zIDI2LjVoMTQuOGwtMjEuMiA1Ny41aC0xNS4ybC0yMS4yLTU3LjVaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSBpOiB2ZXJ0aWNhbCBrZXkgLS0+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMTkuNSAxNmMtNi45IDAtMTIuNSA1LjYtMTIuNSAxMi41IDAgNS41IDMuNiAxMC4yIDguNSAxMS44Vjc5YzAgMi44IDIuMiA1IDUgNXM1LTIuMiA1LTV2LTQuNWg2LjVjMS45IDAgMy41LTEuNiAzLjUtMy41cy0xLjYtMy41LTMuNS0zLjVoLTYuNXYtNS41aDYuNWMxLjkgMCAzLjUtMS42IDMuNS0zLjVzLTEuNi0zLjUtMy41LTMuNWgtNi41VjQwLjNjNC45LTEuNiA4LjUtNi4zIDguNS0xMS44IDAtNi45LTUuNi0xMi41LTEyLjUtMTIuNVptMCA3LjVhNSA1IDAgMSAwIDAgMTAgNSA1IDAgMCAwIDAtMTBaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSBhIC0tPgogIDxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjYxLjIgODUuNWMtMTIgMC0yMC4yLTYuOC0yMC4yLTE3LjIgMC0xMC42IDguNS0xNi40IDIyLjgtMTcuMmwxMS43LS43di0yLjJjMC01LjgtMy43LTktMTAuNS05LTYgMC05LjcgMi40LTEwLjcgNi44aC0xMy4yYzEuMi0xMS4xIDEwLjItMTggMjQuNC0xOCAxNS4xIDAgMjMuOCA3LjUgMjMuOCAyMC41Vjg0aC0xMy40di03LjVjLTMuMyA1LjUtOC40IDktMTQuNyA5Wm00LjEtMTAuOGM2LjIgMCAxMC4yLTQuMiAxMC4yLTEwLjR2LTQuMmwtOS41LjZjLTYuOS40LTEwLjYgMi44LTEwLjYgNy4xIDAgNC4zIDMuNyA2LjkgOS45IDYuOVoiIGZpbGw9IiNmZmZmZmYiLz4KICA8IS0tIGsgLS0+CiAgPHBhdGggZD0iTTI5OSAxMmgxNHY0MS4ybDIyLjgtMjYuN2gxNi41bC0yMi40IDI1LjRMMzU0IDg0aC0xNi42bC0xOC4xLTIzLjUtNi4zIDdWODRoLTE0VjEyWiIgZmlsbD0iI2ZmZmZmZiIvPgo8L3N2Zz4K" alt="soviak" class="h-6 w-auto shrink-0">
+        </div>
+        <p class="font-body text-label-sm text-text-secondary">Enterprise AI execution infrastructure.</p>
+      </div>
+
+      <div class="flex flex-col gap-2 text-body-sm">
+        <span class="font-title text-title-sm text-on-surface">Product</span>
+        <a href="../skill-studio/SkillStudio.html" class="text-text-secondary hover:text-on-surface">Skill Studio</a>
+        <a href="../policy-engine/PolicyEngine.html" class="text-text-secondary hover:text-on-surface">Governance</a>
+        <a href="../workflows/WorkflowsLibrary.html" class="text-text-secondary hover:text-on-surface">Workflows</a>
+        <a href="../connections/Connections.html" class="text-text-secondary hover:text-on-surface">Integrations</a>
+      </div>
+
+      <div class="flex flex-col gap-2 text-body-sm">
+        <span class="font-title text-title-sm text-on-surface">Developers</span>
+        <a href="../developer-docs/DeveloperDocs.html" class="text-text-secondary hover:text-on-surface">Documentation</a>
+        <a href="../developer-docs/DeveloperDocs.html" class="text-text-secondary hover:text-on-surface">API Reference</a>
+        <a href="#developers" class="text-text-secondary hover:text-on-surface">GitHub</a>
+      </div>
+
+      <div class="flex flex-col gap-2 text-body-sm">
+        <span class="font-title text-title-sm text-on-surface">Company</span>
+        <a href="#top" class="text-text-secondary hover:text-on-surface">About</a>
+        <a href="#demo" class="text-text-secondary hover:text-on-surface">Contact</a>
+        <a href="#security" class="text-text-secondary hover:text-on-surface">Privacy</a>
+        <a href="#security" class="text-text-secondary hover:text-on-surface">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    function setExp(mode) {
+      const isAdmin = mode === 'admin';
+      document.getElementById('exp-admin-panel').classList.toggle('hidden', !isAdmin);
+      document.getElementById('exp-emp-panel').classList.toggle('hidden', isAdmin);
+      document.getElementById('exp-admin-btn').className = isAdmin
+        ? 'rounded-full bg-surface-elevated border border-border px-4 py-1.5 text-label-md text-on-surface'
+        : 'rounded-full px-4 py-1.5 text-label-md text-text-secondary hover:text-on-surface';
+      document.getElementById('exp-emp-btn').className = !isAdmin
+        ? 'rounded-full bg-surface-elevated border border-border px-4 py-1.5 text-label-md text-on-surface'
+        : 'rounded-full px-4 py-1.5 text-label-md text-text-secondary hover:text-on-surface';
+    }
+  </script>
+
+
+</body></html>

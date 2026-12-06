@@ -1,0 +1,567 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Developer Documentation</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- GLOBAL HEADER -->
+    <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../launcher/AdminLauncher.html" class="flex items-center gap-2 shrink-0">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMTEwIiBmaWxsPSJub25lIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9InNvdmlhayI+CiAgPCEtLSBzIC0tPgogIDxwYXRoIGQ9Ik00Ni41IDg1LjVjLTE1LjIgMC0yNC44LTcuNC0yNi4yLTE4LjhoMTMuNWMxLjEgNS4yIDUuNCA4LjIgMTIuOCA4LjIgNy4xIDAgMTEuMi0yLjcgMTEuMi02LjggMC00LjEtMy40LTUuOS0xMS41LTcuNGwtNy41LTEuNGMtMTEuOC0yLjItMTcuNi03LjYtMTcuNi0xNi43IDAtMTAuNyA5LjQtMTcuOSAyMy42LTE3LjkgMTQuMSAwIDIzLjEgNi44IDI0LjQgMTcuNkg1NmMtMS4xLTQuNi00LjktNy4yLTExLjItNy4yLTYuNCAwLTEwLjEgMi41LTEwLjEgNi4zIDAgMy43IDMuMSA1LjQgMTAuNiA2LjhsNy42IDEuNGMxMi43IDIuMyAxOC42IDcuNyAxOC42IDE3LjEgMCAxMS41LTkuNiAxOS0yNSAxOVoiIGZpbGw9IiNmZmZmZmYiLz4KICA8IS0tIG86IHBhZGxvY2sgd2l0aCBpbmNvZ25pdG8gaGF0ICYgZ2xhc3NlcyAtLT4KICA8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTg4IDM4VjI4YzAtMTEgOC44LTE5LjUgMTkuNS0xOS41UzEyNyAxNyAxMjcgMjh2MTBoMi41YzUuOCAwIDEwLjUgNC43IDEwLjUgMTAuNXYyNWMwIDYuNi01LjQgMTItMTIgMTJIODdjLTYuNiAwLTEyLTUuNC0xMi0xMnYtMjVDNzUgNDIuNyA3OS43IDM4IDg1LjUgMzhIODhabTkuNS0xMHYxMGgyMFYyOGMwLTUuNS00LjUtMTAtMTAtMTBzLTEwIDQuNS0xMCAxMFptMTAgMTcuNWMtNC44IDAtOC4yIDEuOC05LjIgNi44bC0xLjMgNC4yaDIxbC0xLjMtNC4yYy0xLTUtNC40LTYuOC05LjItNi44Wk04OC41IDU4LjVoMzh2Mi44aC0zOHYtMi44Wm02LjIgNS4yYy0yLjIgMC00IDEuOC00IDR2MS41YzAgMy4yIDIuNiA1LjggNS44IDUuOGgyLjZjMi42IDAgNC44LTEuNyA1LjUtNC4xaDUuOGMuNyAyLjQgMi45IDQuMSA1LjUgNC4xaDIuNmMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSB2IC0tPgogIDxwYXRoIGQ9Ik0xNDQuNSAyNi41aDE1LjJsMTMuOCA0MS44TDE4Ny4zIDI2LjVoMTQuOGwtMjEuMiA1Ny41aC0xNS4ybC0yMS4yLTU3LjVaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSBpOiB2ZXJ0aWNhbCBrZXkgLS0+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMTkuNSAxNmMtNi45IDAtMTIuNSA1LjYtMTIuNSAxMi41IDAgNS41IDMuNiAxMC4yIDguNSAxMS44Vjc5YzAgMi44IDIuMiA1IDUgNXM1LTIuMiA1LTV2LTQuNWg2LjVjMS45IDAgMy41LTEuNiAzLjUtMy41cy0xLjYtMy41LTMuNS0zLjVoLTYuNXYtNS41aDYuNWMxLjkgMCAzLjUtMS42IDMuNS0zLjVzLTEuNi0zLjUtMy41LTMuNWgtNi41VjQwLjNjNC45LTEuNiA4LjUtNi4zIDguNS0xMS44IDAtNi45LTUuNi0xMi41LTEyLjUtMTIuNVptMCA3LjVhNSA1IDAgMSAwIDAgMTAgNSA1IDAgMCAwIDAtMTBaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSBhIC0tPgogIDxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjYxLjIgODUuNWMtMTIgMC0yMC4yLTYuOC0yMC4yLTE3LjIgMC0xMC42IDguNS0xNi40IDIyLjgtMTcuMmwxMS43LS43di0yLjJjMC01LjgtMy43LTktMTAuNS05LTYgMC05LjcgMi40LTEwLjcgNi44aC0xMy4yYzEuMi0xMS4xIDEwLjItMTggMjQuNC0xOCAxNS4xIDAgMjMuOCA3LjUgMjMuOCAyMC41Vjg0aC0xMy40di03LjVjLTMuMyA1LjUtOC40IDktMTQuNyA5Wm00LjEtMTAuOGM2LjIgMCAxMC4yLTQuMiAxMC4yLTEwLjR2LTQuMmwtOS41LjZjLTYuOS40LTEwLjYgMi44LTEwLjYgNy4xIDAgNC4zIDMuNyA2LjkgOS45IDYuOVoiIGZpbGw9IiNmZmZmZmYiLz4KICA8IS0tIGsgLS0+CiAgPHBhdGggZD0iTTI5OSAxMmgxNHY0MS4ybDIyLjgtMjYuN2gxNi41bC0yMi40IDI1LjRMMzU0IDg0aC0xNi42bC0xOC4xLTIzLjUtNi4zIDdWODRoLTE0VjEyWiIgZmlsbD0iI2ZmZmZmZiIvPgo8L3N2Zz4K" alt="soviak" class="h-6 w-auto shrink-0">
+        </a>
+        <span class="hidden md:inline-block h-4 w-px bg-border-subtle shrink-0" aria-hidden="true"></span>
+        <nav aria-label="Documentation sections" class="hidden md:flex items-center gap-1 overflow-x-auto">
+          <button type="button" data-dview="docs" class="dview-btn px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface whitespace-nowrap"><span class="font-label text-label-md">Documentation</span></button>
+          <button type="button" data-dview="api" class="dview-btn px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap"><span class="font-label text-label-md">API Reference</span></button>
+          <button type="button" data-dview="sdks" class="dview-btn px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap"><span class="font-label text-label-md">SDKs</span></button>
+          <button type="button" data-dview="changelog" class="dview-btn px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap"><span class="font-label text-label-md">Changelog</span></button>
+          <a href="#github" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap inline-flex items-center gap-1">
+            <span class="font-label text-label-md">GitHub</span>
+            <i data-lucide="arrow-up-right" class="w-3 h-3" aria-hidden="true"></i>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden sm:flex items-center relative">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-text-secondary absolute left-3 pointer-events-none" aria-hidden="true"></i>
+          <input id="docs-search" type="search" placeholder="Search documentation..." aria-label="Search documentation" class="bg-background border border-border-subtle rounded-full pl-8 pr-12 py-1 text-body-sm text-on-surface placeholder:text-text-secondary focus:border-accent focus:ring-0 w-48 lg:w-64">
+          <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm absolute right-2 pointer-events-none">⌘K</kbd>
+        </div>
+        <select aria-label="Documentation version" class="hidden lg:block bg-background border border-border-subtle rounded-full px-3 py-1 font-mono text-mono-sm text-on-surface focus:border-accent focus:ring-0">
+          <option selected>v2.4 (Current)</option>
+          <option>v2.3</option>
+          <option>v2.0 (Legacy)</option>
+        </select>
+        <a href="../launcher/AdminLauncher.html" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border hover:border-accent px-3 py-1 text-label-md text-on-surface whitespace-nowrap">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Back to Dashboard</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- THREE-COLUMN DOCUMENTATION WORKSPACE -->
+    <div class="flex-1 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- LEFT PANEL: Collapsible Documentation Navigation -->
+      <aside aria-label="Documentation navigation" class="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-border-subtle p-4 lg:p-5 flex flex-col gap-4 bg-background">
+        <div class="flex items-center justify-between lg:hidden">
+          <span class="font-title text-title-sm text-on-surface">Documentation Menu</span>
+          <button type="button" onclick="document.getElementById(&#39;docs-nav-groups&#39;).classList.toggle(&#39;hidden&#39;)" class="rounded-DEFAULT bg-surface-elevated border border-border px-2.5 py-1 text-label-sm text-on-surface">Toggle</button>
+        </div>
+
+        <div id="docs-nav-groups" class="flex flex-col gap-4">
+          <!-- Group 1: Getting Started -->
+          <div class="flex flex-col gap-1">
+            <button type="button" onclick="toggleGroup(&#39;grp-start&#39;)" class="flex items-center justify-between text-left py-1 text-label-md text-on-surface font-title">
+              <span>Getting Started</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-text-secondary" aria-hidden="true"></i>
+            </button>
+            <div id="grp-start" class="flex flex-col gap-0.5 pl-2 border-l border-border-subtle">
+              <a href="#intro" onclick="showView(&#39;docs&#39;)" class="nav-link px-2.5 py-1 rounded-DEFAULT bg-surface-elevated text-on-surface text-body-sm">Introduction</a>
+              <a href="#what-is-soviak" onclick="showView(&#39;docs&#39;)" class="nav-link px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface text-body-sm">What is SOVIAK?</a>
+              <a href="#quickstart" onclick="showView(&#39;docs&#39;)" class="nav-link px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface text-body-sm">Quickstart</a>
+              <a href="#concepts" onclick="showView(&#39;docs&#39;)" class="nav-link px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface text-body-sm">Core Concepts</a>
+              <a href="#installation" onclick="showView(&#39;docs&#39;)" class="nav-link px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface text-body-sm">Installation</a>
+            </div>
+          </div>
+
+          <!-- Group 2: Core Concepts -->
+          <div class="flex flex-col gap-1">
+            <button type="button" onclick="toggleGroup(&#39;grp-core&#39;)" class="flex items-center justify-between text-left py-1 text-label-md text-on-surface font-title">
+              <span>Core Concepts</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-text-secondary" aria-hidden="true"></i>
+            </button>
+            <div id="grp-core" class="flex flex-col gap-0.5 pl-2 border-l border-border-subtle text-body-sm">
+              <a href="#concepts" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">AI Skills</a>
+              <a href="#concepts" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Executable Contracts</a>
+              <a href="#concepts" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Canonical Skills</a>
+              <a href="#concepts" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Homologation</a>
+              <a href="#concepts" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Composed Workflows</a>
+              <a href="#architecture" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Policy Engine</a>
+              <a href="#architecture" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Controlled Execution</a>
+              <a href="#architecture" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Human Approvals</a>
+              <a href="#architecture" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Safe Alternatives</a>
+              <a href="#architecture" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Audit Evidence</a>
+            </div>
+          </div>
+
+          <!-- Group 3: Integration Guides -->
+          <div class="flex flex-col gap-1">
+            <button type="button" onclick="toggleGroup(&#39;grp-int&#39;)" class="flex items-center justify-between text-left py-1 text-label-md text-on-surface font-title">
+              <span>Integration Guides</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-text-secondary" aria-hidden="true"></i>
+            </button>
+            <div id="grp-int" class="flex flex-col gap-0.5 pl-2 border-l border-border-subtle text-body-sm">
+              <button type="button" onclick="showView(&#39;api&#39;)" class="text-left px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">REST API</button>
+              <button type="button" onclick="showView(&#39;sdks&#39;)" class="text-left px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface flex items-center justify-between"><span>Python SDK</span><span class="text-label-sm text-review-text">Planned</span></button>
+              <button type="button" onclick="showView(&#39;sdks&#39;)" class="text-left px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface flex items-center justify-between"><span>JavaScript SDK</span><span class="text-label-sm text-review-text">Planned</span></button>
+              <button type="button" onclick="showView(&#39;sdks&#39;)" class="text-left px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface flex items-center justify-between"><span>MCP Servers</span><span class="text-label-sm text-review-text">Planned</span></button>
+              <a href="#quickstart" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Docker &amp; Self-hosted</a>
+              <a href="#architecture" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Existing AI Agents</a>
+            </div>
+          </div>
+
+          <!-- Group 4: AI Providers -->
+          <div class="flex flex-col gap-1">
+            <button type="button" onclick="toggleGroup(&#39;grp-prov&#39;)" class="flex items-center justify-between text-left py-1 text-label-md text-on-surface font-title">
+              <span>AI Providers</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-text-secondary" aria-hidden="true"></i>
+            </button>
+            <div id="grp-prov" class="flex flex-col gap-0.5 pl-2 border-l border-border-subtle text-body-sm">
+              <a href="#providers" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Velum Labs — Inkling 2 Mini</a>
+              <a href="#providers" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Mistral AI</a>
+              <a href="#providers" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">OpenAI-compatible</a>
+              <a href="#providers" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Local models</a>
+              <a href="#providers" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Firecrawl</a>
+            </div>
+          </div>
+
+          <!-- Group 5: Security -->
+          <div class="flex flex-col gap-1">
+            <button type="button" onclick="toggleGroup(&#39;grp-sec&#39;)" class="flex items-center justify-between text-left py-1 text-label-md text-on-surface font-title">
+              <span>Security</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-text-secondary" aria-hidden="true"></i>
+            </button>
+            <div id="grp-sec" class="flex flex-col gap-0.5 pl-2 border-l border-border-subtle text-body-sm">
+              <a href="#security" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Authentication</a>
+              <a href="#security" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Organization isolation</a>
+              <a href="#security" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Role-based access control</a>
+              <a href="#security" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Credential management</a>
+              <a href="#security" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Policy enforcement</a>
+              <a href="#security" onclick="showView(&#39;docs&#39;)" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">Data privacy</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER PANEL: Readable Technical Documentation -->
+      <main class="lg:col-span-6 px-5 py-6 lg:px-10 lg:py-8 flex flex-col gap-8 min-w-0">
+
+        <!-- VIEW 1: DOCUMENTATION -->
+        <div id="dpanel-docs" class="dpanel flex flex-col gap-8">
+
+          <!-- Introduction -->
+          <section id="intro" class="flex flex-col gap-3 border-b border-border-subtle pb-6">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-full bg-primary-container border border-accent/40 px-2.5 py-0.5 font-mono text-label-sm text-on-primary-container">Getting Started</span>
+              <span class="rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 font-mono text-label-sm text-allow-text">Integration Status: Active</span>
+            </div>
+            <h1 data-design-text-token="display-md" class="font-headline text-headline-lg text-on-background">SOVIAK Developer Documentation</h1>
+            <p class="font-body text-body-md text-text-secondary leading-relaxed">
+              SOVIAK is an enterprise AI skill governance and controlled execution layer. It sits between your AI agents or internal applications and production enterprise systems, enforcing deterministic contracts, policy rules, human approvals, and immutable audit trails.
+            </p>
+          </section>
+
+          <!-- Architecture Diagram -->
+          <section id="architecture" class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-headline-md text-on-surface">Execution Architecture</h2>
+              <span class="rounded-full bg-surface-elevated border border-border-subtle px-2.5 py-0.5 font-mono text-label-sm text-text-secondary">Conceptual + Implemented</span>
+            </div>
+            <p class="font-body text-body-sm text-text-secondary">Every agent action passes through the SOVIAK Gateway and Policy Engine before touching enterprise systems. Components marked <span class="text-review-text">Planned</span> represent target architecture not yet available as standalone packages.</p>
+
+            <!-- Technical Flow Diagram -->
+            <div class="rounded-md bg-surface border border-border-subtle p-4 flex flex-col gap-3">
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 items-center text-center">
+                <div class="rounded-DEFAULT bg-background border border-border-subtle p-2.5">
+                  <span class="font-mono text-label-sm text-text-secondary block">Caller</span>
+                  <span class="font-title text-title-sm text-on-surface">AI Agent</span>
+                </div>
+                <div class="rounded-DEFAULT bg-background border border-accent/40 p-2.5">
+                  <span class="font-mono text-label-sm text-review-text block">Planned</span>
+                  <span class="font-title text-title-sm text-on-surface">SOVIAK Gateway</span>
+                </div>
+                <div class="rounded-DEFAULT bg-primary-container/50 border border-accent p-2.5">
+                  <span class="font-mono text-label-sm text-accent block">Verified</span>
+                  <span class="font-title text-title-sm text-on-surface">Policy Engine</span>
+                </div>
+                <div class="rounded-DEFAULT bg-background border border-border-subtle p-2.5">
+                  <span class="font-mono text-label-sm text-allow-text block">Verified</span>
+                  <span class="font-title text-title-sm text-on-surface">Controlled Exec</span>
+                </div>
+                <div class="rounded-DEFAULT bg-background border border-border-subtle p-2.5">
+                  <span class="font-mono text-label-sm text-text-secondary block">Target</span>
+                  <span class="font-title text-title-sm text-on-surface">Enterprise APIs</span>
+                </div>
+              </div>
+
+              <!-- Branches -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-border-subtle text-label-sm">
+                <div class="rounded-DEFAULT bg-review-surface border border-review-border p-2.5">
+                  <span class="font-mono text-review-text block">REVIEW Branch</span>
+                  <span class="text-text-secondary">Human approval queue before execution</span>
+                </div>
+                <div class="rounded-DEFAULT bg-surface-elevated border border-border p-2.5">
+                  <span class="font-mono text-accent block">DENY + Fallback</span>
+                  <span class="text-text-secondary">Safe alternative skill &amp; operational context</span>
+                </div>
+                <div class="rounded-DEFAULT bg-allow-surface border border-allow-border p-2.5">
+                  <span class="font-mono text-allow-text block">Evidence Sink</span>
+                  <span class="text-text-secondary">Audit evidence &amp; reusable skill modules</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Quickstart Tutorial -->
+          <section id="quickstart" class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-headline-md text-on-surface">Quickstart Integration</h2>
+              <span class="rounded-full bg-review-surface border border-review-border px-2.5 py-0.5 font-mono text-label-sm text-review-text">Conceptual Walkthrough</span>
+            </div>
+            <ol class="flex flex-col gap-2.5 text-body-sm">
+              <li class="rounded-DEFAULT bg-surface border border-border-subtle p-3 flex items-start gap-3">
+                <span class="font-mono text-mono-sm text-accent shrink-0">01</span>
+                <div><strong class="text-on-surface">Configure your environment.</strong> <span class="text-text-secondary">Select SANDBOX or PROD and verify your organization identifier.</span></div>
+              </li>
+              <li class="rounded-DEFAULT bg-surface border border-border-subtle p-3 flex items-start gap-3">
+                <span class="font-mono text-mono-sm text-accent shrink-0">02</span>
+                <div><strong class="text-on-surface">Authenticate with SOVIAK.</strong> <span class="text-text-secondary">Obtain a verified Firebase Auth Google SSO token or service credential.</span></div>
+              </li>
+              <li class="rounded-DEFAULT bg-surface border border-border-subtle p-3 flex items-start gap-3">
+                <span class="font-mono text-mono-sm text-accent shrink-0">03</span>
+                <div><strong class="text-on-surface">Register or select a skill.</strong> <span class="text-text-secondary">Query verified Skill Studio endpoints such as <code class="font-mono text-on-surface">GET /api/skill-studio/library</code>.</span></div>
+              </li>
+              <li class="rounded-DEFAULT bg-surface border border-border-subtle p-3 flex items-start gap-3">
+                <span class="font-mono text-mono-sm text-accent shrink-0">04</span>
+                <div><strong class="text-on-surface">Define an executable contract.</strong> <span class="text-text-secondary">Specify inputs, outputs, and allowed target systems in Skill Studio.</span></div>
+              </li>
+              <li class="rounded-DEFAULT bg-surface border border-border-subtle p-3 flex items-start gap-3">
+                <span class="font-mono text-mono-sm text-accent shrink-0">05</span>
+                <div><strong class="text-on-surface">Evaluate an action.</strong> <span class="text-text-secondary">Policy Engine returns ALLOW, REVIEW, or DENY deterministically.</span></div>
+              </li>
+              <li class="rounded-DEFAULT bg-surface border border-border-subtle p-3 flex items-start gap-3">
+                <span class="font-mono text-mono-sm text-accent shrink-0">06</span>
+                <div><strong class="text-on-surface">Execute &amp; inspect audit evidence.</strong> <span class="text-text-secondary">Review signed execution logs in Activity &amp; Audit Trail.</span></div>
+              </li>
+            </ol>
+          </section>
+
+          <!-- Multi-Language Code Block -->
+          <section id="concepts" class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-on-surface">Code Examples</h2>
+              <span class="font-mono text-label-sm text-text-secondary">Illustrative Client Snippets</span>
+            </div>
+
+            <div class="rounded-md bg-surface border border-border-subtle overflow-hidden">
+              <div class="px-3 py-2 border-b border-border-subtle bg-surface-elevated/60 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1">
+                  <button type="button" data-lang="curl" class="lang-btn rounded px-2 py-0.5 font-mono text-label-sm bg-surface-elevated border border-border text-on-surface">cURL</button>
+                  <button type="button" data-lang="python" class="lang-btn rounded px-2 py-0.5 font-mono text-label-sm text-text-secondary hover:text-on-surface">Python</button>
+                  <button type="button" data-lang="js" class="lang-btn rounded px-2 py-0.5 font-mono text-label-sm text-text-secondary hover:text-on-surface">JavaScript</button>
+                  <button type="button" data-lang="ts" class="lang-btn rounded px-2 py-0.5 font-mono text-label-sm text-text-secondary hover:text-on-surface">TypeScript</button>
+                  <button type="button" data-lang="json" class="lang-btn rounded px-2 py-0.5 font-mono text-label-sm text-text-secondary hover:text-on-surface">JSON</button>
+                  <button type="button" data-lang="yaml" class="lang-btn rounded px-2 py-0.5 font-mono text-label-sm text-text-secondary hover:text-on-surface">YAML</button>
+                  <button type="button" data-lang="bash" class="lang-btn rounded px-2 py-0.5 font-mono text-label-sm text-text-secondary hover:text-on-surface">Bash</button>
+                </div>
+                <button type="button" onclick="copyCode()" id="copy-btn" class="inline-flex items-center gap-1 rounded bg-background border border-border-subtle px-2 py-0.5 font-mono text-label-sm text-text-secondary hover:text-on-surface">
+                  <i data-lucide="copy" class="w-3 h-3" aria-hidden="true"></i>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <pre id="code-display" class="p-4 font-mono text-mono-sm text-on-surface overflow-x-auto leading-relaxed"><code>1  # Verified Skill Studio Library Endpoint
+2  curl -X GET &#34;https://api.soviak.internal/api/skill-studio/library&#34; \
+3    -H &#34;Authorization: Bearer $FIREBASE_ID_TOKEN&#34; \
+4    -H &#34;X-Soviak-Org: org_meridian&#34;</code></pre>
+            </div>
+          </section>
+
+          <!-- Providers & Security Summary -->
+          <section id="providers" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-md bg-surface border border-border-subtle p-4 flex flex-col gap-2">
+              <h3 class="font-title text-title-sm text-on-surface">Supported AI Providers</h3>
+              <p class="font-body text-body-sm text-text-secondary">Configure Velum Labs (Inkling 2 Mini), Mistral AI, OpenAI-compatible endpoints, local models, and Firecrawl in Connections.</p>
+            </div>
+            <div id="security" class="rounded-md bg-surface border border-border-subtle p-4 flex flex-col gap-2">
+              <h3 class="font-title text-title-sm text-on-surface">Security &amp; Isolation</h3>
+              <p class="font-body text-body-sm text-text-secondary">Organization isolation, Firebase Auth verification, backend RBAC enforcement, and scoped credential injection.</p>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- VIEW 2: API REFERENCE -->
+        <div id="dpanel-api" class="dpanel hidden flex flex-col gap-6">
+          <div class="border-b border-border-subtle pb-4">
+            <span class="rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 font-mono text-label-sm text-allow-text">Verified Backend Paths</span>
+            <h1 class="font-headline text-headline-lg text-on-background mt-2">API Reference</h1>
+            <p class="font-body text-body-sm text-text-secondary mt-1">Showing verified Skill Studio endpoints. Additional endpoints appear only after backend verification.</p>
+          </div>
+
+          <!-- Endpoint 1 -->
+          <article class="rounded-md bg-surface border border-border-subtle p-5 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="rounded bg-allow-surface border border-allow-border px-2 py-0.5 font-mono text-mono-sm text-allow-text">GET</span>
+                <code class="font-mono text-mono-md text-on-surface">/api/skill-studio/library</code>
+              </div>
+              <span class="font-mono text-label-sm text-text-secondary">Auth: Firebase Bearer + Org Role</span>
+            </div>
+            <p class="font-body text-body-sm text-text-secondary">Lists canonical and draft skills registered within the authenticated organization.</p>
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-3 font-mono text-mono-sm text-text-secondary">
+              Parameters: <span class="text-on-surface">status</span> (optional), <span class="text-on-surface">department</span> (optional) · Errors: <span class="text-deny-text">401</span>, <span class="text-deny-text">403</span>
+            </div>
+          </article>
+
+          <!-- Endpoint 2 -->
+          <article class="rounded-md bg-surface border border-border-subtle p-5 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="rounded bg-primary-container border border-accent/40 px-2 py-0.5 font-mono text-mono-sm text-on-primary-container">POST</span>
+                <code class="font-mono text-mono-md text-on-surface">/api/skill-studio/library/{skill_id}/homologate</code>
+              </div>
+              <span class="font-mono text-label-sm text-text-secondary">Auth: Admin / Approver</span>
+            </div>
+            <p class="font-body text-body-sm text-text-secondary">Submits a skill contract for homologation review and canonical promotion.</p>
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-3 font-mono text-mono-sm text-text-secondary">
+              Path param: <span class="text-on-surface">skill_id</span> (string) · Errors: <span class="text-deny-text">401</span>, <span class="text-deny-text">403</span>, <span class="text-deny-text">404</span>, <span class="text-deny-text">422</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- VIEW 3: SDKs (PLANNED) -->
+        <div id="dpanel-sdks" class="dpanel hidden flex flex-col gap-5">
+          <div class="border-b border-border-subtle pb-4">
+            <span class="rounded-full bg-review-surface border border-review-border px-2.5 py-0.5 font-mono text-label-sm text-review-text">Planned Capabilities</span>
+            <h1 class="font-headline text-headline-lg text-on-background mt-2">SDKs &amp; MCP Servers</h1>
+            <p class="font-body text-body-sm text-text-secondary mt-1">Official Python, JavaScript/TypeScript, and MCP Server packages are planned. No published package names or install commands are active yet; use the verified REST endpoints in the meantime.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="rounded-md bg-surface border border-border-subtle p-4 flex flex-col gap-1.5">
+              <span class="font-title text-title-sm text-on-surface">Python SDK</span>
+              <span class="font-mono text-label-sm text-review-text">Planned</span>
+              <p class="text-body-sm text-text-secondary">Typed client for contract evaluation and audit retrieval.</p>
+            </div>
+            <div class="rounded-md bg-surface border border-border-subtle p-4 flex flex-col gap-1.5">
+              <span class="font-title text-title-sm text-on-surface">JavaScript / TS SDK</span>
+              <span class="font-mono text-label-sm text-review-text">Planned</span>
+              <p class="text-body-sm text-text-secondary">Node &amp; edge runtime client with Firebase token forwarding.</p>
+            </div>
+            <div class="rounded-md bg-surface border border-border-subtle p-4 flex flex-col gap-1.5">
+              <span class="font-title text-title-sm text-on-surface">MCP Server Bridge</span>
+              <span class="font-mono text-label-sm text-review-text">Planned</span>
+              <p class="text-body-sm text-text-secondary">Expose canonical skills to MCP-compatible agents.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 4: CHANGELOG -->
+        <div id="dpanel-changelog" class="dpanel hidden flex flex-col gap-4">
+          <div class="border-b border-border-subtle pb-4">
+            <h1 class="font-headline text-headline-lg text-on-background">Changelog</h1>
+            <p class="font-body text-body-sm text-text-secondary mt-1">Platform updates and governance API milestones.</p>
+          </div>
+          <article class="rounded-md bg-surface border border-border-subtle p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-accent">v2.4</span>
+              <span class="font-mono text-label-sm text-text-secondary">Current</span>
+            </div>
+            <p class="font-title text-title-sm text-on-surface">Skill Requests &amp; Odoo-Inspired Application Launcher</p>
+            <p class="font-body text-body-sm text-text-secondary">Added Employee Request a Skill intake, Admin Skill Requests triage, and role-scoped horizontal navigation.</p>
+          </article>
+        </div>
+
+        <!-- Previous / Next & Feedback Footer -->
+        <footer class="border-t border-border-subtle pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="font-label text-label-sm text-text-secondary">Was this page helpful?</span>
+            <button type="button" class="rounded-full bg-surface border border-border-subtle hover:border-accent px-3 py-1 text-label-sm text-on-surface">Yes</button>
+            <button type="button" class="rounded-full bg-surface border border-border-subtle hover:border-accent px-3 py-1 text-label-sm text-text-secondary">Needs work</button>
+          </div>
+          <div class="flex items-center gap-3 text-label-md">
+            <button type="button" onclick="showView(&#39;api&#39;)" class="inline-flex items-center gap-1.5 text-accent hover:underline">
+              <span>Next: API Reference</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </button>
+          </div>
+        </footer>
+      </main>
+
+      <!-- RIGHT PANEL: Table of Contents & Contextual Navigation -->
+      <aside aria-label="On this page" class="hidden lg:flex lg:col-span-3 border-l border-border-subtle p-5 flex-col gap-6">
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">On this page</span>
+          <nav class="flex flex-col gap-1.5 text-body-sm">
+            <a href="#intro" onclick="showView(&#39;docs&#39;)" class="text-on-surface hover:text-accent">Introduction</a>
+            <a href="#architecture" onclick="showView(&#39;docs&#39;)" class="text-text-secondary hover:text-on-surface">Execution Architecture</a>
+            <a href="#quickstart" onclick="showView(&#39;docs&#39;)" class="text-text-secondary hover:text-on-surface">Quickstart Integration</a>
+            <a href="#concepts" onclick="showView(&#39;docs&#39;)" class="text-text-secondary hover:text-on-surface">Code Examples</a>
+            <a href="#providers" onclick="showView(&#39;docs&#39;)" class="text-text-secondary hover:text-on-surface">AI Providers &amp; Security</a>
+          </nav>
+        </div>
+
+        <div class="rounded-md bg-surface border border-border-subtle p-3.5 flex flex-col gap-2">
+          <span class="font-label text-label-sm text-text-secondary">Related Console Views</span>
+          <a href="../skill-studio/SkillStudio.html" class="text-body-sm text-accent hover:underline">Skill Studio</a>
+          <a href="../policy-engine/PolicyEngine.html" class="text-body-sm text-accent hover:underline">Policy Engine</a>
+          <a href="../playground/Playground.html" class="text-body-sm text-accent hover:underline">Agent Playground</a>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const snippets = {
+      curl: `1  # Verified Skill Studio Library Endpoint\n2  curl -X GET "https://api.soviak.internal/api/skill-studio/library" \\\n3    -H "Authorization: Bearer $FIREBASE_ID_TOKEN" \\\n4    -H "X-Soviak-Org: org_meridian"`,
+      python: `1  # Conceptual Python example (SDK planned)\n2  import requests\n3  res = requests.get("https://api.soviak.internal/api/skill-studio/library",\n4    headers={"Authorization": f"Bearer {token}"})`,
+      js: `1  // Conceptual JavaScript example\n2  const res = await fetch("/api/skill-studio/library", {\n3    headers: { Authorization: \`Bearer \${token}\` }\n4  });`,
+      ts: `1  // Conceptual TypeScript example\n2  const res = await fetch("/api/skill-studio/library", {\n3    headers: { Authorization: \`Bearer \${token}\` }\n4  });`,
+      json: `1  {\n2    "skill_id": "skill.invoice-reconcile",\n3    "action": "homologate",\n4    "target_env": "SANDBOX"\n5  }`,
+      yaml: `1  contract:\n2    skill_id: skill.invoice-reconcile\n3    policy_mode: deterministic\n4    approval_required: true`,
+      bash: `1  # Local container health check (conceptual)\n2  docker compose up -d sowiak-api\n3  curl -s http://localhost:8080/api/skill-studio/library`
+    };
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          b.className = 'lang-btn rounded px-2 py-0.5 font-mono text-label-sm text-text-secondary hover:text-on-surface';
+        });
+        btn.className = 'lang-btn rounded px-2 py-0.5 font-mono text-label-sm bg-surface-elevated border border-border text-on-surface';
+        document.getElementById('code-display').textContent = snippets[btn.dataset.lang] || snippets.curl;
+      });
+    });
+
+    function copyCode() {
+      const btn = document.getElementById('copy-btn');
+      btn.querySelector('span').textContent = 'Copied';
+      setTimeout(() => { btn.querySelector('span').textContent = 'Copy'; }, 1500);
+    }
+
+    function showView(view) {
+      document.querySelectorAll('.dpanel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('dpanel-' + view);
+      if (target) target.classList.remove('hidden');
+      document.querySelectorAll('.dview-btn').forEach(btn => {
+        const active = btn.dataset.dview === view;
+        btn.className = active
+          ? 'dview-btn px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface whitespace-nowrap'
+          : 'dview-btn px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap';
+      });
+    }
+
+    document.querySelectorAll('.dview-btn').forEach(btn => {
+      btn.addEventListener('click', () => showView(btn.dataset.dview));
+    });
+
+    function toggleGroup(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+  </script>
+
+
+</body></html>

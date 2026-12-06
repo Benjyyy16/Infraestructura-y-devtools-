@@ -1,0 +1,477 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — My Tasks &amp; Activity</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Odoo-Inspired Top Navigation Bar (No Permanent Left Sidebar) -->
+    <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../launcher/EmployeeLauncher.html" title="Open Application Launcher" aria-label="Open Application Launcher" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
+          <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+        </a>
+        <a href="../employee-home/EmployeeHome.html" class="flex items-center gap-2 shrink-0">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA5MiIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJzb3ZpYWsgaWNvbiI+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC41IDM0LjVWMjQuNWMwLTExIDguOC0xOS41IDE5LjUtMTkuNXMxOS41IDguNSAxOS41IDE5LjV2MTBINjJjNS44IDAgMTAuNSA0LjcgMTAuNSAxMC41djI1YzAgNi42LTUuNCAxMi0xMiAxMmgtNDFjLTYuNiAwLTEyLTUuNC0xMi0xMlY0NWMwLTUuOCA0LjctMTAuNSAxMC41LTEwLjVoMi41Wm05LjUtMTB2MTBoMjB2LTEwYzAtNS41LTQuNS0xMC0xMC0xMHMtMTAgNC41LTEwIDEwWk00MCA0MmMtNC44IDAtOC4yIDEuOC05LjIgNi44TDI5LjUgNTNoMjFsLTEuMy00LjJjLTEtNS00LjQtNi44LTkuMi02LjhaTTIxIDU1aDM4djIuOEgyMVY1NVptNi4yIDUuMmMtMi4yIDAtNCAxLjgtNCA0djEuNWMwIDMuMiAyLjYgNS44IDUuOCA1LjhoMi42YzIuNiAwIDQuOC0xLjcgNS41LTQuMWg1LjhjLjcgMi40IDIuOSA0LjEgNS41IDQuMUg1MWMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=" alt="soviak" class="w-5 h-5 shrink-0">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">My Tasks</span>
+        </a>
+        <span class="hidden md:inline-block h-4 w-px bg-border-subtle shrink-0" aria-hidden="true"></span>
+        <nav aria-label="Employee contextual navigation" class="hidden md:flex items-center gap-1">
+          <a href="../employee-home/EmployeeHome.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Home</span></a>
+          <a href="../employee-assistant/EmployeeAssistant.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">AI Assistant</span></a>
+          <a href="../employee-skills/EmployeeSkills.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Explore Skills</span></a>
+          <a href="#tasks" class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">My Tasks</span></a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface">
+          <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Global search...</span>
+          <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
+        </button>
+        <a href="#notifications" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
+          <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
+        </a>
+        <a href="#profile" title="Elena — Operations" class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">E</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main My Tasks & Activity Content -->
+    <main class="flex-1 px-4 py-6 lg:px-8 max-w-6xl w-full mx-auto flex flex-col gap-5">
+
+      <!-- Page Header -->
+      <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">My Tasks</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-1">Everything you&#39;re working on, in one place.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+            <input id="task-search" type="search" placeholder="Search tasks..." aria-label="Search tasks" class="bg-surface border border-border-subtle rounded-full pl-8 pr-3 py-1.5 text-body-sm text-on-surface placeholder:text-text-secondary focus:border-accent focus:ring-0">
+          </div>
+          <select aria-label="Date filter" class="bg-surface border border-border-subtle rounded-full px-3 py-1.5 text-label-sm text-on-surface focus:border-accent focus:ring-0">
+            <option>Last 7 days</option>
+            <option>Last 30 days</option>
+            <option>All time</option>
+          </select>
+          <div role="group" aria-label="Task view mode" class="inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5">
+            <button type="button" id="view-list-btn" class="rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-sm text-on-surface whitespace-nowrap">List</button>
+            <button type="button" id="view-kanban-btn" class="rounded-full px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Kanban</button>
+          </div>
+          <a href="../employee-skills/EmployeeSkills.html" class="inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-3.5 py-1.5 text-label-md hover:bg-accent hover:text-on-accent whitespace-nowrap">
+            <i data-lucide="plus" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>New Task</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Compact Personal Counters -->
+      <section aria-label="Personal task summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-surface border border-border-subtle rounded-md px-3.5 py-2.5 flex items-center justify-between">
+          <span class="text-label-sm text-text-secondary">In progress</span>
+          <span class="font-title text-title-sm text-accent tabular-nums">1</span>
+        </div>
+        <div class="bg-surface border border-border-subtle rounded-md px-3.5 py-2.5 flex items-center justify-between">
+          <span class="text-label-sm text-text-secondary">Awaiting approval</span>
+          <span class="font-title text-title-sm text-review-text tabular-nums">1</span>
+        </div>
+        <div class="bg-surface border border-border-subtle rounded-md px-3.5 py-2.5 flex items-center justify-between">
+          <span class="text-label-sm text-text-secondary">Action required</span>
+          <span class="font-title text-title-sm text-review-text tabular-nums">1</span>
+        </div>
+        <div class="bg-surface border border-border-subtle rounded-md px-3.5 py-2.5 flex items-center justify-between">
+          <span class="text-label-sm text-text-secondary">Completed</span>
+          <span class="font-title text-title-sm text-allow-text tabular-nums">2</span>
+        </div>
+      </section>
+
+      <!-- Primary Workspace Tabs + State Preview -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-border-subtle pb-3">
+        <div role="tablist" aria-label="Tasks sections" class="flex flex-wrap items-center gap-2">
+          <button type="button" data-ttab="tasks" class="ttab-btn rounded-full bg-surface-elevated border border-border px-3 py-1.5 text-label-md text-on-surface whitespace-nowrap">Tasks</button>
+          <button type="button" data-ttab="activity" class="ttab-btn rounded-full px-3 py-1.5 text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">My Activity</button>
+          <button type="button" data-ttab="results" class="ttab-btn rounded-full px-3 py-1.5 text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Results Library</button>
+        </div>
+
+        <div role="group" aria-label="Task state preview" class="inline-flex flex-wrap items-center rounded-full bg-surface border border-border-subtle p-0.5 self-start">
+          <button type="button" data-tstate="live" class="tstate-btn rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-on-surface whitespace-nowrap"><span class="text-label-sm">Live</span></button>
+          <button type="button" data-tstate="first" class="tstate-btn rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface whitespace-nowrap"><span class="text-label-sm">First-Time</span></button>
+          <button type="button" data-tstate="empty" class="tstate-btn rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface whitespace-nowrap"><span class="text-label-sm">Empty</span></button>
+          <button type="button" data-tstate="loading" class="tstate-btn rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface whitespace-nowrap"><span class="text-label-sm">Loading</span></button>
+          <button type="button" data-tstate="interrupted" class="tstate-btn rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface whitespace-nowrap"><span class="text-label-sm">Interrupted</span></button>
+          <button type="button" data-tstate="failed" class="tstate-btn rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface whitespace-nowrap"><span class="text-label-sm">Failed</span></button>
+        </div>
+      </div>
+
+      <!-- TAB 1: TASKS (LIST + KANBAN) -->
+      <section id="tpanel-tasks" class="tpanel flex flex-col gap-4">
+
+        <!-- Status Filter Pills -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-status="all" class="st-filter rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-sm text-on-surface whitespace-nowrap">All Tasks</button>
+          <button type="button" data-status="in_progress" class="st-filter rounded-full px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">In Progress</button>
+          <button type="button" data-status="awaiting" class="st-filter rounded-full px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Awaiting Approval</button>
+          <button type="button" data-status="action" class="st-filter rounded-full px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Action Required</button>
+          <button type="button" data-status="completed" class="st-filter rounded-full px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Completed</button>
+          <button type="button" data-status="failed" class="st-filter rounded-full px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Failed</button>
+          <button type="button" data-status="cancelled" class="st-filter rounded-full px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Cancelled</button>
+        </div>
+
+        <!-- LIST VIEW -->
+        <div id="tasks-list-view" class="bg-surface border border-border-subtle rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border-subtle bg-surface-elevated/50 text-label-sm text-text-secondary whitespace-nowrap">
+                  <th class="px-4 py-2.5">Task name</th>
+                  <th class="px-3 py-2.5">Skill</th>
+                  <th class="px-3 py-2.5">Created</th>
+                  <th class="px-3 py-2.5">Updated</th>
+                  <th class="px-3 py-2.5">Status</th>
+                  <th class="px-3 py-2.5">Next action</th>
+                  <th class="px-4 py-2.5 text-right">Results</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle text-body-sm">
+                <tr onclick="openTaskInspector(&#39;Nordic Logistics Bank Update&#39;, &#39;Awaiting approval&#39;, &#39;Waiting for Marcus Chen (Operations) to approve changes over $5,000.&#39;)" class="hover:bg-surface-elevated/60 cursor-pointer">
+                  <td class="px-4 py-3 font-medium text-on-surface">Nordic Logistics Bank Update</td>
+                  <td class="px-3 py-3 text-text-secondary">Update Supplier Bank Details</td>
+                  <td class="px-3 py-3 text-text-secondary whitespace-nowrap">Today, 09:14</td>
+                  <td class="px-3 py-3 text-text-secondary whitespace-nowrap">42m ago</td>
+                  <td class="px-3 py-3 whitespace-nowrap"><span class="rounded-full bg-review-surface border border-review-border px-2 py-0.5 text-review-text text-label-sm">Awaiting approval</span></td>
+                  <td class="px-3 py-3 text-text-secondary">Track approval</td>
+                  <td class="px-4 py-3 text-right text-text-secondary">Pending</td>
+                </tr>
+                <tr onclick="openTaskInspector(&#39;Apex Freight Onboarding&#39;, &#39;Action required&#39;, &#39;Upload the 2026 W-9 tax certificate to continue.&#39;)" class="hover:bg-surface-elevated/60 cursor-pointer">
+                  <td class="px-4 py-3 font-medium text-on-surface">Apex Freight Onboarding</td>
+                  <td class="px-3 py-3 text-text-secondary">Supplier Validation</td>
+                  <td class="px-3 py-3 text-text-secondary whitespace-nowrap">Today, 08:40</td>
+                  <td class="px-3 py-3 text-text-secondary whitespace-nowrap">1h ago</td>
+                  <td class="px-3 py-3 whitespace-nowrap"><span class="rounded-full bg-review-surface border border-review-border px-2 py-0.5 text-review-text text-label-sm">Action required</span></td>
+                  <td class="px-3 py-3 text-accent">Provide Information</td>
+                  <td class="px-4 py-3 text-right text-text-secondary">Incomplete</td>
+                </tr>
+                <tr onclick="openTaskInspector(&#39;EU-02 Inventory Reorder Check&#39;, &#39;In progress&#39;, &#39;Gathering warehouse stock figures for SKU-4091.&#39;)" class="hover:bg-surface-elevated/60 cursor-pointer">
+                  <td class="px-4 py-3 font-medium text-on-surface">EU-02 Inventory Reorder Check</td>
+                  <td class="px-3 py-3 text-text-secondary">Inventory Assistant</td>
+                  <td class="px-3 py-3 text-text-secondary whitespace-nowrap">Today, 10:02</td>
+                  <td class="px-3 py-3 text-text-secondary whitespace-nowrap">Just now</td>
+                  <td class="px-3 py-3 whitespace-nowrap"><span class="rounded-full bg-primary-container border border-accent/30 px-2 py-0.5 text-on-primary-container text-label-sm">In progress</span></td>
+                  <td class="px-3 py-3 text-text-secondary">Processing</td>
+                  <td class="px-4 py-3 text-right text-text-secondary">Preparing</td>
+                </tr>
+                <tr onclick="openTaskInspector(&#39;Quarterly Supplier Summary&#39;, &#39;Completed&#39;, &#39;Report drafted from approved vendor records.&#39;)" class="hover:bg-surface-elevated/60 cursor-pointer">
+                  <td class="px-4 py-3 font-medium text-on-surface">Quarterly Supplier Summary</td>
+                  <td class="px-3 py-3 text-text-secondary">Financial Reports</td>
+                  <td class="px-3 py-3 text-text-secondary whitespace-nowrap">Yesterday</td>
+                  <td class="px-3 py-3 text-text-secondary whitespace-nowrap">18m ago</td>
+                  <td class="px-3 py-3 whitespace-nowrap"><span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text text-label-sm">Completed</span></td>
+                  <td class="px-3 py-3 text-text-secondary">View Results</td>
+                  <td class="px-4 py-3 text-right text-allow-text">Ready (PDF)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- KANBAN VIEW (Hidden by default) -->
+        <div id="tasks-kanban-view" class="hidden flex flex-col gap-3">
+          <p class="text-label-sm text-text-secondary">Task states reflect verified backend events. Moving cards does not bypass required approvals or mark unfinished tasks complete.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="bg-surface border border-border-subtle rounded-md p-3 flex flex-col gap-2.5">
+              <span class="text-label-sm text-text-secondary uppercase tracking-wider">To Do (1)</span>
+              <div onclick="openTaskInspector(&#39;Apex Freight Onboarding&#39;, &#39;Action required&#39;, &#39;Upload the 2026 W-9 tax certificate to continue.&#39;)" class="bg-surface-elevated border border-border rounded-DEFAULT p-3 cursor-pointer hover:border-accent">
+                <p class="text-title-sm font-title text-on-surface">Apex Freight Onboarding</p>
+                <p class="text-label-sm text-review-text mt-1">Action required · 1h ago</p>
+              </div>
+            </div>
+            <div class="bg-surface border border-border-subtle rounded-md p-3 flex flex-col gap-2.5">
+              <span class="text-label-sm text-accent uppercase tracking-wider">In Progress (1)</span>
+              <div onclick="openTaskInspector(&#39;EU-02 Inventory Reorder Check&#39;, &#39;In progress&#39;, &#39;Gathering warehouse stock figures for SKU-4091.&#39;)" class="bg-surface-elevated border border-border rounded-DEFAULT p-3 cursor-pointer hover:border-accent">
+                <p class="text-title-sm font-title text-on-surface">EU-02 Inventory Check</p>
+                <p class="text-label-sm text-text-secondary mt-1">Inventory Assistant · Now</p>
+              </div>
+            </div>
+            <div class="bg-surface border border-border-subtle rounded-md p-3 flex flex-col gap-2.5">
+              <span class="text-label-sm text-review-text uppercase tracking-wider">Awaiting Approval (1)</span>
+              <div onclick="openTaskInspector(&#39;Nordic Logistics Bank Update&#39;, &#39;Awaiting approval&#39;, &#39;Waiting for Marcus Chen (Operations) to approve changes over $5,000.&#39;)" class="bg-surface-elevated border border-review-border rounded-DEFAULT p-3 cursor-pointer hover:border-accent">
+                <p class="text-title-sm font-title text-on-surface">Nordic Logistics Update</p>
+                <p class="text-label-sm text-review-text mt-1">Marcus Chen · 42m ago</p>
+              </div>
+            </div>
+            <div class="bg-surface border border-border-subtle rounded-md p-3 flex flex-col gap-2.5">
+              <span class="text-label-sm text-allow-text uppercase tracking-wider">Completed (1)</span>
+              <div onclick="openTaskInspector(&#39;Quarterly Supplier Summary&#39;, &#39;Completed&#39;, &#39;Report drafted from approved vendor records.&#39;)" class="bg-surface-elevated border border-border rounded-DEFAULT p-3 cursor-pointer hover:border-accent">
+                <p class="text-title-sm font-title text-on-surface">Quarterly Supplier Summary</p>
+                <p class="text-label-sm text-allow-text mt-1">Ready to download · 18m ago</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MY ACTIVITY -->
+      <section id="tpanel-activity" class="tpanel hidden bg-surface border border-border-subtle rounded-md p-5 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-border-subtle pb-3">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Personal Activity</h2>
+          <span class="text-label-sm text-text-secondary">Only your own activity is shown</span>
+        </div>
+        <div class="divide-y divide-border-subtle text-body-sm">
+          <div class="py-3 flex justify-between gap-3"><span>Completed <strong>Quarterly Supplier Summary</strong> using Financial Reports</span><span class="text-label-sm text-text-secondary">18m ago</span></div>
+          <div class="py-3 flex justify-between gap-3"><span>Requested manager approval from <strong>Marcus Chen</strong> for Nordic Logistics bank update</span><span class="text-label-sm text-text-secondary">42m ago</span></div>
+          <div class="py-3 flex justify-between gap-3"><span>Started <strong>Apex Freight Onboarding</strong> using Supplier Validation</span><span class="text-label-sm text-text-secondary">1h ago</span></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: RESULTS LIBRARY -->
+      <section id="tpanel-results" class="tpanel hidden bg-surface border border-border-subtle rounded-md p-5 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-border-subtle pb-3">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Results Library</h2>
+          <span class="text-label-sm text-text-secondary">Saved reports &amp; documents</span>
+        </div>
+        <div class="divide-y divide-border-subtle text-body-sm">
+          <div class="py-3 flex items-center justify-between gap-3">
+            <div><p class="font-medium text-on-surface">Q4_Supplier_Summary_2026.pdf</p><p class="text-label-sm text-text-secondary">Generated from Financial Reports · 18m ago</p></div>
+            <button type="button" class="rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent">Download</button>
+          </div>
+          <div class="py-3 flex items-center justify-between gap-3">
+            <div><p class="font-medium text-on-surface">Warehouse_EU02_Stock_Check.csv</p><p class="text-label-sm text-text-secondary">Generated from Inventory Assistant · Yesterday</p></div>
+            <button type="button" class="rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent">Download</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDGE STATES PANEL -->
+      <section id="tstate-panel" class="hidden bg-surface border border-border-subtle rounded-md p-10 flex flex-col items-center justify-center text-center gap-3 min-h-[260px]">
+        <h2 id="tstate-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">No tasks yet</h2>
+        <p id="tstate-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary max-w-md">Start a skill from Explore Skills or ask the AI Assistant to create your first task.</p>
+        <button type="button" onclick="setTaskState(&#39;live&#39;)" class="rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md">Show Live Tasks</button>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Contextual Task Detail Inspector Drawer -->
+  <div id="task-drawer" class="fixed inset-0 z-50 hidden bg-background/75 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="tdrawer-title">
+    <div class="w-full max-w-md bg-surface border-l border-border h-full p-6 flex flex-col justify-between gap-5 overflow-y-auto">
+      <div class="flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-3 border-b border-border-subtle pb-3">
+          <div>
+            <span id="tdrawer-status" class="rounded-full bg-review-surface border border-review-border px-2.5 py-0.5 text-review-text text-label-sm">Awaiting approval</span>
+            <h2 id="tdrawer-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-2">Nordic Logistics Bank Update</h2>
+          </div>
+          <button type="button" onclick="closeTaskInspector()" aria-label="Close task details" class="p-1.5 rounded-full text-text-secondary hover:text-on-surface hover:bg-surface-elevated">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <p id="tdrawer-desc" class="text-body-sm text-text-secondary">Waiting for Marcus Chen (Operations) to approve changes over $5,000.</p>
+        <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-3 flex flex-col gap-2 text-body-sm">
+          <div><span class="text-label-sm text-text-secondary">Associated skill:</span> <span class="text-on-surface">Update Supplier Bank Details</span></div>
+          <div><span class="text-label-sm text-text-secondary">Privacy:</span> <span class="text-on-surface">Visible only to you and assigned approver</span></div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-border-subtle flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="closeTaskInspector()" class="rounded-full bg-deny-surface border border-deny-border px-3.5 py-1.5 text-label-sm text-deny-text">Cancel Task</button>
+        <a href="../employee-assistant/EmployeeAssistant.html" class="rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md hover:bg-accent hover:text-on-accent">Open Conversation</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      window.openTaskInspector = function (title, status, desc) {
+        document.getElementById('tdrawer-title').textContent = title;
+        document.getElementById('tdrawer-status').textContent = status;
+        document.getElementById('tdrawer-desc').textContent = desc;
+        document.getElementById('task-drawer').classList.remove('hidden');
+      };
+      window.closeTaskInspector = function () {
+        document.getElementById('task-drawer').classList.add('hidden');
+      };
+
+      // List vs Kanban toggle
+      document.getElementById('view-list-btn').addEventListener('click', () => {
+        document.getElementById('tasks-list-view').classList.remove('hidden');
+        document.getElementById('tasks-kanban-view').classList.add('hidden');
+        document.getElementById('view-list-btn').className = 'rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-sm text-on-surface whitespace-nowrap';
+        document.getElementById('view-kanban-btn').className = 'rounded-full px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap';
+      });
+      document.getElementById('view-kanban-btn').addEventListener('click', () => {
+        document.getElementById('tasks-list-view').classList.add('hidden');
+        document.getElementById('tasks-kanban-view').classList.remove('hidden');
+        document.getElementById('view-kanban-btn').className = 'rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-sm text-on-surface whitespace-nowrap';
+        document.getElementById('view-list-btn').className = 'rounded-full px-2.5 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap';
+      });
+
+      // Tabs
+      let activeTab = 'tasks';
+      document.querySelectorAll('.ttab-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          activeTab = b.dataset.ttab;
+          window.setTaskState('live');
+          document.querySelectorAll('.ttab-btn').forEach((x) => {
+            x.className = x === b
+              ? 'ttab-btn rounded-full bg-surface-elevated border border-border px-3 py-1.5 text-label-md text-on-surface whitespace-nowrap'
+              : 'ttab-btn rounded-full px-3 py-1.5 text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap';
+          });
+          document.querySelectorAll('.tpanel').forEach((p) => {
+            p.classList.toggle('hidden', p.id !== 'tpanel-' + activeTab);
+          });
+        });
+      });
+
+      const tstateMeta = {
+        first: { title: 'Welcome to My Tasks', desc: 'Your personal tasks and saved results will appear here once you run your first company-approved skill.' },
+        empty: { title: 'No tasks match this filter', desc: 'Try clearing your search or switching to another status filter.' },
+        loading: { title: 'Loading your tasks...', desc: 'Retrieving your active tasks, pending approvals, and saved results.' },
+        interrupted: { title: 'Task interrupted', desc: 'This task was paused before completion. You can resume or cancel it at any time.' },
+        failed: { title: 'Task could not be completed', desc: 'The connected business system did not respond. Please try running the task again.' }
+      };
+
+      window.setTaskState = function (st) {
+        document.querySelectorAll('.tstate-btn').forEach((b) => {
+          b.className = b.dataset.tstate === st
+            ? 'tstate-btn rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-on-surface whitespace-nowrap'
+            : 'tstate-btn rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface whitespace-nowrap';
+        });
+        const panel = document.getElementById('tstate-panel');
+        if (st === 'live') {
+          panel.classList.add('hidden');
+          document.querySelectorAll('.tpanel').forEach((p) => {
+            p.classList.toggle('hidden', p.id !== 'tpanel-' + activeTab);
+          });
+        } else {
+          document.querySelectorAll('.tpanel').forEach((p) => p.classList.add('hidden'));
+          panel.classList.remove('hidden');
+          document.getElementById('tstate-title').textContent = tstateMeta[st].title;
+          document.getElementById('tstate-desc').textContent = tstateMeta[st].desc;
+        }
+      };
+
+      document.querySelectorAll('.tstate-btn').forEach((b) => {
+        b.addEventListener('click', () => window.setTaskState(b.dataset.tstate));
+      });
+    })();
+  </script>
+
+
+</body></html>

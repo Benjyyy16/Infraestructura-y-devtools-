@@ -1,0 +1,896 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Skill Studio</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .canvas-dot-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .studio-glow {
+      background-image: radial-gradient(50% 60% at 50% 0%, rgba(64, 91, 255, 0.12) 0%, transparent 100%);
+    }
+  </style>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Main Workspace Area (Odoo-Inspired Horizontal Application Shell) -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="../launcher/AdminLauncher.html" title="Open Application Launcher" aria-label="Open Application Launcher" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
+            <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+          <a href="../launcher/AdminLauncher.html" class="flex items-center gap-2 shrink-0">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA5MiIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJzb3ZpYWsgaWNvbiI+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC41IDM0LjVWMjQuNWMwLTExIDguOC0xOS41IDE5LjUtMTkuNXMxOS41IDguNSAxOS41IDE5LjV2MTBINjJjNS44IDAgMTAuNSA0LjcgMTAuNSAxMC41djI1YzAgNi42LTUuNCAxMi0xMiAxMmgtNDFjLTYuNiAwLTEyLTUuNC0xMi0xMlY0NWMwLTUuOCA0LjctMTAuNSAxMC41LTEwLjVoMi41Wm05LjUtMTB2MTBoMjB2LTEwYzAtNS41LTQuNS0xMC0xMC0xMHMtMTAgNC41LTEwIDEwWk00MCA0MmMtNC44IDAtOC4yIDEuOC05LjIgNi44TDI5LjUgNTNoMjFsLTEuMy00LjJjLTEtNS00LjQtNi44LTkuMi02LjhaTTIxIDU1aDM4djIuOEgyMVY1NVptNi4yIDUuMmMtMi4yIDAtNCAxLjgtNCA0djEuNWMwIDMuMiAyLjYgNS44IDUuOCA1LjhoMi42YzIuNiAwIDQuOC0xLjcgNS41LTQuMWg1LjhjLjcgMi40IDIuOSA0LjEgNS41IDQuMUg1MWMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=" alt="soviak" class="w-5 h-5 shrink-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">Skills</span>
+          </a>
+          <span class="hidden md:inline-block h-4 w-px bg-border-subtle shrink-0" aria-hidden="true"></span>
+          <nav aria-label="Application contextual navigation" class="hidden md:flex items-center gap-1 overflow-x-auto">
+            <a href="../skills-library/SkillsLibrary.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Library</span></a>
+            <a href="../skill-studio/SkillStudio.html" class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Studio</span></a>
+            <a href="../skill-detail/SkillDetail.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Homologation</span></a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="hidden xl:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface">
+            <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Search...</span>
+            <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
+          </button>
+          <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Meridian Financial</span>
+          </button>
+          <div role="group" aria-label="Environment selector" class="hidden sm:inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5 shrink-0">
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-on-surface">
+              <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">PROD</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">SANDBOX</span>
+            </button>
+          </div>
+          <a href="../approvals/Approvals.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
+          </a>
+          <a href="../settings/Settings.html" title="Elena Vance — Principal AI SecOps" class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0"><span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">EV</span></a>
+        </div>
+      </header>
+
+      <!-- Studio Top Toolbar -->
+      <section aria-label="Skill Studio toolbar" class="border-b border-border-subtle bg-surface px-4 lg:px-6 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <i data-lucide="file-code-2" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+            <h1 data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface truncate">teams.incident.notify_channel</h1>
+          </div>
+          <span id="studio-status" class="inline-flex items-center gap-1 rounded-full bg-review-surface border border-review-border px-2 py-0.5 font-mono text-mono-sm text-review-text shrink-0">Draft</span>
+
+          <!-- Version Selector -->
+          <select aria-label="Contract version" class="rounded-full bg-surface-elevated border border-border px-2.5 py-1 font-mono text-mono-sm text-on-surface focus:border-accent focus:ring-1 focus:ring-accent">
+            <option value="v0.9.0-rc1">v0.9.0-rc1 (Draft)</option>
+            <option value="v0.8.2">v0.8.2 (Archived)</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btn-save-draft" type="button" class="rounded-full bg-surface-elevated border border-border px-3 py-1.5 text-label-md text-on-surface hover:bg-surface-hover transition-colors duration-state-change whitespace-nowrap">Save Draft</button>
+          <button id="btn-validate-contract" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-3 py-1.5 text-label-md text-on-surface hover:border-accent transition-colors duration-state-change whitespace-nowrap">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-accent" aria-hidden="true"></i>
+            <span>Validate Contract</span>
+          </button>
+          <button id="btn-test-sandbox" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-3 py-1.5 text-label-md text-on-surface hover:border-accent transition-colors duration-state-change whitespace-nowrap">
+            <i data-lucide="play" class="w-3.5 h-3.5 text-allow-text" aria-hidden="true"></i>
+            <span>Test in Sandbox</span>
+          </button>
+          <button id="btn-publish-skill" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-3.5 py-1.5 text-label-md border border-accent/40 hover:bg-accent hover:text-on-accent transition-colors duration-state-change whitespace-nowrap">
+            <i data-lucide="rocket" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Publish Skill</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Three-Panel IDE Workspace -->
+      <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
+
+        <!-- LEFT PANEL — Skill Configuration (3 cols) -->
+        <section aria-label="Skill Configuration" class="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-border-subtle bg-surface p-4 flex flex-col gap-4 overflow-y-auto">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-border-subtle">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider whitespace-nowrap">Skill Configuration</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary whitespace-nowrap">skl_941b</span>
+          </div>
+
+          <!-- Skill Name -->
+          <div class="flex flex-col gap-1.5">
+            <label for="cfg-skill-name" class="font-label text-label-md text-text-secondary">Skill name</label>
+            <input id="cfg-skill-name" type="text" value="teams.incident.notify_channel" class="w-full rounded-DEFAULT bg-background border border-border-subtle px-3 py-1.5 font-mono text-mono-sm text-on-surface focus:border-accent focus:ring-1 focus:ring-accent">
+          </div>
+
+          <!-- Business Objective -->
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <label for="cfg-objective" class="font-label text-label-md text-text-secondary whitespace-nowrap">Business objective</label>
+              <button id="btn-toggle-ai-inline" type="button" class="inline-flex items-center gap-1 font-label text-label-sm text-accent hover:underline whitespace-nowrap">
+                <i data-lucide="sparkles" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+                <span>Refine</span>
+              </button>
+            </div>
+            <textarea id="cfg-objective" rows="3" class="w-full rounded-DEFAULT bg-background border border-border-subtle px-3 py-2 text-body-sm text-on-surface focus:border-accent focus:ring-1 focus:ring-accent">Post Sev-1 incident alert cards to MS Teams SecOps channels and escalate external Slack bridges upon human approval.</textarea>
+          </div>
+
+          <!-- Department -->
+          <div class="flex flex-col gap-1.5">
+            <label for="cfg-dept" class="font-label text-label-md text-text-secondary">Department</label>
+            <select id="cfg-dept" class="w-full rounded-DEFAULT bg-background border border-border-subtle px-3 py-1.5 text-body-sm text-on-surface focus:border-accent focus:ring-1 focus:ring-accent">
+              <option>Security Operations (SecOps)</option>
+              <option>Platform Engineering</option>
+              <option>Finance Operations</option>
+            </select>
+          </div>
+
+          <!-- Connected Systems -->
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-text-secondary">Connected systems</span>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2.5 py-1 font-label text-label-sm text-on-surface">
+                <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>MS Teams
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2.5 py-1 font-label text-label-sm text-on-surface">
+                <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>Slack Grid
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border-subtle px-2.5 py-1 font-label text-label-sm text-text-secondary">Jira</span>
+            </div>
+          </div>
+
+          <!-- Input & Output Definitions -->
+          <div class="flex flex-col gap-2 pt-2 border-t border-border-subtle">
+            <span class="font-label text-label-md text-text-secondary">Input / Output schema</span>
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-2.5 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between font-mono text-mono-sm">
+                <span class="text-on-surface">incident_id</span>
+                <span class="text-accent">string (req)</span>
+              </div>
+              <div class="flex items-center justify-between font-mono text-mono-sm">
+                <span class="text-on-surface">severity</span>
+                <span class="text-accent">SEV-1 | SEV-2</span>
+              </div>
+              <div class="pt-1.5 mt-1 border-t border-border-subtle flex items-center justify-between font-mono text-mono-sm">
+                <span class="text-text-secondary">→ output:</span>
+                <span class="text-allow-text">receipt_sha256</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reusable Workflow Modules -->
+          <div class="flex flex-col gap-2 pt-2 border-t border-border-subtle">
+            <span class="font-label text-label-md text-text-secondary">Reusable workflow modules</span>
+            <div class="flex flex-col gap-1.5">
+              <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle px-2.5 py-1.5 flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-on-surface">mod.auth.verify</span>
+                <span class="font-mono text-mono-sm text-text-secondary">v1.4.0</span>
+              </div>
+              <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle px-2.5 py-1.5 flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-on-surface">mod.teams.card</span>
+                <span class="font-mono text-mono-sm text-text-secondary">v1.1.2</span>
+              </div>
+              <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle px-2.5 py-1.5 flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-on-surface">mod.audit.sign</span>
+                <span class="font-mono text-mono-sm text-text-secondary">v2.0.1</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Version Info -->
+          <div class="pt-2 border-t border-border-subtle flex items-center justify-between text-label-sm text-text-secondary">
+            <span>Author: Elena Vance</span>
+            <span class="font-mono">Base: v0.8.2</span>
+          </div>
+        </section>
+
+        <!-- CENTER PANEL — Skill Builder Canvas (5 cols) -->
+        <section aria-label="Skill Builder Workflow Canvas" class="lg:col-span-5 relative bg-background canvas-dot-grid studio-glow p-4 flex flex-col justify-between gap-4 min-h-[640px]">
+
+          <!-- Collapsible AI Assistant: Inkling 2 Mini (Velum Labs) -->
+          <div id="ai-assistant-panel" class="rounded-md bg-surface border border-accent/40 p-3 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-DEFAULT bg-primary-container border border-accent/40 text-accent shrink-0">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface truncate">Inkling 2 Mini · Velum Labs</span>
+                <span class="font-label text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle rounded-full px-2 py-0.5 shrink-0">Advisory only</span>
+              </div>
+              <button id="btn-collapse-ai" type="button" aria-label="Toggle AI assistant" class="text-text-secondary hover:text-on-surface p-1 rounded-DEFAULT">
+                <i data-lucide="chevron-up" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div id="ai-assistant-body" class="flex flex-col gap-2">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">
+                Translated objective into 4 contract steps. Missing rate-limit policy detected on <span class="font-mono text-mono-sm text-review-text">pol_notify_unthrottled</span>. Policy Engine retains final authority.
+              </p>
+              <div id="studio-messages" class="max-h-44 overflow-y-auto flex flex-col gap-1.5" aria-live="polite"></div>
+              <form id="studio-composer" class="flex flex-col gap-2" autocomplete="off">
+                <label for="studio-message" class="sr-only">Mensaje para construir la skill</label>
+                <textarea id="studio-message" rows="2" maxlength="2000" placeholder="Describe el proceso que quieres automatizar…" class="w-full rounded-DEFAULT bg-background border border-border-subtle px-3 py-2 text-body-sm text-on-surface placeholder:text-text-muted focus:border-accent focus:ring-1 focus:ring-accent"></textarea>
+                <div class="flex items-center justify-between gap-2">
+                  <span id="studio-session-state" class="font-label text-label-sm text-text-secondary">Conectando con Skill Studio…</span>
+                  <button id="studio-send" type="submit" class="rounded-full bg-primary text-on-primary px-3 py-1 font-label text-label-sm hover:bg-accent hover:text-on-accent disabled:opacity-50">Enviar</button>
+                </div>
+              </form>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-apply-ai-policy" type="button" class="rounded-full bg-primary-container border border-accent/40 px-3 py-1 font-label text-label-sm text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-state-change">Aplicar límite sugerido (60/min)</button>
+                <span class="font-mono text-mono-sm text-text-secondary">Confianza: 0,94</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Workflow Graph -->
+          <div class="flex-1 flex flex-col items-center justify-center gap-3 py-2">
+
+            <!-- Node 1: Trigger -->
+            <div class="w-full max-w-sm rounded-md bg-surface border border-border p-3 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-accent uppercase">01 · Trigger</span>
+                <span class="font-mono text-mono-sm text-allow-text bg-allow-surface border border-allow-border rounded-full px-2 py-0.5">ALLOW</span>
+              </div>
+              <p class="font-title text-title-sm text-on-surface">Incident Escalation</p>
+              <p class="font-mono text-mono-sm text-text-secondary">MS Teams · v0.9.0-rc1 · pol_oidc_strict</p>
+            </div>
+
+            <div class="h-5 w-px bg-border" aria-hidden="true"></div>
+
+            <!-- Node 2: Reusable Module (Auth) -->
+            <div class="w-full max-w-sm rounded-md bg-surface border border-border-subtle p-3 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-text-secondary uppercase">02 · Reusable Module</span>
+                <span class="font-mono text-mono-sm text-allow-text bg-allow-surface border border-allow-border rounded-full px-2 py-0.5">ALLOW</span>
+              </div>
+              <p class="font-mono text-mono-md text-on-surface">mod.auth.verify</p>
+              <p class="font-mono text-mono-sm text-text-secondary">Okta / OIDC · v1.4.0 · Independent policy</p>
+            </div>
+
+            <!-- Branching Condition -->
+            <div class="flex items-center gap-2 my-1">
+              <span class="rounded-full bg-surface-elevated border border-border px-3 py-1 font-mono text-mono-sm text-on-surface">Branch: severity == SEV-1</span>
+            </div>
+
+            <!-- Conditional Branches: Safe Alternative vs Human Approval -->
+            <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Branch A: Safe Alternative -->
+              <div class="rounded-md bg-surface border border-border-subtle p-3 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-text-secondary uppercase">Safe Path</span>
+                  <span class="font-mono text-mono-sm text-allow-text bg-allow-surface border border-allow-border rounded-full px-2 py-0.5">ALLOW</span>
+                </div>
+                <p class="font-mono text-mono-sm text-on-surface">mod.teams.card</p>
+                <p class="font-mono text-mono-sm text-text-secondary">MS Teams · v1.1.2</p>
+              </div>
+
+              <!-- Branch B: Human Approval Checkpoint -->
+              <div class="rounded-md bg-surface border border-review-border p-3 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-review-text uppercase">Approval Gate</span>
+                  <span class="font-mono text-mono-sm text-review-text bg-review-surface border border-review-border rounded-full px-2 py-0.5">REVIEW</span>
+                </div>
+                <p class="font-mono text-mono-sm text-on-surface">slack.inviteExternal</p>
+                <p class="font-mono text-mono-sm text-text-secondary">Slack Grid · Human sign-off</p>
+              </div>
+            </div>
+
+            <div class="h-5 w-px bg-border" aria-hidden="true"></div>
+
+            <!-- Node 5: Audit Ledger -->
+            <div class="w-full max-w-sm rounded-md bg-surface border border-border-subtle p-3 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-text-secondary uppercase">04 · Audit Ledger</span>
+                <span class="font-mono text-mono-sm text-allow-text bg-allow-surface border border-allow-border rounded-full px-2 py-0.5">ALLOW</span>
+              </div>
+              <p class="font-mono text-mono-md text-on-surface">mod.audit.sign</p>
+              <p class="font-mono text-mono-sm text-text-secondary">SOVIAK Ledger · v2.0.1 · SHA-256</p>
+            </div>
+          </div>
+
+          <!-- Canvas Bottom Controls: Zoom, Pan, Acyclic Status -->
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <div class="inline-flex items-center gap-1 rounded-full bg-surface border border-border-subtle p-1">
+              <button type="button" aria-label="Zoom out" class="w-7 h-7 rounded-full flex items-center justify-center text-text-secondary hover:text-on-surface hover:bg-surface-elevated">
+                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+              </button>
+              <span class="font-mono text-mono-sm text-on-surface px-2 tabular-nums">100%</span>
+              <button type="button" aria-label="Zoom in" class="w-7 h-7 rounded-full flex items-center justify-center text-text-secondary hover:text-on-surface hover:bg-surface-elevated">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" aria-label="Fit canvas" class="w-7 h-7 rounded-full flex items-center justify-center text-text-secondary hover:text-on-surface hover:bg-surface-elevated">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-allow-surface border border-allow-border px-2.5 py-1 font-mono text-mono-sm text-allow-text">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Acyclic DAG · 0 cycles</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- RIGHT PANEL — Executable Contract Inspector (4 cols) -->
+        <section aria-label="Executable Contract Inspector" class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-border-subtle bg-surface flex flex-col">
+
+          <!-- Inspector Tabs -->
+          <div role="tablist" aria-label="Contract inspector tabs" class="px-4 pt-3 border-b border-border-subtle flex items-center gap-4 overflow-x-auto">
+            <button type="button" role="tab" aria-selected="true" data-tab="contract" class="inspector-tab pb-2.5 border-b-2 border-accent font-label text-label-md text-on-surface whitespace-nowrap">Contract</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="policies" class="inspector-tab pb-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Policies</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="dependencies" class="inspector-tab pb-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Dependencies</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="validation" class="inspector-tab pb-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Validation</button>
+          </div>
+
+          <!-- Tab 1: Contract -->
+          <div id="tab-contract" class="inspector-panel p-4 flex flex-col gap-3.5 overflow-y-auto">
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-text-secondary uppercase">Contract Hash</span>
+                <button id="btn-copy-hash" type="button" class="inline-flex items-center gap-1 font-label text-label-sm text-accent hover:underline">
+                  <i data-lucide="copy" class="w-3 h-3" aria-hidden="true"></i>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <p id="contract-hash" class="font-mono text-mono-sm text-on-surface break-all">sha256:4c12f8a1990e3b77…7e09</p>
+              <p id="contract-canonical" class="font-mono text-mono-sm text-text-secondary">Referencia canónica: pendiente</p>
+            </div>
+
+            <!-- JSON / YAML Preview -->
+            <div class="rounded-md bg-background border border-border-subtle flex flex-col overflow-hidden">
+              <div class="px-3 py-2 border-b border-border-subtle bg-surface-elevated/50 flex items-center justify-between gap-2">
+                <div class="inline-flex items-center rounded-full bg-background border border-border-subtle p-0.5">
+                  <button type="button" data-fmt="json" class="fmt-btn rounded-full bg-surface-elevated border border-border px-2.5 py-0.5 font-mono text-mono-sm text-on-surface">JSON</button>
+                  <button type="button" data-fmt="yaml" class="fmt-btn rounded-full px-2.5 py-0.5 font-mono text-mono-sm text-text-secondary">YAML</button>
+                </div>
+                <button id="btn-copy-contract" type="button" class="inline-flex items-center gap-1 rounded-full bg-surface-elevated border border-border px-2.5 py-0.5 font-label text-label-sm text-on-surface hover:border-accent">
+                  <i data-lucide="copy" class="w-3 h-3" aria-hidden="true"></i>
+                  <span>Copy spec</span>
+                </button>
+              </div>
+              <pre id="contract-code-json" class="p-3 font-mono text-mono-sm text-text-secondary overflow-x-auto leading-relaxed"><code>{
+  <span class="text-accent">&#34;skill&#34;</span>: <span class="text-allow-text">&#34;teams.incident.notify_channel&#34;</span>,
+  <span class="text-accent">&#34;version&#34;</span>: <span class="text-allow-text">&#34;0.9.0-rc1&#34;</span>,
+  <span class="text-accent">&#34;canonical_ref&#34;</span>: <span class="text-allow-text">&#34;slack.incident.page_oncall&#34;</span>,
+  <span class="text-accent">&#34;limits&#34;</span>: {
+    <span class="text-accent">&#34;rate_per_min&#34;</span>: <span class="text-on-surface">60</span>,
+    <span class="text-accent">&#34;timeout_ms&#34;</span>: <span class="text-on-surface">5000</span>
+  },
+  <span class="text-accent">&#34;idempotency&#34;</span>: {
+    <span class="text-accent">&#34;key&#34;</span>: <span class="text-allow-text">&#34;incident_id&#34;</span>,
+    <span class="text-accent">&#34;ttl_hours&#34;</span>: <span class="text-on-surface">24</span>
+  },
+  <span class="text-accent">&#34;audit&#34;</span>: <span class="text-allow-text">&#34;sha256_immutable_pii_masked&#34;</span>
+}</code></pre>
+              <pre id="contract-code-yaml" class="hidden p-3 font-mono text-mono-sm text-text-secondary overflow-x-auto leading-relaxed"><code><span class="text-accent">skill:</span> <span class="text-allow-text">teams.incident.notify_channel</span>
+<span class="text-accent">version:</span> <span class="text-allow-text">0.9.0-rc1</span>
+<span class="text-accent">canonical_ref:</span> <span class="text-allow-text">slack.incident.page_oncall</span>
+<span class="text-accent">limits:</span>
+  <span class="text-accent">rate_per_min:</span> <span class="text-on-surface">60</span>
+  <span class="text-accent">timeout_ms:</span> <span class="text-on-surface">5000</span>
+<span class="text-accent">idempotency:</span>
+  <span class="text-accent">key:</span> <span class="text-allow-text">incident_id</span>
+  <span class="text-accent">ttl_hours:</span> <span class="text-on-surface">24</span>
+<span class="text-accent">audit:</span> <span class="text-allow-text">sha256_immutable_pii_masked</span></code></pre>
+            </div>
+          </div>
+
+          <!-- Tab 2: Policies -->
+          <div id="tab-policies" class="inspector-panel hidden p-4 flex flex-col gap-3.5 overflow-y-auto">
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex flex-col gap-2">
+              <span class="font-label text-label-sm text-allow-text uppercase">Allowed tools</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="font-mono text-mono-sm bg-allow-surface border border-allow-border text-allow-text rounded-sm px-2 py-0.5">teams.channel.postCard</span>
+                <span class="font-mono text-mono-sm bg-allow-surface border border-allow-border text-allow-text rounded-sm px-2 py-0.5">jira.issue.link</span>
+              </div>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex flex-col gap-2">
+              <span class="font-label text-label-sm text-review-text uppercase">Approval-required tools</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="font-mono text-mono-sm bg-review-surface border border-review-border text-review-text rounded-sm px-2 py-0.5">slack.channel.inviteExternal</span>
+              </div>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex flex-col gap-2">
+              <span class="font-label text-label-sm text-deny-text uppercase">Blocked tools</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="font-mono text-mono-sm bg-deny-surface border border-deny-border text-deny-text rounded-sm px-2 py-0.5">teams.admin.exportTenant</span>
+                <span class="font-mono text-mono-sm bg-deny-surface border border-deny-border text-deny-text rounded-sm px-2 py-0.5">slack.admin.exportWorkspace</span>
+              </div>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-text-secondary uppercase">Execution &amp; Audit Rules</span>
+              <p class="font-mono text-mono-sm text-on-surface">Limits: 60 req/min · 5s timeout</p>
+              <p class="font-mono text-mono-sm text-on-surface">Idempotency: incident_id (24h TTL)</p>
+              <p class="font-body text-body-sm text-text-secondary">Audit: Immutable SHA-256 ledger + PII redaction</p>
+            </div>
+          </div>
+
+          <!-- Tab 3: Dependencies -->
+          <div id="tab-dependencies" class="inspector-panel hidden p-4 flex flex-col gap-3 overflow-y-auto">
+            <div class="rounded-md bg-allow-surface border border-allow-border p-3 flex items-center justify-between">
+              <span class="font-label text-label-md text-allow-text">Acyclic DAG Verified</span>
+              <span class="font-mono text-mono-sm text-allow-text">0 cycles</span>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-on-surface">mod.auth.verify</span>
+                <span class="font-mono text-mono-sm text-accent">v1.4.0</span>
+              </div>
+              <p class="font-label text-label-sm text-text-secondary">Policy: pol_oidc_strict</p>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-on-surface">mod.teams.card</span>
+                <span class="font-mono text-mono-sm text-accent">v1.1.2</span>
+              </div>
+              <p class="font-label text-label-sm text-text-secondary">Policy: pol_teams_card_safe</p>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-on-surface">mod.audit.sign</span>
+                <span class="font-mono text-mono-sm text-accent">v2.0.1</span>
+              </div>
+              <p class="font-label text-label-sm text-text-secondary">Policy: pol_ledger_w3c</p>
+            </div>
+          </div>
+
+          <!-- Tab 4: Validation -->
+          <div id="tab-validation" class="inspector-panel hidden p-4 flex flex-col gap-2.5 overflow-y-auto">
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface">Policy consistency</span>
+              <span class="font-mono text-mono-sm text-allow-text">ALLOW</span>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface">Dependency validation</span>
+              <span class="font-mono text-mono-sm text-allow-text">ALLOW</span>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface">Circular dependency detection</span>
+              <span class="font-mono text-mono-sm text-allow-text">0 cycles</span>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface">Contract integrity (SHA-256)</span>
+              <span class="font-mono text-mono-sm text-allow-text">VERIFIED</span>
+            </div>
+            <div class="rounded-md bg-review-surface border border-review-border p-3 flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface">Missing permissions / rate cap</span>
+                <span class="font-mono text-mono-sm text-review-text">REVIEW</span>
+              </div>
+              <p class="font-label text-label-sm text-review-text">pol_notify_unthrottled requires rate limit before PROD.</p>
+            </div>
+            <div class="rounded-md bg-review-surface border border-review-border p-3 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface">Duplicate skill detection</span>
+                <span class="font-mono text-mono-sm text-review-text">CONFLICT</span>
+              </div>
+              <p class="font-label text-label-sm text-text-secondary">Similar canonical skill: <span class="font-mono text-on-surface">slack.incident.page_oncall</span></p>
+              <button id="btn-val-open-dup" type="button" class="self-start rounded-full bg-primary text-on-primary px-3 py-1 font-label text-label-sm hover:bg-accent hover:text-on-accent">Resolve duplicate</button>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Publish Duplicate Conflict Modal -->
+    <div id="publish-conflict-modal" role="dialog" aria-modal="true" aria-labelledby="conflict-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-background/80 p-4">
+      <div class="w-full max-w-xl rounded-lg bg-surface border border-border shadow-2xl flex flex-col overflow-hidden">
+        <div class="p-4 border-b border-border-subtle bg-review-surface/40 flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-review-surface border border-review-border flex items-center justify-center shrink-0">
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-review-text" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h2 id="conflict-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Duplicate Canonical Skill Detected</h2>
+              <p class="font-body text-body-sm text-text-secondary mt-0.5">Publishing <span class="font-mono text-on-surface">teams.incident.notify_channel</span> overlaps with an existing Official Standard.</p>
+            </div>
+          </div>
+          <button id="conflict-close-btn" type="button" aria-label="Close modal" class="w-8 h-8 rounded-full bg-surface-elevated border border-border-subtle flex items-center justify-center text-text-secondary hover:text-on-surface">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="p-4 flex flex-col gap-3">
+          <div class="rounded-md bg-surface-elevated border border-allow-border/60 p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <span class="font-label text-label-sm text-allow-text uppercase">Recommended Canonical Skill</span>
+              <p class="font-mono text-mono-md text-on-surface mt-0.5">slack.incident.page_oncall</p>
+              <p class="font-mono text-mono-sm text-text-secondary mt-0.5">v2.4.1 · sha256:9f4a…c81e · pol_oncall_rate_v4</p>
+            </div>
+            <span class="rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 font-mono text-mono-sm text-allow-text shrink-0">Official Standard</span>
+          </div>
+        </div>
+        <div class="p-4 border-t border-border-subtle bg-surface-elevated/40 flex flex-wrap items-center justify-end gap-2.5">
+          <button id="btn-conflict-cancel" type="button" class="rounded-full bg-surface-elevated border border-border px-4 py-2 text-label-md text-text-secondary hover:text-on-surface">Cancel</button>
+          <button id="btn-conflict-reuse" type="button" class="rounded-full bg-surface-elevated border border-accent/50 px-4 py-2 text-label-md text-on-surface hover:bg-primary-container">Reuse canonical skill</button>
+          <button id="btn-conflict-homologate" type="button" class="rounded-full bg-primary text-on-primary px-4 py-2 text-label-md border border-accent/40 hover:bg-accent hover:text-on-accent">Homologate</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Feedback -->
+    <div id="toast-feedback" role="status" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-full bg-allow-surface border border-allow-border px-4 py-2.5 text-allow-text shadow-lg">
+      <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+      <span id="toast-message" data-design-text-token="label-md" class="font-label text-label-md">Action completed.</span>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Mobile sidebar drawer
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const toggleSidebar = (open) => {
+        sidebar?.classList.toggle('-translate-x-full', !open);
+        backdrop?.classList.toggle('hidden', !open);
+      };
+      document.getElementById('sidebar-open-btn')?.addEventListener('click', () => toggleSidebar(true));
+      document.getElementById('sidebar-close-btn')?.addEventListener('click', () => toggleSidebar(false));
+      backdrop?.addEventListener('click', () => toggleSidebar(false));
+
+      // Toast helper
+      const toast = document.getElementById('toast-feedback');
+      const toastMsg = document.getElementById('toast-message');
+      const showToast = (msg) => {
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('inline-flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('inline-flex');
+        }, 3000);
+      };
+
+      // Inspector Tabs
+      const tabs = document.querySelectorAll('.inspector-tab');
+      const panels = document.querySelectorAll('.inspector-panel');
+      const activateTab = (tabName) => {
+        tabs.forEach((t) => {
+          const active = t.getAttribute('data-tab') === tabName;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('border-accent', active);
+          t.classList.toggle('text-on-surface', active);
+          t.classList.toggle('border-transparent', !active);
+          t.classList.toggle('text-text-secondary', !active);
+        });
+        panels.forEach((p) => p.classList.toggle('hidden', p.id !== `tab-${tabName}`));
+      };
+      tabs.forEach((t) => t.addEventListener('click', () => activateTab(t.getAttribute('data-tab'))));
+
+      // JSON / YAML format toggle
+      const fmtBtns = document.querySelectorAll('.fmt-btn');
+      fmtBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const fmt = btn.getAttribute('data-fmt');
+          fmtBtns.forEach((b) => {
+            const active = b.getAttribute('data-fmt') === fmt;
+            b.classList.toggle('bg-surface-elevated', active);
+            b.classList.toggle('border', active);
+            b.classList.toggle('border-border', active);
+            b.classList.toggle('text-on-surface', active);
+            b.classList.toggle('text-text-secondary', !active);
+          });
+          document.getElementById('contract-code-json').classList.toggle('hidden', fmt !== 'json');
+          document.getElementById('contract-code-yaml').classList.toggle('hidden', fmt !== 'yaml');
+        });
+      });
+
+      // Skill Studio real session and contract projection
+      const aiBody = document.getElementById('ai-assistant-body');
+      const messagesBox = document.getElementById('studio-messages');
+      const composer = document.getElementById('studio-composer');
+      const messageInput = document.getElementById('studio-message');
+      const sendButton = document.getElementById('studio-send');
+      const sessionState = document.getElementById('studio-session-state');
+      let studioSession = null;
+      let canonicalSkillId = null;
+      let requestInFlight = false;
+
+      const api = async (path, options = {}) => {
+        const response = await fetch(path, {
+          ...options,
+          headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const error = new Error(payload.detail?.message || payload.detail || 'La operación no pudo completarse.');
+          error.status = response.status;
+          error.payload = payload;
+          throw error;
+        }
+        return payload;
+      };
+
+      const setBusy = (busy) => {
+        requestInFlight = busy;
+        if (sendButton) sendButton.disabled = busy;
+        if (messageInput) messageInput.disabled = busy;
+        if (sessionState && busy) sessionState.textContent = 'Procesando en el backend…';
+      };
+
+      const renderMessages = (messages = []) => {
+        if (!messagesBox) return;
+        messagesBox.innerHTML = messages.map((message) => {
+          const isUser = message.role === 'user';
+          const label = isUser ? 'Tú' : 'SOVIAK';
+          const bubble = isUser ? 'bg-primary-container border-accent/40' : 'bg-surface-elevated border-border-subtle';
+          return `<div class="rounded-DEFAULT border ${bubble} px-3 py-2 text-body-sm text-on-surface"><span class="font-label text-label-sm text-accent">${label}</span><p class="mt-0.5 whitespace-pre-wrap">${escapeHtml(message.content)}</p></div>`;
+        }).join('');
+        messagesBox.scrollTop = messagesBox.scrollHeight;
+      };
+
+      const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+
+      const renderContract = (draft) => {
+        const contract = draft?.contract;
+        const jsonCode = document.querySelector('#contract-code-json code');
+        const yamlCode = document.querySelector('#contract-code-yaml code');
+        if (jsonCode) jsonCode.textContent = contract ? JSON.stringify(contract, null, 2) : 'El contrato aparecerá después del primer mensaje.';
+        if (yamlCode && contract) yamlCode.textContent = Object.entries(contract).map(([key, value]) => `${key}: ${Array.isArray(value) ? JSON.stringify(value) : value}`).join('\n');
+        const hash = document.getElementById('contract-hash');
+        if (hash) hash.textContent = contract ? `sha256:${contract.contract_hash}` : 'sha256: pendiente';
+        const canonical = document.getElementById('contract-canonical');
+        if (canonical) canonical.textContent = `Referencia canónica: ${draft?.child_skill_ids?.[0] || 'pendiente'}`;
+      };
+
+      const renderSession = (nextSession) => {
+        studioSession = nextSession;
+        const draft = nextSession?.draft || {};
+        const nameInput = document.getElementById('cfg-skill-name');
+        const objectiveInput = document.getElementById('cfg-objective');
+        const title = document.querySelector('h1.font-mono');
+        if (nameInput && draft.name) nameInput.value = draft.name;
+        if (objectiveInput && draft.objective && draft.objective !== 'Esperando instrucciones') objectiveInput.value = draft.objective;
+        if (title && draft.name) title.textContent = draft.name;
+        const status = document.getElementById('studio-status');
+        if (status) status.textContent = nextSession.status === 'published' ? 'Publicada' : (draft.ready ? 'Lista para publicar' : 'Borrador');
+        renderMessages(nextSession.messages);
+        renderContract(draft);
+        if (sessionState && !requestInFlight) sessionState.textContent = draft.ready ? 'Contrato listo para revisión humana.' : 'Sesión conectada al backend.';
+      };
+
+      const showApiError = (error) => {
+        const detail = error.payload?.detail;
+        showToast(typeof detail === 'string' ? detail : error.message);
+        if (sessionState) sessionState.textContent = 'Error del backend; revisa el mensaje e inténtalo de nuevo.';
+      };
+
+      const loadSession = async () => {
+        try {
+          const existing = await api('/api/skill-studio/sessions');
+          const resumable = existing.sessions?.find((item) => item.status !== 'published');
+          renderSession(resumable || await api('/api/skill-studio/sessions', { method: 'POST', body: JSON.stringify({ channel: 'web' }) }));
+        } catch (error) {
+          showApiError(error);
+        }
+      };
+
+      const sendMessage = async (content) => {
+        if (!studioSession || requestInFlight || !content.trim()) return;
+        setBusy(true);
+        try {
+          renderSession(await api(`/api/skill-studio/sessions/${studioSession.session_id}/messages`, {
+            method: 'POST',
+            body: JSON.stringify({ content: content.trim() }),
+          }));
+          messageInput.value = '';
+        } catch (error) {
+          showApiError(error);
+        } finally {
+          setBusy(false);
+          if (studioSession) renderSession(studioSession);
+        }
+      };
+
+      composer?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        sendMessage(messageInput.value);
+      });
+      messageInput?.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault();
+          composer?.requestSubmit();
+        }
+      });
+
+      document.getElementById('btn-collapse-ai')?.addEventListener('click', () => aiBody?.classList.toggle('hidden'));
+      document.getElementById('btn-toggle-ai-inline')?.addEventListener('click', () => aiBody?.classList.remove('hidden'));
+      document.getElementById('btn-apply-ai-policy')?.addEventListener('click', () => showToast('El límite sugerido se refleja en el contrato compilado.'));
+
+      // Toolbar actions: only report state that exists in the current backend session.
+      document.getElementById('btn-save-draft')?.addEventListener('click', () => showToast(studioSession ? 'Borrador conservado en la sesión del backend.' : 'La sesión aún no está disponible.'));
+      document.getElementById('btn-validate-contract')?.addEventListener('click', () => {
+        activateTab('validation');
+        showToast(studioSession?.draft?.contract ? 'Contrato compilado; revisión humana pendiente.' : 'Falta información para compilar el contrato.');
+      });
+      document.getElementById('btn-test-sandbox')?.addEventListener('click', () => showToast(studioSession?.published_versions?.length ? 'La ejecución usa el Gateway determinista.' : 'Publica la skill para probarla por el Gateway.'));
+
+      // Publish Duplicate Conflict Modal
+      const modal = document.getElementById('publish-conflict-modal');
+      const toggleModal = (open) => {
+        modal?.classList.toggle('hidden', !open);
+        modal?.classList.toggle('flex', open);
+      };
+      document.getElementById('btn-publish-skill')?.addEventListener('click', async () => {
+        if (!studioSession) return showToast('La sesión aún no está disponible.');
+        setBusy(true);
+        try {
+          renderSession(await api(`/api/skill-studio/sessions/${studioSession.session_id}/publish`, { method: 'POST' }));
+          showToast('Skill publicada con contrato ejecutable.');
+        } catch (error) {
+          if (error.status === 409 && error.payload?.detail?.code === 'skill_exists') {
+            canonicalSkillId = error.payload.detail.recommended_skill.skill_id;
+            const title = document.getElementById('conflict-title');
+            if (title) title.textContent = 'Skill similar detectada';
+            toggleModal(true);
+          } else showApiError(error);
+        } finally {
+          setBusy(false);
+          if (studioSession) renderSession(studioSession);
+        }
+      });
+      document.getElementById('btn-val-open-dup')?.addEventListener('click', () => toggleModal(true));
+      document.getElementById('conflict-close-btn')?.addEventListener('click', () => toggleModal(false));
+      document.getElementById('btn-conflict-cancel')?.addEventListener('click', () => toggleModal(false));
+      document.getElementById('btn-conflict-reuse')?.addEventListener('click', async () => {
+        if (!studioSession || !canonicalSkillId) return showToast('No hay skill canónica seleccionada.');
+        setBusy(true);
+        try {
+          renderSession(await api(`/api/skill-studio/sessions/${studioSession.session_id}/compose`, {
+            method: 'POST',
+            body: JSON.stringify({ child_skill_ids: [canonicalSkillId] }),
+          }));
+          toggleModal(false);
+          showToast('Skill canónica reutilizada como dependencia.');
+        } catch (error) { showApiError(error); }
+        finally { setBusy(false); }
+      });
+      document.getElementById('btn-conflict-homologate')?.addEventListener('click', async () => {
+        if (!studioSession || !canonicalSkillId) return showToast('No hay skill canónica seleccionada.');
+        setBusy(true);
+        try {
+          const sourceSkillId = `skill-${studioSession.session_id.slice(0, 12)}`;
+          await api(`/api/skill-studio/library/${sourceSkillId}/homologate`, {
+            method: 'POST',
+            body: JSON.stringify({ canonical_skill_id: canonicalSkillId }),
+          });
+          toggleModal(false);
+          if (sessionState) sessionState.textContent = 'Skill homologada al estándar corporativo.';
+          showToast('Homologación registrada en la biblioteca.');
+        } catch (error) { showApiError(error); }
+        finally { setBusy(false); }
+      });
+
+      document.getElementById('btn-copy-hash')?.addEventListener('click', async () => {
+        const value = document.getElementById('contract-hash')?.textContent || '';
+        await navigator.clipboard?.writeText(value);
+        showToast('Hash SHA-256 copiado.');
+      });
+      document.getElementById('btn-copy-contract')?.addEventListener('click', async () => {
+        const value = studioSession?.draft?.contract ? JSON.stringify(studioSession.draft.contract, null, 2) : '';
+        if (value) await navigator.clipboard?.writeText(value);
+        showToast(value ? 'Contrato ejecutable copiado.' : 'Aún no existe contrato.');
+      });
+
+      loadSession();
+    });
+  </script>
+
+
+</body></html>

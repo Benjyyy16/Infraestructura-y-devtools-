@@ -1,0 +1,467 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Explore Skills</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Odoo-Inspired Top Navigation Bar (No Permanent Left Sidebar) -->
+    <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../launcher/EmployeeLauncher.html" title="Open Application Launcher" aria-label="Open Application Launcher" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
+          <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+        </a>
+        <a href="../employee-home/EmployeeHome.html" class="flex items-center gap-2 shrink-0">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA5MiIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJzb3ZpYWsgaWNvbiI+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC41IDM0LjVWMjQuNWMwLTExIDguOC0xOS41IDE5LjUtMTkuNXMxOS41IDguNSAxOS41IDE5LjV2MTBINjJjNS44IDAgMTAuNSA0LjcgMTAuNSAxMC41djI1YzAgNi42LTUuNCAxMi0xMiAxMmgtNDFjLTYuNiAwLTEyLTUuNC0xMi0xMlY0NWMwLTUuOCA0LjctMTAuNSAxMC41LTEwLjVoMi41Wm05LjUtMTB2MTBoMjB2LTEwYzAtNS41LTQuNS0xMC0xMC0xMHMtMTAgNC41LTEwIDEwWk00MCA0MmMtNC44IDAtOC4yIDEuOC05LjIgNi44TDI5LjUgNTNoMjFsLTEuMy00LjJjLTEtNS00LjQtNi44LTkuMi02LjhaTTIxIDU1aDM4djIuOEgyMVY1NVptNi4yIDUuMmMtMi4yIDAtNCAxLjgtNCA0djEuNWMwIDMuMiAyLjYgNS44IDUuOCA1LjhoMi42YzIuNiAwIDQuOC0xLjcgNS41LTQuMWg1LjhjLjcgMi40IDIuOSA0LjEgNS41IDQuMUg1MWMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=" alt="soviak" class="w-5 h-5 shrink-0">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">Explore Skills</span>
+        </a>
+        <span class="hidden md:inline-block h-4 w-px bg-border-subtle shrink-0" aria-hidden="true"></span>
+        <nav aria-label="Employee contextual navigation" class="hidden md:flex items-center gap-1">
+          <a href="../employee-home/EmployeeHome.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Home</span></a>
+          <a href="../employee-assistant/EmployeeAssistant.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">AI Assistant</span></a>
+          <a href="#explore" class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Explore Skills</span></a>
+          <a href="../employee-home/EmployeeHome.html#tasks" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">My Tasks</span></a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface">
+          <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Global search...</span>
+          <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
+        </button>
+        <a href="#notifications" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
+          <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
+        </a>
+        <a href="#profile" title="Elena — Operations" class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">E</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Explore Skills Content -->
+    <main class="flex-1 px-4 py-6 lg:px-8 max-w-6xl w-full mx-auto flex flex-col gap-6">
+
+      <!-- Page Header + Search + State Preview -->
+      <section class="flex flex-col gap-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">Explore Skills</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-1">Discover what your organization can help you accomplish.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div role="group" aria-label="Catalog state preview" class="inline-flex flex-wrap items-center rounded-full bg-surface border border-border-subtle p-0.5">
+              <button type="button" data-kstate="live" class="kstate-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Live</span></button>
+              <button type="button" data-kstate="empty" class="kstate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Empty Search</span></button>
+              <button type="button" data-kstate="unavailable" class="kstate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Unavailable</span></button>
+              <button type="button" data-kstate="loading" class="kstate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Loading</span></button>
+              <button type="button" data-kstate="restricted" class="kstate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Restricted</span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prominent Search + Request a Skill -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="flex-1 relative">
+            <i data-lucide="search" class="w-4 h-4 text-text-secondary absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+            <input id="skill-search" type="search" placeholder="Find a skill for your next task..." aria-label="Find a skill for your next task" class="w-full bg-surface border border-border rounded-full pl-10 pr-4 py-2.5 text-body-md text-on-surface placeholder:text-text-secondary focus:border-accent focus:ring-0">
+          </div>
+          <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-accent px-4 py-2.5 text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">
+            <i data-lucide="plus-circle" class="w-4 h-4 text-accent" aria-hidden="true"></i>
+            <span>Can&#39;t find what you need? Request a Skill</span>
+          </button>
+        </div>
+
+        <!-- Category Navigation Pills -->
+        <div role="tablist" aria-label="Skill categories" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <button type="button" data-cat="all" class="cat-btn rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface whitespace-nowrap">All Skills</button>
+          <button type="button" data-cat="recommended" class="cat-btn rounded-full px-3 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Recommended</button>
+          <button type="button" data-cat="favorites" class="cat-btn rounded-full px-3 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Favorites</button>
+          <button type="button" data-cat="operations" class="cat-btn rounded-full px-3 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Operations</button>
+          <button type="button" data-cat="finance" class="cat-btn rounded-full px-3 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Finance</button>
+          <button type="button" data-cat="hr" class="cat-btn rounded-full px-3 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Human Resources</button>
+          <button type="button" data-cat="sales" class="cat-btn rounded-full px-3 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Sales</button>
+          <button type="button" data-cat="documents" class="cat-btn rounded-full px-3 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Documents</button>
+          <button type="button" data-cat="research" class="cat-btn rounded-full px-3 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Research</button>
+          <button type="button" data-cat="it" class="cat-btn rounded-full px-3 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">IT &amp; Support</button>
+        </div>
+      </section>
+
+      <!-- LIVE CATALOG CONTENT -->
+      <div id="catalog-live" class="flex flex-col gap-6">
+
+        <!-- Featured Official Organizational Skills -->
+        <section class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Featured organizational skills</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Recently used · Recommended for Operations</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <article class="bg-surface border border-accent/40 rounded-md p-4 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="w-9 h-9 rounded-DEFAULT bg-primary-container border border-accent/40 flex items-center justify-center"><i data-lucide="shield-check" class="w-4 h-4 text-accent"></i></span>
+                  <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text text-label-sm">Organization-Approved</span>
+                </div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Supplier Validation</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Verify vendor tax IDs, compliance standing, and onboarding readiness.</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Procurement &amp; Compliance</span>
+              </div>
+              <button type="button" onclick="openSkillDetail(&#39;Supplier Validation&#39;)" class="self-start rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md hover:bg-accent hover:text-on-accent">Start Skill</button>
+            </article>
+
+            <article class="bg-surface border border-accent/40 rounded-md p-4 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="w-9 h-9 rounded-DEFAULT bg-primary-container border border-accent/40 flex items-center justify-center"><i data-lucide="package-search" class="w-4 h-4 text-accent"></i></span>
+                  <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text text-label-sm">Organization-Approved</span>
+                </div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Inventory Assistant</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Check warehouse stock levels, reorder thresholds, and pending shipments.</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Warehouse Operations</span>
+              </div>
+              <button type="button" onclick="openSkillDetail(&#39;Inventory Assistant&#39;)" class="self-start rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md hover:bg-accent hover:text-on-accent">Start Skill</button>
+            </article>
+
+            <article class="bg-surface border border-accent/40 rounded-md p-4 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="w-9 h-9 rounded-DEFAULT bg-primary-container border border-accent/40 flex items-center justify-center"><i data-lucide="file-search" class="w-4 h-4 text-accent"></i></span>
+                  <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text text-label-sm">Organization-Approved</span>
+                </div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Document Analysis</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Summarize vendor contracts, invoices, and compliance PDFs clearly.</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Legal &amp; Documents</span>
+              </div>
+              <button type="button" onclick="openSkillDetail(&#39;Document Analysis&#39;)" class="self-start rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md hover:bg-accent hover:text-on-accent">Start Skill</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- Full Authorized Skill Catalog Grid -->
+        <section class="flex flex-col gap-3">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">All authorized skills</h2>
+          <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+
+            <article data-cat="operations recommended favorites" data-name="inventory assistant" class="skill-card bg-surface border border-border-subtle hover:border-border rounded-md p-4 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between"><span class="text-label-sm text-accent">Operations</span><button type="button" aria-label="Favorite" class="text-review-text"><i data-lucide="star" class="w-3.5 h-3.5"></i></button></div>
+                <h3 class="font-title text-title-sm text-on-surface">Inventory Assistant</h3>
+                <p class="font-body text-body-sm text-text-secondary">Look up warehouse stock and reorder levels.</p>
+                <span class="text-label-sm text-allow-text pt-1">Available · Instant</span>
+              </div>
+              <button type="button" onclick="openSkillDetail(&#39;Inventory Assistant&#39;)" class="self-start rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent">Open Skill</button>
+            </article>
+
+            <article data-cat="operations finance recommended" data-name="supplier validation" class="skill-card bg-surface border border-border-subtle hover:border-border rounded-md p-4 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between"><span class="text-label-sm text-accent">Operations</span><button type="button" aria-label="Favorite" class="text-text-secondary hover:text-review-text"><i data-lucide="star" class="w-3.5 h-3.5"></i></button></div>
+                <h3 class="font-title text-title-sm text-on-surface">Supplier Validation</h3>
+                <p class="font-body text-body-sm text-text-secondary">Verify supplier tax IDs and compliance status.</p>
+                <span class="text-label-sm text-allow-text pt-1">Available · Instant</span>
+              </div>
+              <button type="button" onclick="openSkillDetail(&#39;Supplier Validation&#39;)" class="self-start rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent">Open Skill</button>
+            </article>
+
+            <article data-cat="documents research" data-name="document analysis" class="skill-card bg-surface border border-border-subtle hover:border-border rounded-md p-4 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between"><span class="text-label-sm text-accent">Documents</span><button type="button" aria-label="Favorite" class="text-text-secondary hover:text-review-text"><i data-lucide="star" class="w-3.5 h-3.5"></i></button></div>
+                <h3 class="font-title text-title-sm text-on-surface">Document Analysis</h3>
+                <p class="font-body text-body-sm text-text-secondary">Extract key terms and dates from PDFs.</p>
+                <span class="text-label-sm text-allow-text pt-1">Available · Instant</span>
+              </div>
+              <button type="button" onclick="openSkillDetail(&#39;Document Analysis&#39;)" class="self-start rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent">Open Skill</button>
+            </article>
+
+            <article data-cat="finance" data-name="financial reports" class="skill-card bg-surface border border-border-subtle hover:border-border rounded-md p-4 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between"><span class="text-label-sm text-accent">Finance</span><button type="button" aria-label="Favorite" class="text-text-secondary hover:text-review-text"><i data-lucide="star" class="w-3.5 h-3.5"></i></button></div>
+                <h3 class="font-title text-title-sm text-on-surface">Financial Reports</h3>
+                <p class="font-body text-body-sm text-text-secondary">Generate quarterly spend and vendor briefs.</p>
+                <span class="text-label-sm text-allow-text pt-1">Available · Instant</span>
+              </div>
+              <button type="button" onclick="openSkillDetail(&#39;Financial Reports&#39;)" class="self-start rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent">Open Skill</button>
+            </article>
+
+            <article data-cat="research hr" data-name="company knowledge" class="skill-card bg-surface border border-border-subtle hover:border-border rounded-md p-4 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between"><span class="text-label-sm text-accent">Research</span><button type="button" aria-label="Favorite" class="text-text-secondary hover:text-review-text"><i data-lucide="star" class="w-3.5 h-3.5"></i></button></div>
+                <h3 class="font-title text-title-sm text-on-surface">Company Knowledge</h3>
+                <p class="font-body text-body-sm text-text-secondary">Search approved internal handbooks &amp; SOPs.</p>
+                <span class="text-label-sm text-allow-text pt-1">Available · Instant</span>
+              </div>
+              <button type="button" onclick="openSkillDetail(&#39;Company Knowledge&#39;)" class="self-start rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent">Open Skill</button>
+            </article>
+
+            <article data-cat="sales" data-name="customer support" class="skill-card bg-surface border border-border-subtle hover:border-border rounded-md p-4 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between"><span class="text-label-sm text-accent">Sales</span><button type="button" aria-label="Favorite" class="text-text-secondary hover:text-review-text"><i data-lucide="star" class="w-3.5 h-3.5"></i></button></div>
+                <h3 class="font-title text-title-sm text-on-surface">Customer Support</h3>
+                <p class="font-body text-body-sm text-text-secondary">Draft account responses from verified tickets.</p>
+                <span class="text-label-sm text-allow-text pt-1">Available · Instant</span>
+              </div>
+              <button type="button" onclick="openSkillDetail(&#39;Customer Support&#39;)" class="self-start rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent">Open Skill</button>
+            </article>
+
+            <article data-cat="finance operations" data-name="purchase requests" class="skill-card bg-surface border border-border-subtle hover:border-border rounded-md p-4 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between"><span class="text-label-sm text-accent">Finance</span><button type="button" aria-label="Favorite" class="text-text-secondary hover:text-review-text"><i data-lucide="star" class="w-3.5 h-3.5"></i></button></div>
+                <h3 class="font-title text-title-sm text-on-surface">Purchase Requests</h3>
+                <p class="font-body text-body-sm text-text-secondary">Submit purchase orders over $5,000 for sign-off.</p>
+                <span class="text-label-sm text-review-text pt-1">Requires manager approval</span>
+              </div>
+              <button type="button" onclick="openSkillDetail(&#39;Purchase Requests&#39;)" class="self-start rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent">Open Skill</button>
+            </article>
+
+            <article data-cat="it" data-name="it assistance" class="skill-card bg-surface border border-border-subtle hover:border-border rounded-md p-4 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between"><span class="text-label-sm text-accent">IT &amp; Support</span><button type="button" aria-label="Favorite" class="text-text-secondary hover:text-review-text"><i data-lucide="star" class="w-3.5 h-3.5"></i></button></div>
+                <h3 class="font-title text-title-sm text-on-surface">IT Assistance</h3>
+                <p class="font-body text-body-sm text-text-secondary">Request software access or troubleshoot logins.</p>
+                <span class="text-label-sm text-allow-text pt-1">Available · Instant</span>
+              </div>
+              <button type="button" onclick="openSkillDetail(&#39;IT Assistance&#39;)" class="self-start rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent">Open Skill</button>
+            </article>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- EDGE STATES PANEL -->
+      <section id="kstate-panel" class="hidden bg-surface border border-border-subtle rounded-md p-10 flex flex-col items-center justify-center text-center gap-3 min-h-[260px]">
+        <h2 id="kstate-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">No matching skills found</h2>
+        <p id="kstate-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary max-w-md">Try another keyword or request a new capability from your organization.</p>
+        <button type="button" onclick="setCatalogState(&#39;live&#39;)" class="rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md">Show All Skills</button>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Contextual Skill Detail Drawer (Business Language Only) -->
+  <div id="skill-drawer" class="fixed inset-0 z-50 hidden bg-background/75 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="w-full max-w-md bg-surface border-l border-border h-full p-6 flex flex-col justify-between gap-5 overflow-y-auto">
+      <div class="flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-3 border-b border-border-subtle pb-3">
+          <div>
+            <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text text-label-sm">Organization-Approved</span>
+            <h2 id="drawer-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-2">Supplier Validation</h2>
+            <p class="text-label-sm text-text-secondary">Responsible department: Procurement &amp; Compliance</p>
+          </div>
+          <button type="button" onclick="closeSkillDetail()" aria-label="Close skill details" class="p-1.5 rounded-full text-text-secondary hover:text-on-surface hover:bg-surface-elevated">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div>
+          <h3 class="text-label-sm text-text-secondary uppercase tracking-wider">Business Purpose</h3>
+          <p class="text-body-sm text-on-surface mt-1">Helps you verify whether a supplier is cleared for business before placing orders or updating payment details.</p>
+        </div>
+
+        <div>
+          <h3 class="text-label-sm text-text-secondary uppercase tracking-wider">What it can accomplish</h3>
+          <ul class="list-disc list-inside text-body-sm text-text-secondary mt-1 space-y-1">
+            <li>Verify active tax registration and compliance standing</li>
+            <li>Check for missing onboarding documents</li>
+            <li>Summarize readiness in a shareable brief</li>
+          </ul>
+        </div>
+
+        <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-3 flex flex-col gap-2 text-body-sm">
+          <div><span class="text-label-sm text-text-secondary">Required information:</span> <span class="text-on-surface">Supplier name or vendor ID</span></div>
+          <div><span class="text-label-sm text-text-secondary">Connected apps:</span> <span class="text-on-surface">SAP Vendor Portal, Slack</span></div>
+          <div><span class="text-label-sm text-text-secondary">Approval requirement:</span> <span class="text-allow-text">No approval needed for lookups</span></div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-border-subtle flex items-center justify-between gap-2">
+        <button type="button" class="rounded-full bg-surface-elevated border border-border px-4 py-2 text-label-md text-on-surface hover:border-accent">Add to Favorites</button>
+        <a href="../employee-assistant/EmployeeAssistant.html" class="rounded-full bg-primary text-on-primary px-5 py-2 text-label-md hover:bg-accent hover:text-on-accent">Start Skill</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      window.openSkillDetail = function (name) {
+        document.getElementById('drawer-title').textContent = name;
+        document.getElementById('skill-drawer').classList.remove('hidden');
+      };
+      window.closeSkillDetail = function () {
+        document.getElementById('skill-drawer').classList.add('hidden');
+      };
+
+      // Category filtering & search
+      let activeCat = 'all';
+      function filterSkills() {
+        const q = (document.getElementById('skill-search').value || '').trim().toLowerCase();
+        document.querySelectorAll('.skill-card').forEach((card) => {
+          const matchCat = activeCat === 'all' || card.dataset.cat.includes(activeCat);
+          const matchQ = !q || card.dataset.name.includes(q);
+          card.classList.toggle('hidden', !(matchCat && matchQ));
+        });
+      }
+
+      document.querySelectorAll('.cat-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          activeCat = b.dataset.cat;
+          document.querySelectorAll('.cat-btn').forEach((x) => {
+            x.className = x === b
+              ? 'cat-btn rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface whitespace-nowrap'
+              : 'cat-btn rounded-full px-3 py-1 text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap';
+          });
+          filterSkills();
+        });
+      });
+
+      document.getElementById('skill-search').addEventListener('input', filterSkills);
+
+      const kstateMeta = {
+        empty: { title: 'No matching skills found', desc: 'Try another search term or click "Request a Skill" to ask your organization for a new capability.' },
+        unavailable: { title: 'Skill temporarily unavailable', desc: 'This capability is currently paused for maintenance by your workspace administrator.' },
+        loading: { title: 'Loading authorized skills...', desc: 'Fetching approved capabilities for your department.' },
+        restricted: { title: 'Restricted capability', desc: 'This skill is only available to Finance & SecOps team members. Request access if needed for your role.' }
+      };
+
+      window.setCatalogState = function (st) {
+        document.querySelectorAll('.kstate-btn').forEach((b) => {
+          b.className = b.dataset.kstate === st
+            ? 'kstate-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-on-surface whitespace-nowrap'
+            : 'kstate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap';
+        });
+        const live = document.getElementById('catalog-live');
+        const panel = document.getElementById('kstate-panel');
+        if (st === 'live') {
+          panel.classList.add('hidden');
+          live.classList.remove('hidden');
+        } else {
+          live.classList.add('hidden');
+          panel.classList.remove('hidden');
+          document.getElementById('kstate-title').textContent = kstateMeta[st].title;
+          document.getElementById('kstate-desc').textContent = kstateMeta[st].desc;
+        }
+      };
+
+      document.querySelectorAll('.kstate-btn').forEach((b) => {
+        b.addEventListener('click', () => window.setCatalogState(b.dataset.kstate));
+      });
+    })();
+  </script>
+
+
+</body></html>

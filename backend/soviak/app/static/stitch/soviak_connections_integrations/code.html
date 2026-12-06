@@ -1,0 +1,1133 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Connections &amp; Integrations</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Main Workspace Area (Odoo-Inspired Horizontal Application Shell) -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="../launcher/AdminLauncher.html" title="Open Application Launcher" aria-label="Open Application Launcher" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
+            <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+          <a href="../launcher/AdminLauncher.html" class="flex items-center gap-2 shrink-0">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA5MiIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJzb3ZpYWsgaWNvbiI+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC41IDM0LjVWMjQuNWMwLTExIDguOC0xOS41IDE5LjUtMTkuNXMxOS41IDguNSAxOS41IDE5LjV2MTBINjJjNS44IDAgMTAuNSA0LjcgMTAuNSAxMC41djI1YzAgNi42LTUuNCAxMi0xMiAxMmgtNDFjLTYuNiAwLTEyLTUuNC0xMi0xMlY0NWMwLTUuOCA0LjctMTAuNSAxMC41LTEwLjVoMi41Wm05LjUtMTB2MTBoMjB2LTEwYzAtNS41LTQuNS0xMC0xMC0xMHMtMTAgNC41LTEwIDEwWk00MCA0MmMtNC44IDAtOC4yIDEuOC05LjIgNi44TDI5LjUgNTNoMjFsLTEuMy00LjJjLTEtNS00LjQtNi44LTkuMi02LjhaTTIxIDU1aDM4djIuOEgyMVY1NVptNi4yIDUuMmMtMi4yIDAtNCAxLjgtNCA0djEuNWMwIDMuMiAyLjYgNS44IDUuOCA1LjhoMi42YzIuNiAwIDQuOC0xLjcgNS41LTQuMWg1LjhjLjcgMi40IDIuOSA0LjEgNS41IDQuMUg1MWMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=" alt="soviak" class="w-5 h-5 shrink-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">Infrastructure</span>
+          </a>
+          <span class="hidden md:inline-block h-4 w-px bg-border-subtle shrink-0" aria-hidden="true"></span>
+          <nav aria-label="Application contextual navigation" class="hidden md:flex items-center gap-1 overflow-x-auto">
+            <a href="../connections/Connections.html" class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Connections</span></a>
+            <a href="../playground/Playground.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Playground</span></a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="hidden xl:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface">
+            <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Search...</span>
+            <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
+          </button>
+          <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Meridian Financial</span>
+          </button>
+          <div role="group" aria-label="Environment selector" class="hidden sm:inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5 shrink-0">
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-on-surface">
+              <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">PROD</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">SANDBOX</span>
+            </button>
+          </div>
+          <a href="../approvals/Approvals.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
+          </a>
+          <a href="../settings/Settings.html" title="Elena Vance — Principal AI SecOps" class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0"><span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">EV</span></a>
+        </div>
+      </header>
+
+      <!-- Main Connections & Integrations Content -->
+      <main class="flex-1 px-4 py-5 lg:px-6 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Header -->
+        <section class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">Connections</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-1">Connect your infrastructure. Govern every interaction.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-browse-integrations" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-border px-3.5 py-1.5 text-on-surface transition-colors duration-state-change whitespace-nowrap">
+              <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-text-secondary" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Browse Integrations</span>
+            </button>
+            <button id="btn-configure-mcp" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-border px-3.5 py-1.5 text-on-surface transition-colors duration-state-change whitespace-nowrap">
+              <i data-lucide="server" class="w-3.5 h-3.5 text-accent" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Configure MCP Server</span>
+            </button>
+            <button id="btn-add-connection" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-3.5 py-1.5 border border-accent/40 hover:bg-accent hover:text-on-accent transition-colors duration-state-change whitespace-nowrap">
+              <i data-lucide="plus" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Add Connection</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Primary Section Tabs + State Preview Toggle -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-border-subtle pb-3">
+          <div role="tablist" aria-label="Connections workspace sections" class="flex flex-wrap items-center gap-2">
+            <button type="button" role="tab" aria-selected="true" data-tab="connected" class="conn-tab inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-elevated border border-border text-on-surface transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Connected Systems</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-container border border-accent/30 px-1.5 py-0.5 rounded-full">8</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="catalog" class="conn-tab inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-transparent text-text-secondary hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Integration Catalog</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="providers" class="conn-tab inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-transparent text-text-secondary hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-md" class="font-label text-label-md">AI Providers</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="mcp" class="conn-tab inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-transparent text-text-secondary hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-md" class="font-label text-label-md">MCP Infrastructure</span>
+            </button>
+          </div>
+
+          <!-- Operational State Preview Switcher -->
+          <div role="group" aria-label="Connection state preview" class="inline-flex flex-wrap items-center rounded-full bg-surface border border-border-subtle p-0.5 self-start">
+            <button type="button" data-state="live" class="state-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Live</span></button>
+            <button type="button" data-state="setup" class="state-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Setup</span></button>
+            <button type="button" data-state="loading" class="state-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Loading</span></button>
+            <button type="button" data-state="auth_fail" class="state-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Auth Fail</span></button>
+            <button type="button" data-state="disconnected" class="state-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Disconnected</span></button>
+            <button type="button" data-state="empty" class="state-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Empty</span></button>
+            <button type="button" data-state="perm_error" class="state-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Perm Error</span></button>
+          </div>
+        </div>
+
+        <!-- TAB 1: CONNECTED SYSTEMS + SPLIT CONFIGURATION PANEL -->
+        <section id="panel-connected" class="tab-panel grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+          <!-- Left: Compact Connected Systems Table -->
+          <div class="xl:col-span-7 bg-surface border border-border-subtle rounded-md overflow-hidden min-w-0">
+            <div class="px-4 py-3 border-b border-border-subtle flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">Connected Systems</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">6 active · 1 degraded · 1 disconnected</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Filter:</span>
+                <select aria-label="Filter connected systems" class="bg-surface-elevated border border-border-subtle rounded-full px-3 py-1 text-label-sm text-on-surface focus:border-accent focus:ring-0">
+                  <option>All Categories</option>
+                  <option>Communication</option>
+                  <option>AI Providers</option>
+                  <option>Research &amp; Knowledge</option>
+                  <option>Developer Infrastructure</option>
+                  <option>Enterprise Systems</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border-subtle bg-surface-elevated/50 whitespace-nowrap">
+                    <th class="px-3.5 py-2.5"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Integration</span></th>
+                    <th class="px-3 py-2.5"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Category</span></th>
+                    <th class="px-3 py-2.5"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Status</span></th>
+                    <th class="px-3 py-2.5"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Permissions</span></th>
+                    <th class="px-3 py-2.5"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Skills</span></th>
+                    <th class="px-3 py-2.5"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Env</span></th>
+                    <th class="px-3 py-2.5"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Last Activity</span></th>
+                    <th class="px-3 py-2.5 text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Config</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border-subtle">
+                  <!-- Row 1: Slack (Selected) -->
+                  <tr data-conn="slack" class="conn-row bg-surface-elevated/60 hover:bg-surface-elevated cursor-pointer transition-colors duration-state-change">
+                    <td class="px-3.5 py-3">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-7 h-7 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center shrink-0">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z" fill="#E01E5A"></path>
+                            <path d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z" fill="#36C5F0"></path>
+                            <path d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z" fill="#2EB67D"></path>
+                            <path d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z" fill="#ECB22E"></path>
+                          </svg>
+                        </span>
+                        <div class="min-w-0">
+                          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Slack Grid</p>
+                          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary truncate">conn_slack_prod</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Communication</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text">
+                        <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">CONNECTED</span>
+                      </span>
+                    </td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">3 scopes</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">12</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">PROD</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">1m ago</span></td>
+                    <td class="px-3 py-3 text-right whitespace-nowrap">
+                      <button type="button" aria-label="Configure Slack Grid" class="p-1 rounded-DEFAULT text-accent hover:bg-surface-elevated">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 2: Velum Labs -->
+                  <tr data-conn="velum" class="conn-row hover:bg-surface-elevated/60 cursor-pointer transition-colors duration-state-change">
+                    <td class="px-3.5 py-3">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-7 h-7 rounded-DEFAULT bg-primary-container border border-accent/40 flex items-center justify-center shrink-0">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M4 6L12 19L20 6H16.2L12 13L7.8 6H4Z" fill="#7084ff"></path>
+                            <circle cx="12" cy="5.5" r="2" fill="#ffffff"></circle>
+                          </svg>
+                        </span>
+                        <div class="min-w-0">
+                          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Velum Labs</p>
+                          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary truncate">inkling-2-mini</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">AI Provider</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text">
+                        <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">CONNECTED</span>
+                      </span>
+                    </td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">infer.strict</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">19</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">PROD</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">14s ago</span></td>
+                    <td class="px-3 py-3 text-right whitespace-nowrap">
+                      <button type="button" aria-label="Configure Velum Labs" class="p-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 3: Microsoft Teams -->
+                  <tr data-conn="teams" class="conn-row hover:bg-surface-elevated/60 cursor-pointer transition-colors duration-state-change">
+                    <td class="px-3.5 py-3">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-7 h-7 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center shrink-0">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="2" y="6" width="12" height="12" rx="2" fill="#5059C9"></rect>
+                            <path d="M5.5 9.5H10.5V11H8.8V15.5H7.2V11H5.5V9.5Z" fill="#ffffff"></path>
+                            <circle cx="17.5" cy="8.5" r="2.5" fill="#7B83EB"></circle>
+                            <path d="M15 12H20.5C21.3 12 22 12.7 22 13.5V17C22 18.7 20.7 20 19 20H15V12Z" fill="#7B83EB"></path>
+                          </svg>
+                        </span>
+                        <div class="min-w-0">
+                          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Microsoft Teams</p>
+                          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary truncate">conn_msteams_eu</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Communication</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text">
+                        <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">CONNECTED</span>
+                      </span>
+                    </td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">2 scopes</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">8</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">PROD</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">6m ago</span></td>
+                    <td class="px-3 py-3 text-right whitespace-nowrap">
+                      <button type="button" aria-label="Configure Microsoft Teams" class="p-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 4: Mistral AI -->
+                  <tr data-conn="mistral" class="conn-row hover:bg-surface-elevated/60 cursor-pointer transition-colors duration-state-change">
+                    <td class="px-3.5 py-3">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-7 h-7 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center shrink-0">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="3" y="4" width="4" height="4" fill="#F7D046"></rect>
+                            <rect x="17" y="4" width="4" height="4" fill="#F7D046"></rect>
+                            <rect x="3" y="8" width="8" height="4" fill="#F2A73B"></rect>
+                            <rect x="13" y="8" width="8" height="4" fill="#F2A73B"></rect>
+                            <rect x="3" y="12" width="18" height="4" fill="#EE792F"></rect>
+                            <rect x="3" y="16" width="4" height="4" fill="#EB5829"></rect>
+                            <rect x="10" y="16" width="4" height="4" fill="#EB5829"></rect>
+                            <rect x="17" y="16" width="4" height="4" fill="#EB5829"></rect>
+                          </svg>
+                        </span>
+                        <div class="min-w-0">
+                          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Mistral AI</p>
+                          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary truncate">eu-west-enterprise</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">AI Provider</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text">
+                        <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">CONNECTED</span>
+                      </span>
+                    </td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">eu.residency</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">11</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">PROD</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">3m ago</span></td>
+                    <td class="px-3 py-3 text-right whitespace-nowrap">
+                      <button type="button" aria-label="Configure Mistral AI" class="p-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 5: Firecrawl -->
+                  <tr data-conn="firecrawl" class="conn-row hover:bg-surface-elevated/60 cursor-pointer transition-colors duration-state-change">
+                    <td class="px-3.5 py-3">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-7 h-7 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center shrink-0">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 2C12 2 17.5 6.8 17.5 12.2C17.5 16.4 14.9 19.8 12 21C9.1 19.8 6.5 16.4 6.5 12.2C6.5 9.6 8.2 7.2 9.8 5.5C9.8 7.5 11.2 8.8 11.2 8.8C11.2 8.8 10.6 5.4 12 2Z" fill="#FF6B2C"></path>
+                            <path d="M12 11.5C13.6 12.9 14.2 14.8 13.7 16.8C13.3 18.2 12 19.2 12 19.2C12 19.2 10.7 18.2 10.3 16.8C9.8 14.8 10.4 12.9 12 11.5Z" fill="#FFD166"></path>
+                          </svg>
+                        </span>
+                        <div class="min-w-0">
+                          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Firecrawl</p>
+                          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary truncate">conn_firecrawl_v2</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Research</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text">
+                        <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">CONNECTED</span>
+                      </span>
+                    </td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">allowlist.only</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">6</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">PROD</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">9m ago</span></td>
+                    <td class="px-3 py-3 text-right whitespace-nowrap">
+                      <button type="button" aria-label="Configure Firecrawl" class="p-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 6: GitHub -->
+                  <tr data-conn="github" class="conn-row hover:bg-surface-elevated/60 cursor-pointer transition-colors duration-state-change">
+                    <td class="px-3.5 py-3">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-7 h-7 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center shrink-0">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+                            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"></path>
+                          </svg>
+                        </span>
+                        <div class="min-w-0">
+                          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">GitHub Enterprise</p>
+                          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary truncate">app_meridian_gh</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Dev Infra</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text">
+                        <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">CONNECTED</span>
+                      </span>
+                    </td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">repo:read, pr:write</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">9</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">STAGING</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">21m ago</span></td>
+                    <td class="px-3 py-3 text-right whitespace-nowrap">
+                      <button type="button" aria-label="Configure GitHub" class="p-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 7: SSH Bastion (Disconnected) -->
+                  <tr data-conn="ssh" class="conn-row hover:bg-surface-elevated/60 cursor-pointer transition-colors duration-state-change">
+                    <td class="px-3.5 py-3">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-7 h-7 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center shrink-0">
+                          <i data-lucide="terminal" class="w-4 h-4 text-text-secondary" aria-hidden="true"></i>
+                        </span>
+                        <div class="min-w-0">
+                          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">SSH Bastion</p>
+                          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary truncate">bastion-eu-02</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Dev Infra</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-deny-surface border border-deny-border px-2 py-0.5 text-deny-text">
+                        <span class="w-1.5 h-1.5 rounded-full bg-deny"></span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">DISCONNECTED</span>
+                      </span>
+                    </td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">cert.expired</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">3</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">PROD</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">4h ago</span></td>
+                    <td class="px-3 py-3 text-right whitespace-nowrap">
+                      <button type="button" aria-label="Configure SSH Bastion" class="p-1 rounded-DEFAULT text-text-secondary hover:text-on-surface">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right: Detailed Connection Configuration Panel -->
+          <aside aria-label="Connection configuration panel" class="xl:col-span-5 bg-surface border border-border-subtle rounded-md p-4 flex flex-col gap-4 min-w-0">
+            <div class="flex items-start justify-between gap-3 border-b border-border-subtle pb-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-9 h-9 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center shrink-0">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z" fill="#E01E5A"></path>
+                    <path d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z" fill="#36C5F0"></path>
+                    <path d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z" fill="#2EB67D"></path>
+                    <path d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z" fill="#ECB22E"></path>
+                  </svg>
+                </span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <h3 id="cfg-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface truncate">Slack Grid</h3>
+                    <span class="inline-flex items-center gap-1 rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text shrink-0">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">HEALTHY</span>
+                    </span>
+                  </div>
+                  <p id="cfg-id" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary truncate">conn_slack_prod · OAuth 2.0 App Token</p>
+                </div>
+              </div>
+              <button id="btn-test-conn" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border hover:border-accent px-3 py-1.5 text-on-surface transition-colors duration-state-change shrink-0">
+                <i data-lucide="activity" class="w-3.5 h-3.5 text-accent" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Test Connection</span>
+              </button>
+            </div>
+
+            <!-- Configuration Fields -->
+            <div class="grid grid-cols-1 sm:grid-cols-[1.5fr_1fr] gap-3">
+              <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-3">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wide whitespace-nowrap">Authentication Method</span>
+                <p id="cfg-auth" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface mt-1">OAuth 2.0 + Signing Secret</p>
+              </div>
+              <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-3">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wide whitespace-nowrap">Environment</span>
+                <p id="cfg-env" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface mt-1">PROD (org_meridian)</p>
+              </div>
+            </div>
+
+            <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Endpoint Configuration</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-allow-text">TLS 1.3</span>
+              </div>
+              <p id="cfg-endpoint" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface mt-1 truncate">https://slack.com/api/v2/meridian-grid</p>
+            </div>
+
+            <!-- Credential Management (Masked, Never Exposed) -->
+            <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-3 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Credential Vault Reference</span>
+                <p id="cfg-cred" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface mt-1 truncate">xoxb-••••••••••••••8f3a (Rotated 14d ago)</p>
+              </div>
+              <button type="button" class="inline-flex items-center gap-1 rounded-full bg-surface border border-border px-2.5 py-1 text-on-surface hover:border-accent shrink-0">
+                <i data-lucide="rotate-cw" class="w-3 h-3 text-text-secondary" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Rotate</span>
+              </button>
+            </div>
+
+            <!-- Authorized Tools & Permission Scopes -->
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Authorized Tools &amp; Scopes</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-surface-elevated border border-border-subtle px-2 py-1 rounded-sm text-on-surface">slack.message.post</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-surface-elevated border border-border-subtle px-2 py-1 rounded-sm text-on-surface">slack.approval.dispatch</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-review-surface border border-review-border px-2 py-1 rounded-sm text-review-text">slack.channel.inviteExternal (REVIEW)</span>
+              </div>
+            </div>
+
+            <!-- Associated Policies -->
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Associated Policies</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-primary-container border border-accent/30 px-2 py-1 rounded-sm text-on-primary-container">pol_ext_comms_v4</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-primary-container border border-accent/30 px-2 py-1 rounded-sm text-on-primary-container">pol_pii_redaction_strict</span>
+              </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="rounded-DEFAULT bg-background border border-border-subtle p-3 flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Recent Activity</span>
+              <div class="flex items-center justify-between text-body-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">slack.approval.dispatch → #secops-approvals</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-allow-text">200 OK · 1m ago</span>
+              </div>
+              <div class="flex items-center justify-between text-body-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">slack.channel.inviteExternal (blocked by policy)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-review-text">REVIEW · 18m ago</span>
+              </div>
+            </div>
+
+            <!-- Test Result Toast (Hidden until triggered) + Disconnect -->
+            <div id="conn-test-result" class="hidden rounded-DEFAULT bg-allow-surface border border-allow-border px-3 py-2 flex items-center justify-between gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-allow-text">Handshake verified (TLS 1.3 · 42ms · Scopes valid)</span>
+            </div>
+
+            <div class="pt-2 border-t border-border-subtle flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Governance enforcement active</span>
+              <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-deny-surface border border-deny-border px-3 py-1.5 text-deny-text hover:bg-deny hover:text-on-deny transition-colors duration-state-change">
+                <i data-lucide="unplug" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Disconnect</span>
+              </button>
+            </div>
+          </aside>
+        </section>
+
+        <!-- TAB 2: INTEGRATION CATALOG (5 CATEGORIES) -->
+        <section id="panel-catalog" class="tab-panel hidden flex flex-col gap-5">
+
+          <!-- Category 1: Communication (Prioritizing Slack & MS Teams; WhatsApp secondary/planned) -->
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Communication</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Approval routing &amp; incident notifications</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <!-- Slack (Prioritized) -->
+              <div class="bg-surface border border-accent/40 rounded-md p-4 flex flex-col justify-between gap-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center shrink-0">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z" fill="#E01E5A"></path>
+                        <path d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z" fill="#36C5F0"></path>
+                        <path d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z" fill="#2EB67D"></path>
+                        <path d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z" fill="#ECB22E"></path>
+                      </svg>
+                    </span>
+                    <div>
+                      <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Slack</p>
+                      <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">Enterprise Grid</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">CONFIGURED</span></span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Interactive approval cards, incident paging, and scoped channel dispatch.</p>
+                <button type="button" class="self-start rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent">Manage Configuration</button>
+              </div>
+
+              <!-- Microsoft Teams (Prioritized) -->
+              <div class="bg-surface border border-accent/40 rounded-md p-4 flex flex-col justify-between gap-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center shrink-0">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="2" y="6" width="12" height="12" rx="2" fill="#5059C9"></rect>
+                        <path d="M5.5 9.5H10.5V11H8.8V15.5H7.2V11H5.5V9.5Z" fill="#ffffff"></path>
+                        <circle cx="17.5" cy="8.5" r="2.5" fill="#7B83EB"></circle>
+                        <path d="M15 12H20.5C21.3 12 22 12.7 22 13.5V17C22 18.7 20.7 20 19 20H15V12Z" fill="#7B83EB"></path>
+                      </svg>
+                    </span>
+                    <div>
+                      <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Microsoft Teams</p>
+                      <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">Adaptive Cards v1.5</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">CONFIGURED</span></span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Entra ID-bound human authorization cards and compliance audit threads.</p>
+                <button type="button" class="self-start rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent">Manage Configuration</button>
+              </div>
+
+              <!-- WhatsApp (Secondary / Planned) -->
+              <div class="bg-surface border border-border-subtle rounded-md p-4 flex flex-col justify-between gap-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle flex items-center justify-center shrink-0">
+                      <i data-lucide="message-circle" class="w-4 h-4 text-text-secondary" aria-hidden="true"></i>
+                    </span>
+                    <div>
+                      <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">WhatsApp Business</p>
+                      <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">Secondary channel</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-text-secondary"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">PLANNED</span></span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Out-of-band executive escalation alerts. Not yet operational in this workspace.</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Planned — Q1 Governance Release</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 2: AI Providers (Prioritizing Velum Labs & Mistral AI) -->
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">AI Providers</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Governed model endpoints &amp; local inference</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+              <!-- Velum Labs — Inkling 2 Mini (Prioritized) -->
+              <div class="bg-surface border border-accent/40 rounded-md p-4 flex flex-col justify-between gap-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-DEFAULT bg-primary-container border border-accent/40 flex items-center justify-center shrink-0">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6L12 19L20 6H16.2L12 13L7.8 6H4Z" fill="#7084ff"></path><circle cx="12" cy="5.5" r="2" fill="#ffffff"></circle></svg>
+                    </span>
+                    <div>
+                      <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Velum Labs</p>
+                      <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">Inkling 2 Mini</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">CONFIGURED</span></span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Low-latency deterministic tool-calling model for contract execution.</p>
+                <button type="button" class="self-start rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent">Configure</button>
+              </div>
+
+              <!-- Mistral AI (Prioritized) -->
+              <div class="bg-surface border border-accent/40 rounded-md p-4 flex flex-col justify-between gap-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center shrink-0">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="4" height="4" fill="#F7D046"></rect><rect x="17" y="4" width="4" height="4" fill="#F7D046"></rect><rect x="3" y="8" width="8" height="4" fill="#F2A73B"></rect><rect x="13" y="8" width="8" height="4" fill="#F2A73B"></rect><rect x="3" y="12" width="18" height="4" fill="#EE792F"></rect><rect x="3" y="16" width="4" height="4" fill="#EB5829"></rect><rect x="10" y="16" width="4" height="4" fill="#EB5829"></rect><rect x="17" y="16" width="4" height="4" fill="#EB5829"></rect></svg>
+                    </span>
+                    <div>
+                      <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Mistral AI</p>
+                      <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">EU-West Enterprise</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">CONFIGURED</span></span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">EU-sovereign reasoning &amp; structured JSON schema enforcement.</p>
+                <button type="button" class="self-start rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent">Configure</button>
+              </div>
+
+              <!-- OpenAI-compatible -->
+              <div class="bg-surface border border-border-subtle rounded-md p-4 flex flex-col justify-between gap-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center shrink-0">
+                      <i data-lucide="cpu" class="w-4 h-4 text-text-secondary" aria-hidden="true"></i>
+                    </span>
+                    <div>
+                      <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">OpenAI-Compatible</p>
+                      <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">/v1/chat/completions</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center rounded-full bg-primary-container border border-accent/30 px-2 py-0.5 text-on-primary-container"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">AVAILABLE</span></span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Connect any OpenAI-spec gateway with SOVIAK token &amp; spend caps.</p>
+                <button type="button" class="self-start rounded-full bg-primary text-on-primary px-3 py-1 text-label-sm hover:bg-accent hover:text-on-accent">Connect</button>
+              </div>
+
+              <!-- Local models (Ollama / vLLM) -->
+              <div class="bg-surface border border-border-subtle rounded-md p-4 flex flex-col justify-between gap-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center shrink-0">
+                      <i data-lucide="hard-drive" class="w-4 h-4 text-accent" aria-hidden="true"></i>
+                    </span>
+                    <div>
+                      <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Local (Ollama / vLLM)</p>
+                      <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">On-Prem VPC</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">CONFIGURED</span></span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Air-gapped Llama &amp; Qwen weights hosted inside Meridian VPC.</p>
+                <button type="button" class="self-start rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent">Configure</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 3 & 4 & 5: Research, Developer Infra, Enterprise Systems -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Research & Knowledge: Firecrawl -->
+            <div class="bg-surface border border-accent/40 rounded-md p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Research &amp; Knowledge</span>
+                <span class="inline-flex items-center rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">CONFIGURED</span></span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center shrink-0">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C12 2 17.5 6.8 17.5 12.2C17.5 16.4 14.9 19.8 12 21C9.1 19.8 6.5 16.4 6.5 12.2C6.5 9.6 8.2 7.2 9.8 5.5C9.8 7.5 11.2 8.8 11.2 8.8C11.2 8.8 10.6 5.4 12 2Z" fill="#FF6B2C"></path><path d="M12 11.5C13.6 12.9 14.2 14.8 13.7 16.8C13.3 18.2 12 19.2 12 19.2C12 19.2 10.7 18.2 10.3 16.8C9.8 14.8 10.4 12.9 12 11.5Z" fill="#FFD166"></path></svg>
+                </span>
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Firecrawl</p>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">Domain-allowlisted ingestion</p>
+                </div>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Structured web extraction restricted to approved compliance &amp; vendor registries.</p>
+            </div>
+
+            <!-- Developer Infrastructure -->
+            <div class="bg-surface border border-border-subtle rounded-md p-4 flex flex-col gap-3">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Developer Infrastructure</span>
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">GitHub Enterprise</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-allow-text">CONFIGURED</span>
+                </div>
+                <div class="flex items-center justify-between text-body-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Docker Registry</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container">AVAILABLE</span>
+                </div>
+                <div class="flex items-center justify-between text-body-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">SSH Bastion</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-deny-text">DISCONNECTED</span>
+                </div>
+                <div class="flex items-center justify-between text-body-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">MCP Servers &amp; REST APIs</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-allow-text">CONFIGURED</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Enterprise Systems -->
+            <div class="bg-surface border border-border-subtle rounded-md p-4 flex flex-col gap-3">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Enterprise Systems</span>
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Databases (Postgres / Snowflake)</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-allow-text">CONFIGURED</span>
+                </div>
+                <div class="flex items-center justify-between text-body-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">CRM Platforms</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">PLANNED</span>
+                </div>
+                <div class="flex items-center justify-between text-body-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Custom Enterprise Apps</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container">AVAILABLE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: AI PROVIDER MANAGEMENT -->
+        <section id="panel-providers" class="tab-panel hidden flex flex-col gap-4">
+          <!-- Routing Mode Selector + No Silent Fallback Guardrail -->
+          <div class="bg-surface border border-border-subtle rounded-md p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Global Inference Routing Mode</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Silent fallback to unauthorized providers is strictly disabled by Policy Engine.</p>
+            </div>
+            <div role="group" aria-label="AI Routing Mode" class="inline-flex flex-wrap items-center rounded-full bg-background border border-border-subtle p-1 gap-1">
+              <button type="button" class="routing-btn rounded-full px-3 py-1 text-text-secondary hover:text-on-surface"><span data-design-text-token="label-sm" class="font-label text-label-sm">Local Only</span></button>
+              <button type="button" class="routing-btn rounded-full px-3 py-1 text-text-secondary hover:text-on-surface"><span data-design-text-token="label-sm" class="font-label text-label-sm">Cloud Allowed</span></button>
+              <button type="button" class="routing-btn rounded-full px-3 py-1 text-text-secondary hover:text-on-surface"><span data-design-text-token="label-sm" class="font-label text-label-sm">Specific Provider</span></button>
+              <button type="button" class="routing-btn rounded-full bg-primary text-on-primary px-3 py-1"><span data-design-text-token="label-sm" class="font-label text-label-sm">Hybrid</span></button>
+              <button type="button" class="routing-btn rounded-full px-3 py-1 text-text-secondary hover:text-on-surface"><span data-design-text-token="label-sm" class="font-label text-label-sm">Deterministic Only</span></button>
+            </div>
+          </div>
+
+          <!-- Provider Telemetry & Governance Table -->
+          <div class="bg-surface border border-border-subtle rounded-md overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border-subtle bg-surface-elevated/50 whitespace-nowrap">
+                    <th class="px-4 py-2.5"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Provider &amp; Model</span></th>
+                    <th class="px-3 py-2.5"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Status</span></th>
+                    <th class="px-3 py-2.5"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Deployment</span></th>
+                    <th class="px-3 py-2.5"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Residency</span></th>
+                    <th class="px-3 py-2.5"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Token Usage</span></th>
+                    <th class="px-3 py-2.5"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Spend Limit</span></th>
+                    <th class="px-3 py-2.5"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">P95 Latency</span></th>
+                    <th class="px-4 py-2.5"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Authorized Fallback</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border-subtle">
+                  <tr>
+                    <td class="px-4 py-3"><p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Velum Labs — Inkling 2 Mini</p><p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">velum/inkling-2-mini</p></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">ACTIVE</span></span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">Cloud VPC</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">US-East</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">14.2M tok</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">$1,420 / $2,500</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-allow-text tabular-nums">118ms</span></td>
+                    <td class="px-4 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container">Mistral Large 2 (Explicit)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3"><p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Mistral AI — Mistral Large 2</p><p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">mistral-large-2411</p></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">ACTIVE</span></span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">Cloud Enterprise</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">EU-Central</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">8.6M tok</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">$980 / $3,000</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">245ms</span></td>
+                    <td class="px-4 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">None (Fail-Closed)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3"><p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Local vLLM — Llama 3.3 70B</p><p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">vllm://meridian-gpu-04</p></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 text-allow-text"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">ACTIVE</span></span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">Local On-Prem</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">Air-Gapped</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">22.1M tok</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">Internal Cap</span></td>
+                    <td class="px-3 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-allow-text tabular-nums">94ms</span></td>
+                    <td class="px-4 py-3 whitespace-nowrap"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">None (Local Only)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: MCP INFRASTRUCTURE -->
+        <section id="panel-mcp" class="tab-panel hidden flex flex-col gap-4">
+          <div class="rounded-md bg-primary-container/50 border border-accent/40 px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">All discovered MCP server tools remain strictly subject to SOVIAK Policy Engine evaluation and signed execution contracts.</p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container shrink-0">3 SERVERS · 14 TOOLS</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- MCP Server 1 -->
+            <div class="bg-surface border border-border-subtle rounded-md p-4 flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2 border-b border-border-subtle pb-3">
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">mcp-sap-erp-01</p>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">wss://mcp.internal.meridian/sap-s4hana</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 text-allow-text">
+                  <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">HEALTHY · 38ms</span>
+                </span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">sap.vendor.getProfile</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Read master vendor record · Contract v2.3.0</p>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-allow-text bg-allow-surface border border-allow-border px-2 py-0.5 rounded-full">ALLOW</span>
+                </div>
+                <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">sap.vendor.upsertBankRouting</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Modify IBAN settlement routing · Contract v2.3.0</p>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-review-text bg-review-surface border border-review-border px-2 py-0.5 rounded-full">APPROVAL</span>
+                </div>
+                <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">sap.ledger.purgeAudit</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Delete immutable ledger entries · Blocked globally</p>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-deny-text bg-deny-surface border border-deny-border px-2 py-0.5 rounded-full">BLOCKED</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- MCP Server 2 -->
+            <div class="bg-surface border border-border-subtle rounded-md p-4 flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2 border-b border-border-subtle pb-3">
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">mcp-github-enterprise</p>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">stdio://soviak-runner/gh-mcp-v1.8</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 text-allow-text">
+                  <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">HEALTHY · 19ms</span>
+                </span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">gh.pr.getDiff</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Inspect pull request diff · Contract v1.4.2</p>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-allow-text bg-allow-surface border border-allow-border px-2 py-0.5 rounded-full">ALLOW</span>
+                </div>
+                <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">gh.release.publishTag</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Create signed production tag · Contract v1.4.2</p>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-review-text bg-review-surface border border-review-border px-2 py-0.5 rounded-full">APPROVAL</span>
+                </div>
+                <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">gh.branch.forcePushMain</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Overwrite protected branch history · Blocked globally</p>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-deny-text bg-deny-surface border border-deny-border px-2 py-0.5 rounded-full">BLOCKED</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EDGE & OPERATIONAL STATES (Toggled via State Switcher) -->
+        <section id="panel-state-preview" class="hidden bg-surface border border-border-subtle rounded-md p-8 flex flex-col items-center justify-center text-center gap-3 min-h-[340px]">
+          <div id="state-icon-wrap" class="w-11 h-11 rounded-full bg-surface-elevated border border-border flex items-center justify-center">
+            <i data-lucide="loader-2" class="w-5 h-5 text-accent"></i>
+          </div>
+          <h2 id="state-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Verifying connection...</h2>
+          <p id="state-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary max-w-md">Running TLS handshake and validating scoped OAuth credentials against Policy Engine.</p>
+          <div id="state-actions" class="flex items-center gap-2 mt-2">
+            <button type="button" onclick="setConnState(&#39;live&#39;)" class="rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md hover:bg-accent hover:text-on-accent">Return to Live View</button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('sidebar-open-btn');
+      const closeBtn = document.getElementById('sidebar-close-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      // Tabs
+      const tabs = document.querySelectorAll('.conn-tab');
+      const panels = document.querySelectorAll('.tab-panel');
+      const statePreview = document.getElementById('panel-state-preview');
+      let currentTab = 'connected';
+
+      function switchTab(tabKey) {
+        currentTab = tabKey;
+        statePreview.classList.add('hidden');
+        tabs.forEach((t) => {
+          const active = t.dataset.tab === tabKey;
+          t.setAttribute('aria-selected', String(active));
+          t.className = active
+            ? 'conn-tab inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-elevated border border-border text-on-surface transition-colors duration-state-change whitespace-nowrap'
+            : 'conn-tab inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-transparent text-text-secondary hover:text-on-surface transition-colors duration-state-change whitespace-nowrap';
+        });
+        panels.forEach((p) => {
+          p.classList.toggle('hidden', p.id !== 'panel-' + tabKey);
+        });
+      }
+
+      tabs.forEach((t) => t.addEventListener('click', () => {
+        setConnState('live');
+        switchTab(t.dataset.tab);
+      }));
+
+      document.getElementById('btn-browse-integrations').addEventListener('click', () => {
+        setConnState('live');
+        switchTab('catalog');
+      });
+      document.getElementById('btn-configure-mcp').addEventListener('click', () => {
+        setConnState('live');
+        switchTab('mcp');
+      });
+      document.getElementById('btn-add-connection').addEventListener('click', () => {
+        setConnState('setup');
+      });
+
+      // Connection test button
+      document.getElementById('btn-test-conn').addEventListener('click', () => {
+        document.getElementById('conn-test-result').classList.remove('hidden');
+      });
+
+      // Row selection updates config panel
+      const connData = {
+        slack: { name: 'Slack Grid', id: 'conn_slack_prod · OAuth 2.0 App Token', auth: 'OAuth 2.0 + Signing Secret', env: 'PROD (org_meridian)', endpoint: 'https://slack.com/api/v2/meridian-grid', cred: 'xoxb-••••••••••••••8f3a (Rotated 14d ago)' },
+        velum: { name: 'Velum Labs', id: 'conn_velum_prod · Inkling 2 Mini', auth: 'mTLS + Scoped API Key', env: 'PROD (US-East VPC)', endpoint: 'https://api.velum.ai/v2/inkling-2-mini', cred: 'vl_live_••••••••••••9c12 (Rotated 7d ago)' },
+        teams: { name: 'Microsoft Teams', id: 'conn_msteams_eu · Adaptive Cards', auth: 'Entra ID Service Principal', env: 'PROD (EU-Central)', endpoint: 'https://graph.microsoft.com/v1.0/teams', cred: 'entra_sp_•••••••••••4e10 (Rotated 21d ago)' },
+        mistral: { name: 'Mistral AI', id: 'conn_mistral_eu · Mistral Large 2', auth: 'Scoped Enterprise Key', env: 'PROD (EU-West)', endpoint: 'https://api.mistral.ai/v1/chat/completions', cred: 'mst_ent_••••••••••••7a22 (Rotated 9d ago)' },
+        firecrawl: { name: 'Firecrawl', id: 'conn_firecrawl_v2 · Research Ingestion', auth: 'Bearer Token + Allowlist', env: 'PROD (org_meridian)', endpoint: 'https://api.firecrawl.dev/v1/scrape', cred: 'fc_prod_••••••••••••3b81 (Rotated 30d ago)' },
+        github: { name: 'GitHub Enterprise', id: 'app_meridian_gh · App Installation', auth: 'GitHub App JWT (RS256)', env: 'STAGING (org_meridian)', endpoint: 'https://github.internal.meridian/api/v3', cred: 'ghs_••••••••••••••1d09 (Auto-rotated)' },
+        ssh: { name: 'SSH Bastion', id: 'bastion-eu-02 · Short-Lived Certs', auth: 'ED25519 Ephemeral CA', env: 'PROD (EU-Bastion)', endpoint: 'ssh://bastion-eu-02.internal.meridian:22', cred: 'cert_expired_4h_ago (Renewal required)' }
+      };
+
+      document.querySelectorAll('.conn-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          document.querySelectorAll('.conn-row').forEach((r) => r.classList.remove('bg-surface-elevated/60'));
+          row.classList.add('bg-surface-elevated/60');
+          const d = connData[row.dataset.conn];
+          if (!d) return;
+          document.getElementById('cfg-name').textContent = d.name;
+          document.getElementById('cfg-id').textContent = d.id;
+          document.getElementById('cfg-auth').textContent = d.auth;
+          document.getElementById('cfg-env').textContent = d.env;
+          document.getElementById('cfg-endpoint').textContent = d.endpoint;
+          document.getElementById('cfg-cred').textContent = d.cred;
+          document.getElementById('conn-test-result').classList.add('hidden');
+        });
+      });
+
+      // State Preview Switcher
+      const stateMeta = {
+        setup: { title: 'New Connection Setup', desc: 'Select an integration from the catalog, bind an environment (PROD, STAGING, SANDBOX), and attach a Policy Engine scope before storing credentials.' },
+        loading: { title: 'Loading infrastructure connections...', desc: 'Fetching connection health, MCP tool manifests, and provider token telemetry.' },
+        auth_fail: { title: 'Authentication Failure (401 Unauthorized)', desc: 'Credential validation failed for ssh://bastion-eu-02. Ephemeral SSH certificate expired 4h ago. Rotate credentials in the vault.' },
+        disconnected: { title: 'Connection Disconnected', desc: 'This integration has been manually disconnected. Associated skills will fail closed until re-authenticated.' },
+        empty: { title: 'No Connections Configured', desc: 'This environment has no active external integrations. Add a connection or browse the catalog to get started.' },
+        perm_error: { title: 'Permission Denied (403 Forbidden)', desc: 'Your role lacks connections:write authorization for PROD. Request elevated SecOps access or switch to SANDBOX.' }
+      };
+
+      window.setConnState = function (stateKey) {
+        document.querySelectorAll('.state-btn').forEach((b) => {
+          const active = b.dataset.state === stateKey;
+          b.className = active
+            ? 'state-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-on-surface whitespace-nowrap'
+            : 'state-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap';
+        });
+
+        if (stateKey === 'live') {
+          statePreview.classList.add('hidden');
+          switchTab(currentTab);
+          return;
+        }
+        panels.forEach((p) => p.classList.add('hidden'));
+        statePreview.classList.remove('hidden');
+        const m = stateMeta[stateKey];
+        document.getElementById('state-title').textContent = m.title;
+        document.getElementById('state-desc').textContent = m.desc;
+      };
+
+      document.querySelectorAll('.state-btn').forEach((b) => {
+        b.addEventListener('click', () => window.setConnState(b.dataset.state));
+      });
+    })();
+  </script>
+
+
+</body></html>

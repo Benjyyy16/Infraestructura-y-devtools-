@@ -1,0 +1,725 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Skill Detail &amp; Homologation</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Main Workspace Area (Odoo-Inspired Horizontal Application Shell) -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="../launcher/AdminLauncher.html" title="Open Application Launcher" aria-label="Open Application Launcher" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
+            <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+          <a href="../launcher/AdminLauncher.html" class="flex items-center gap-2 shrink-0">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA5MiIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJzb3ZpYWsgaWNvbiI+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC41IDM0LjVWMjQuNWMwLTExIDguOC0xOS41IDE5LjUtMTkuNXMxOS41IDguNSAxOS41IDE5LjV2MTBINjJjNS44IDAgMTAuNSA0LjcgMTAuNSAxMC41djI1YzAgNi42LTUuNCAxMi0xMiAxMmgtNDFjLTYuNiAwLTEyLTUuNC0xMi0xMlY0NWMwLTUuOCA0LjctMTAuNSAxMC41LTEwLjVoMi41Wm05LjUtMTB2MTBoMjB2LTEwYzAtNS41LTQuNS0xMC0xMC0xMHMtMTAgNC41LTEwIDEwWk00MCA0MmMtNC44IDAtOC4yIDEuOC05LjIgNi44TDI5LjUgNTNoMjFsLTEuMy00LjJjLTEtNS00LjQtNi44LTkuMi02LjhaTTIxIDU1aDM4djIuOEgyMVY1NVptNi4yIDUuMmMtMi4yIDAtNCAxLjgtNCA0djEuNWMwIDMuMiAyLjYgNS44IDUuOCA1LjhoMi42YzIuNiAwIDQuOC0xLjcgNS41LTQuMWg1LjhjLjcgMi40IDIuOSA0LjEgNS41IDQuMUg1MWMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=" alt="soviak" class="w-5 h-5 shrink-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">Skills</span>
+          </a>
+          <span class="hidden md:inline-block h-4 w-px bg-border-subtle shrink-0" aria-hidden="true"></span>
+          <nav aria-label="Application contextual navigation" class="hidden md:flex items-center gap-1 overflow-x-auto">
+            <a href="../skills-library/SkillsLibrary.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Library</span></a>
+            <a href="../skill-studio/SkillStudio.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Studio</span></a>
+            <a href="../skill-detail/SkillDetail.html" class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Homologation</span></a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="hidden xl:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface">
+            <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Search...</span>
+            <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
+          </button>
+          <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Meridian Financial</span>
+          </button>
+          <div role="group" aria-label="Environment selector" class="hidden sm:inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5 shrink-0">
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-on-surface">
+              <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">PROD</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">SANDBOX</span>
+            </button>
+          </div>
+          <a href="../approvals/Approvals.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
+          </a>
+          <a href="../settings/Settings.html" title="Elena Vance — Principal AI SecOps" class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0"><span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">EV</span></a>
+        </div>
+      </header>
+
+      <!-- Main Detail & Homologation Content -->
+      <main class="flex-1 px-4 py-5 lg:px-6 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Header -->
+        <section aria-label="Skill header" class="flex flex-col gap-3">
+          <!-- Breadcrumb -->
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-label-md text-text-secondary">
+            <a href="../skills-library/SkillsLibrary.html" class="hover:text-on-surface transition-colors">Skills Library</a>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span class="text-on-surface">Supplier Validation</span>
+          </nav>
+
+          <div class="flex flex-col xl:flex-row xl:items-start justify-between gap-4">
+            <div class="flex flex-col gap-2 min-w-0">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">procurement.vendor.supplier_validation</h1>
+                <span class="inline-flex items-center gap-1 rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 font-mono text-mono-sm text-allow-text shrink-0">Canonical · Official Standard</span>
+                <span class="inline-flex items-center rounded-full bg-primary-container border border-accent/30 px-2.5 py-0.5 font-mono text-mono-sm text-on-primary-container shrink-0">v2.3.0</span>
+                <button id="btn-copy-hash-header" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-border px-2.5 py-0.5 font-mono text-mono-sm text-text-secondary hover:text-on-surface transition-colors shrink-0">
+                  <span>sha256:7d8e…41a2</span>
+                  <i data-lucide="copy" class="w-3 h-3" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+                Validate vendor tax IDs, OFAC sanctions screening, and IBAN/SWIFT bank routing before ERP onboarding.
+              </p>
+            </div>
+
+            <!-- Header Actions -->
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <select aria-label="Select contract version" class="rounded-full bg-surface border border-border-subtle px-3 py-1.5 font-mono text-mono-sm text-on-surface focus:border-accent focus:ring-1 focus:ring-accent">
+                <option value="v2.3.0">v2.3.0 (Canonical)</option>
+                <option value="v2.4.0-rc1">v2.4.0-rc1 (Proposed)</option>
+                <option value="v2.2.1">v2.2.1 (Archived)</option>
+              </select>
+              <a href="../skill-studio/SkillStudio.html" class="rounded-full bg-surface-elevated border border-border px-3.5 py-1.5 text-label-md text-on-surface hover:bg-surface-hover transition-colors whitespace-nowrap">Edit Skill</a>
+              <button id="btn-test-skill" type="button" class="rounded-full bg-surface-elevated border border-border px-3.5 py-1.5 text-label-md text-on-surface hover:border-accent transition-colors whitespace-nowrap">Test Skill</button>
+              <button id="btn-header-homologate" type="button" class="rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md border border-accent/40 hover:bg-accent hover:text-on-accent transition-colors whitespace-nowrap">Homologate</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Main Navigation Tabs + State Preview -->
+        <div class="border-b border-border-subtle flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div role="tablist" aria-label="Skill detail sections" class="flex items-center gap-5 overflow-x-auto">
+            <button type="button" role="tab" aria-selected="false" data-tab="overview" class="detail-tab pb-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Overview</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="contract" class="detail-tab pb-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Executable Contract</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="dependencies" class="detail-tab pb-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Dependencies</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="versions" class="detail-tab pb-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Version History</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="executions" class="detail-tab pb-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Execution History</button>
+            <button type="button" role="tab" aria-selected="true" data-tab="homologation" class="detail-tab pb-2.5 border-b-2 border-accent font-label text-label-md text-on-surface whitespace-nowrap inline-flex items-center gap-1.5">
+              <span>Homologation</span>
+              <span class="rounded-full bg-review-surface border border-review-border px-1.5 py-0.5 font-mono text-label-sm text-review-text">1 diff</span>
+            </button>
+          </div>
+
+          <!-- UI State Preview Switcher -->
+          <div role="group" aria-label="Preview state" class="inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5 self-start lg:self-auto mb-2 lg:mb-1 shrink-0">
+            <button type="button" data-view-state="live" class="state-btn rounded-full bg-surface-elevated border border-border px-2.5 py-0.5 font-mono text-mono-sm text-on-surface">Live</button>
+            <button type="button" data-view-state="loading" class="state-btn rounded-full px-2.5 py-0.5 font-mono text-mono-sm text-text-secondary">Loading</button>
+            <button type="button" data-view-state="empty" class="state-btn rounded-full px-2.5 py-0.5 font-mono text-mono-sm text-text-secondary">Empty</button>
+            <button type="button" data-view-state="error" class="state-btn rounded-full px-2.5 py-0.5 font-mono text-mono-sm text-text-secondary">Error</button>
+          </div>
+        </div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <section id="panel-overview" class="detail-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 rounded-lg bg-surface border border-border-subtle p-5 flex flex-col gap-4">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Skill Purpose &amp; Governance Metadata</h2>
+            <p class="font-body text-body-md text-text-secondary">
+              Standardized procurement verification contract executed prior to creating or updating vendor master records in SAP S/4HANA. Enforces mandatory OFAC screening, tax ID checksum validation, and dual-control approval for high-value bank routing changes.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-border-subtle">
+              <div>
+                <span class="font-label text-label-sm text-text-secondary uppercase">Responsible Department</span>
+                <p class="font-body text-body-md text-on-surface mt-1">Procurement &amp; Enterprise Risk</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-text-secondary uppercase">Official Canonical Reference</span>
+                <p class="font-mono text-mono-sm text-accent mt-1">canonical://meridian/procurement.vendor.supplier_validation</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-text-secondary uppercase">Connected Enterprise Systems</span>
+                <div class="flex flex-wrap gap-1.5 mt-1.5">
+                  <span class="rounded-sm bg-surface-elevated border border-border-subtle px-2 py-0.5 font-label text-label-sm text-on-surface">SAP S/4HANA</span>
+                  <span class="rounded-sm bg-surface-elevated border border-border-subtle px-2 py-0.5 font-label text-label-sm text-on-surface">Slack Grid</span>
+                  <span class="rounded-sm bg-surface-elevated border border-border-subtle px-2 py-0.5 font-label text-label-sm text-on-surface">MS Teams</span>
+                  <span class="rounded-sm bg-surface-elevated border border-border-subtle px-2 py-0.5 font-label text-label-sm text-on-surface">OFAC API</span>
+                </div>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-text-secondary uppercase">Reusable Modules</span>
+                <div class="flex flex-wrap gap-1.5 mt-1.5">
+                  <span class="rounded-sm bg-background border border-border-subtle px-2 py-0.5 font-mono text-mono-sm text-text-secondary">mod.auth.verify</span>
+                  <span class="rounded-sm bg-background border border-border-subtle px-2 py-0.5 font-mono text-mono-sm text-text-secondary">mod.pii.mask</span>
+                  <span class="rounded-sm bg-background border border-border-subtle px-2 py-0.5 font-mono text-mono-sm text-text-secondary">mod.audit.sign</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-4 rounded-lg bg-surface border border-border-subtle p-5 flex flex-col gap-3">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Publication Status</h2>
+            <div class="rounded-md bg-allow-surface border border-allow-border p-3 flex items-center justify-between">
+              <span class="font-label text-label-md text-allow-text">Official Standard (PROD)</span>
+              <span class="font-mono text-mono-sm text-allow-text">v2.3.0</span>
+            </div>
+            <p class="font-body text-body-sm text-text-secondary">Reused across 14 procurement workflows with 0 unmitigated policy conflicts.</p>
+          </div>
+        </section>
+
+        <!-- TAB 2: EXECUTABLE CONTRACT -->
+        <section id="panel-contract" class="detail-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 flex flex-col gap-4">
+            <div class="rounded-lg bg-surface border border-border-subtle p-4 flex flex-col gap-3">
+              <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Tool Governance Matrix</h2>
+              <div class="flex flex-col gap-2">
+                <div>
+                  <span class="font-label text-label-sm text-allow-text">Allowed tools</span>
+                  <div class="flex flex-wrap gap-1.5 mt-1">
+                    <span class="font-mono text-mono-sm bg-allow-surface border border-allow-border text-allow-text rounded-sm px-2 py-0.5">ofac.sanctions.screen</span>
+                    <span class="font-mono text-mono-sm bg-allow-surface border border-allow-border text-allow-text rounded-sm px-2 py-0.5">sap.vendor.read</span>
+                  </div>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-review-text">Approval-required tools</span>
+                  <div class="flex flex-wrap gap-1.5 mt-1">
+                    <span class="font-mono text-mono-sm bg-review-surface border border-review-border text-review-text rounded-sm px-2 py-0.5">sap.vendor.upsertBankRouting</span>
+                  </div>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-deny-text">Blocked tools</span>
+                  <div class="flex flex-wrap gap-1.5 mt-1">
+                    <span class="font-mono text-mono-sm bg-deny-surface border border-deny-border text-deny-text rounded-sm px-2 py-0.5">sap.payment.releaseWire</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-surface border border-border-subtle p-4 flex flex-col gap-2.5">
+              <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Execution Limits, Idempotency &amp; Audit</h2>
+              <div class="grid grid-cols-2 gap-3 font-mono text-mono-sm">
+                <div>
+                  <span class="font-label text-label-sm text-text-secondary block">Rate &amp; Timeout</span>
+                  <span class="text-on-surface">30 req/min · 8s</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-text-secondary block">Idempotency Key</span>
+                  <span class="text-on-surface">tax_id + iban · 48h</span>
+                </div>
+              </div>
+              <p class="font-body text-body-sm text-text-secondary pt-2 border-t border-border-subtle">Audit: Immutable SHA-256 ledger, IBAN/TIN masked in logs, 7-year SOX retention.</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 rounded-lg bg-surface border border-border-subtle flex flex-col overflow-hidden">
+            <div class="px-4 py-2.5 border-b border-border-subtle bg-surface-elevated/40 flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-on-surface">Contract Spec · sha256:7d8e…41a2</span>
+              <span class="font-mono text-mono-sm text-text-secondary">JSON</span>
+            </div>
+            <pre class="p-4 font-mono text-mono-sm text-text-secondary overflow-x-auto leading-relaxed"><code>{
+  <span class="text-accent">&#34;skill&#34;</span>: <span class="text-allow-text">&#34;procurement.vendor.supplier_validation&#34;</span>,
+  <span class="text-accent">&#34;version&#34;</span>: <span class="text-allow-text">&#34;2.3.0&#34;</span>,
+  <span class="text-accent">&#34;status&#34;</span>: <span class="text-allow-text">&#34;CANONICAL&#34;</span>,
+  <span class="text-accent">&#34;limits&#34;</span>: { <span class="text-accent">&#34;rpm&#34;</span>: <span class="text-on-surface">30</span>, <span class="text-accent">&#34;timeout_ms&#34;</span>: <span class="text-on-surface">8000</span> },
+  <span class="text-accent">&#34;idempotency&#34;</span>: { <span class="text-accent">&#34;key&#34;</span>: <span class="text-allow-text">&#34;tax_id:iban&#34;</span>, <span class="text-accent">&#34;ttl_h&#34;</span>: <span class="text-on-surface">48</span> }
+}</code></pre>
+          </div>
+        </section>
+
+        <!-- TAB 3: DEPENDENCIES -->
+        <section id="panel-dependencies" class="detail-panel hidden rounded-lg bg-surface border border-border-subtle p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Reusable Module Dependency Graph</h2>
+              <p class="font-body text-body-sm text-text-secondary">Independent versioned modules with isolated policies (no nested prompts).</p>
+            </div>
+            <span class="rounded-full bg-allow-surface border border-allow-border px-3 py-1 font-mono text-mono-sm text-allow-text">Acyclic DAG · 0 cycles</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3.5 flex flex-col gap-1.5">
+              <span class="font-mono text-mono-sm text-on-surface">mod.auth.verify (v1.4.0)</span>
+              <span class="font-label text-label-sm text-text-secondary">Policy: pol_oidc_strict</span>
+              <span class="font-label text-label-sm text-accent">System: Okta Identity</span>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3.5 flex flex-col gap-1.5">
+              <span class="font-mono text-mono-sm text-on-surface">mod.pii.mask (v2.1.0)</span>
+              <span class="font-label text-label-sm text-text-secondary">Policy: pol_sox_redaction</span>
+              <span class="font-label text-label-sm text-accent">System: SAP S/4HANA</span>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3.5 flex flex-col gap-1.5">
+              <span class="font-mono text-mono-sm text-on-surface">mod.audit.sign (v2.0.1)</span>
+              <span class="font-label text-label-sm text-text-secondary">Policy: pol_ledger_w3c</span>
+              <span class="font-label text-label-sm text-accent">System: SOVIAK Ledger</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: VERSION HISTORY -->
+        <section id="panel-versions" class="detail-panel hidden rounded-lg bg-surface border border-border-subtle p-5 flex flex-col gap-3">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Contract Version Timeline</h2>
+          <div class="divide-y divide-border-subtle">
+            <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="font-mono text-mono-md text-on-surface">v2.3.0</span>
+                <span class="ml-2 font-mono text-mono-sm text-text-secondary">sha256:7d8e…41a2</span>
+                <p class="font-body text-body-sm text-text-secondary mt-0.5">Added dual-control approval gate on sap.vendor.upsertBankRouting.</p>
+              </div>
+              <span class="font-label text-label-sm text-text-secondary shrink-0">Elena Vance · 3d ago</span>
+            </div>
+            <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="font-mono text-mono-md text-on-surface">v2.2.1</span>
+                <span class="ml-2 font-mono text-mono-sm text-text-secondary">sha256:3a91…09bc</span>
+                <p class="font-body text-body-sm text-text-secondary mt-0.5">Enforced IBAN checksum pre-validation and 48h idempotency TTL.</p>
+              </div>
+              <span class="font-label text-label-sm text-text-secondary shrink-0">Marcus Chen · 18d ago</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: EXECUTION HISTORY -->
+        <section id="panel-executions" class="detail-panel hidden rounded-lg bg-surface border border-border-subtle overflow-hidden">
+          <div class="p-4 border-b border-border-subtle flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Recent Governed Executions</h2>
+            <span class="font-mono text-mono-sm text-text-secondary">Last 24h</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border-subtle bg-surface-elevated/40 whitespace-nowrap">
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Execution ID</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Timestamp</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Decision</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary text-right">Duration</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary text-right">Audit Ref</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle">
+                <tr>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-on-surface">exec_88412a</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-text-secondary tabular-nums">4m ago</td>
+                  <td class="px-4 py-2.5"><span class="rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 font-mono text-mono-sm text-allow-text">ALLOW</span></td>
+                  <td class="px-4 py-2.5 text-right font-mono text-mono-sm text-text-secondary tabular-nums">142ms</td>
+                  <td class="px-4 py-2.5 text-right font-mono text-mono-sm text-accent">aud_90f1c</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-on-surface">exec_88409f</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-text-secondary tabular-nums">19m ago</td>
+                  <td class="px-4 py-2.5"><span class="rounded-full bg-review-surface border border-review-border px-2.5 py-0.5 font-mono text-mono-sm text-review-text">REVIEW</span></td>
+                  <td class="px-4 py-2.5 text-right font-mono text-mono-sm text-text-secondary tabular-nums">310ms</td>
+                  <td class="px-4 py-2.5 text-right font-mono text-mono-sm text-accent">aud_90e8b</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-on-surface">exec_88394c</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-text-secondary tabular-nums">1h ago</td>
+                  <td class="px-4 py-2.5"><span class="rounded-full bg-deny-surface border border-deny-border px-2.5 py-0.5 font-mono text-mono-sm text-deny-text">DENY</span></td>
+                  <td class="px-4 py-2.5 text-right font-mono text-mono-sm text-text-secondary tabular-nums">38ms</td>
+                  <td class="px-4 py-2.5 text-right font-mono text-mono-sm text-accent">aud_90d2a</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 6: HOMOLOGATION WORKSPACE (Default Active) -->
+        <section id="panel-homologation" class="detail-panel flex flex-col gap-4">
+
+          <!-- Conflict Summary Banner -->
+          <div class="rounded-md bg-review-surface border border-review-border px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-start md:items-center gap-3">
+              <i data-lucide="git-compare" class="w-4 h-4 text-review-text shrink-0 mt-0.5 md:mt-0" aria-hidden="true"></i>
+              <div>
+                <p class="font-body text-body-sm text-on-surface">
+                  Side-by-side homologation diff: <span class="font-mono text-mono-sm text-review-text">procurement.vendor.supplier_validation_eu</span> vs <span class="font-mono text-mono-sm text-allow-text">procurement.vendor.supplier_validation</span>
+                </p>
+                <p class="font-label text-label-sm text-text-secondary mt-0.5">Homologation standardizes reusable capabilities without overriding security restrictions enforced by the Policy Engine.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 font-mono text-mono-sm text-allow-text">5 Match</span>
+              <span class="rounded-full bg-review-surface border border-review-border px-2.5 py-0.5 font-mono text-mono-sm text-review-text">2 Diff</span>
+              <span class="rounded-full bg-deny-surface border border-deny-border px-2.5 py-0.5 font-mono text-mono-sm text-deny-text">1 Conflict</span>
+            </div>
+          </div>
+
+          <!-- Side-by-Side Comparison Grid (GitHub/Linear Diff Inspired) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+
+            <!-- Left Panel: Proposed Skill -->
+            <article class="rounded-lg bg-surface border border-review-border/60 flex flex-col overflow-hidden">
+              <header class="px-4 py-3 border-b border-border-subtle bg-surface-elevated/50 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="font-label text-label-sm text-review-text uppercase">Proposed Skill</span>
+                  <p class="font-mono text-mono-md text-on-surface truncate mt-0.5">procurement.vendor.supplier_validation_eu</p>
+                </div>
+                <span class="rounded-full bg-review-surface border border-review-border px-2.5 py-0.5 font-mono text-mono-sm text-review-text shrink-0">v2.4.0-rc1</span>
+              </header>
+
+              <div class="divide-y divide-border-subtle text-body-sm">
+                <div class="p-3.5 flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-text-secondary">Business Objective</span>
+                    <span class="font-mono text-label-sm text-allow-text">Match</span>
+                  </div>
+                  <p class="text-on-surface">Validate EU VAT IDs, OFAC/EU sanctions, and SEPA routing prior to SAP onboarding.</p>
+                </div>
+
+                <div class="p-3.5 flex flex-col gap-1 bg-deny-surface/25">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-deny-text">Allowed &amp; Blocked Tools</span>
+                    <span class="font-mono text-label-sm text-deny-text">Conflict</span>
+                  </div>
+                  <p class="font-mono text-mono-sm text-deny-text">+ Allowed: sap.vendor.upsertBankRouting (Unapproved bypass)</p>
+                  <p class="font-mono text-mono-sm text-text-secondary">Blocked: sap.payment.releaseWire</p>
+                </div>
+
+                <div class="p-3.5 flex flex-col gap-1 bg-review-surface/20">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-review-text">Approval Requirements</span>
+                    <span class="font-mono text-label-sm text-review-text">Diff</span>
+                  </div>
+                  <p class="font-mono text-mono-sm text-review-text">Single-reviewer sign-off (Missing dual-control)</p>
+                </div>
+
+                <div class="p-3.5 flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-text-secondary">Connected Systems &amp; Limits</span>
+                    <span class="font-mono text-label-sm text-review-text">Diff</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface">SAP S/4HANA, MS Teams, VIES VAT API · 60 req/min</p>
+                </div>
+
+                <div class="p-3.5 flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-text-secondary">Reusable Modules &amp; Contract Hash</span>
+                  <p class="font-mono text-mono-sm text-on-surface">mod.auth.verify (v1.4.0), mod.pii.mask (v2.1.0)</p>
+                  <p class="font-mono text-mono-sm text-text-secondary">sha256:b19a44c2…881f</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Right Panel: Recommended Canonical Skill -->
+            <article class="rounded-lg bg-surface border border-allow-border/60 flex flex-col overflow-hidden">
+              <header class="px-4 py-3 border-b border-border-subtle bg-surface-elevated/50 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="font-label text-label-sm text-allow-text uppercase">Recommended Canonical Skill</span>
+                  <p class="font-mono text-mono-md text-on-surface truncate mt-0.5">procurement.vendor.supplier_validation</p>
+                </div>
+                <span class="rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 font-mono text-mono-sm text-allow-text shrink-0">Official Standard · v2.3.0</span>
+              </header>
+
+              <div class="divide-y divide-border-subtle text-body-sm">
+                <div class="p-3.5 flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-text-secondary">Business Objective</span>
+                    <span class="font-mono text-label-sm text-allow-text">Match</span>
+                  </div>
+                  <p class="text-on-surface">Validate vendor tax IDs, OFAC sanctions screening, and IBAN/SWIFT routing before ERP onboarding.</p>
+                </div>
+
+                <div class="p-3.5 flex flex-col gap-1 bg-allow-surface/20">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-allow-text">Allowed &amp; Blocked Tools</span>
+                    <span class="font-mono text-label-sm text-allow-text">Enforced</span>
+                  </div>
+                  <p class="font-mono text-mono-sm text-allow-text">Allowed: ofac.sanctions.screen, sap.vendor.read</p>
+                  <p class="font-mono text-mono-sm text-deny-text">Blocked: sap.payment.releaseWire</p>
+                </div>
+
+                <div class="p-3.5 flex flex-col gap-1 bg-allow-surface/20">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-allow-text">Approval Requirements</span>
+                    <span class="font-mono text-label-sm text-allow-text">Dual-Control</span>
+                  </div>
+                  <p class="font-mono text-mono-sm text-on-surface">sap.vendor.upsertBankRouting requires 2 SecOps/Finance approvers</p>
+                </div>
+
+                <div class="p-3.5 flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-text-secondary">Connected Systems &amp; Limits</span>
+                    <span class="font-mono text-label-sm text-allow-text">Verified</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface">SAP S/4HANA, Slack Grid, MS Teams, OFAC API · 30 req/min</p>
+                </div>
+
+                <div class="p-3.5 flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-text-secondary">Reusable Modules &amp; Contract Hash</span>
+                  <p class="font-mono text-mono-sm text-on-surface">mod.auth.verify (v1.4.0), mod.pii.mask (v2.1.0), mod.audit.sign (v2.0.1)</p>
+                  <p class="font-mono text-mono-sm text-text-secondary">sha256:7d8e910f…41a2</p>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Homologation Action Bar -->
+          <div class="rounded-lg bg-surface border border-border-subtle p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="font-body text-body-sm text-text-secondary">
+              Recommended action: Reuse <span class="font-mono text-on-surface">procurement.vendor.supplier_validation (v2.3.0)</span> or homologate EU tax schema under existing security policies.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button id="btn-homologate-cancel" type="button" class="rounded-full bg-surface-elevated border border-border px-4 py-2 text-label-md text-text-secondary hover:text-on-surface transition-colors">Cancel</button>
+              <button id="btn-reuse-canonical" type="button" class="rounded-full bg-surface-elevated border border-accent/50 px-4 py-2 text-label-md text-on-surface hover:bg-primary-container transition-colors">Reuse Canonical Skill</button>
+              <button id="btn-open-confirm-homologate" type="button" class="rounded-full bg-primary text-on-primary px-4 py-2 text-label-md border border-accent/40 hover:bg-accent hover:text-on-accent transition-colors">Homologate Skill</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Loading / Empty / Error Preview States -->
+        <section id="state-loading" class="hidden rounded-lg bg-surface border border-border-subtle p-5 flex flex-col gap-3" aria-busy="true">
+          <div class="h-10 rounded-DEFAULT bg-surface-elevated animate-pulse"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="h-64 rounded-md bg-surface-elevated/70 animate-pulse"></div>
+            <div class="h-64 rounded-md bg-surface-elevated/70 animate-pulse"></div>
+          </div>
+        </section>
+
+        <section id="state-empty" class="hidden rounded-lg bg-surface border border-border-subtle p-10 flex flex-col items-center justify-center text-center gap-3">
+          <i data-lucide="check-circle-2" class="w-6 h-6 text-allow-text" aria-hidden="true"></i>
+          <p class="font-title text-title-sm text-on-surface">No pending homologation conflicts</p>
+          <p class="font-body text-body-sm text-text-secondary">This skill aligns with the organization&#39;s Official Standard.</p>
+        </section>
+
+        <section id="state-error" class="hidden rounded-lg bg-surface border border-deny-border p-10 flex flex-col items-center justify-center text-center gap-3">
+          <i data-lucide="alert-octagon" class="w-6 h-6 text-deny-text" aria-hidden="true"></i>
+          <p class="font-title text-title-sm text-on-surface">Unable to load contract comparison</p>
+          <p class="font-mono text-mono-sm text-deny-text">HTTP 503 · Registry diff service unavailable (illustrative error state)</p>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Homologation Confirmation Dialog -->
+    <div id="confirm-homologate-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-background/80 p-4">
+      <div class="w-full max-w-lg rounded-lg bg-surface border border-border shadow-2xl flex flex-col overflow-hidden">
+        <div class="p-4 border-b border-border-subtle flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-4 h-4 text-accent" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h2 id="confirm-title" class="font-headline text-headline-md text-on-surface">Confirm Skill Homologation</h2>
+              <p class="font-body text-body-sm text-text-secondary mt-0.5">Verify the official organizational standard before submitting.</p>
+            </div>
+          </div>
+          <button id="confirm-close-btn" type="button" aria-label="Close confirmation" class="w-8 h-8 rounded-full bg-surface-elevated border border-border-subtle flex items-center justify-center text-text-secondary hover:text-on-surface">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="p-4 flex flex-col gap-3">
+          <div class="rounded-md bg-allow-surface border border-allow-border p-3">
+            <span class="font-label text-label-sm text-allow-text uppercase">Official Organizational Standard (Retained)</span>
+            <p class="font-mono text-mono-md text-on-surface mt-0.5">procurement.vendor.supplier_validation (v2.3.0)</p>
+          </div>
+          <p class="font-body text-body-sm text-text-secondary">
+            Homologating <span class="font-mono text-on-surface">supplier_validation_eu</span> merges its EU VAT schema into the canonical contract. <strong class="text-on-surface font-medium">Security restrictions, dual-control approvals, and blocked tools are never automatically overridden.</strong>
+          </p>
+        </div>
+        <div class="p-4 border-t border-border-subtle bg-surface-elevated/40 flex items-center justify-end gap-2.5">
+          <button id="btn-confirm-cancel" type="button" class="rounded-full bg-surface-elevated border border-border px-4 py-2 text-label-md text-text-secondary hover:text-on-surface">Cancel</button>
+          <button id="btn-confirm-submit" type="button" class="rounded-full bg-primary text-on-primary px-4 py-2 text-label-md border border-accent/40 hover:bg-accent hover:text-on-accent">Confirm Homologation</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Feedback -->
+    <div id="toast-feedback" role="status" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-full bg-allow-surface border border-allow-border px-4 py-2.5 text-allow-text shadow-lg">
+      <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+      <span id="toast-message" class="font-label text-label-md">Action completed.</span>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const toggleSidebar = (open) => {
+        sidebar?.classList.toggle('-translate-x-full', !open);
+        backdrop?.classList.toggle('hidden', !open);
+      };
+      document.getElementById('sidebar-open-btn')?.addEventListener('click', () => toggleSidebar(true));
+      document.getElementById('sidebar-close-btn')?.addEventListener('click', () => toggleSidebar(false));
+      backdrop?.addEventListener('click', () => toggleSidebar(false));
+
+      const toast = document.getElementById('toast-feedback');
+      const toastMsg = document.getElementById('toast-message');
+      const showToast = (msg) => {
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('inline-flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('inline-flex');
+        }, 3000);
+      };
+
+      // Main Tabs
+      const tabs = document.querySelectorAll('.detail-tab');
+      const panels = document.querySelectorAll('.detail-panel');
+      let currentTab = 'homologation';
+
+      const activateTab = (tabName) => {
+        currentTab = tabName;
+        tabs.forEach((t) => {
+          const active = t.getAttribute('data-tab') === tabName;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('border-accent', active);
+          t.classList.toggle('text-on-surface', active);
+          t.classList.toggle('border-transparent', !active);
+          t.classList.toggle('text-text-secondary', !active);
+        });
+        if (currentViewState === 'live') {
+          panels.forEach((p) => p.classList.toggle('hidden', p.id !== `panel-${tabName}`));
+        }
+      };
+      tabs.forEach((t) => t.addEventListener('click', () => activateTab(t.getAttribute('data-tab'))));
+
+      // View State Switcher
+      let currentViewState = 'live';
+      const stateBtns = document.querySelectorAll('.state-btn');
+      const setViewState = (state) => {
+        currentViewState = state;
+        stateBtns.forEach((b) => {
+          const active = b.getAttribute('data-view-state') === state;
+          b.classList.toggle('bg-surface-elevated', active);
+          b.classList.toggle('border', active);
+          b.classList.toggle('border-border', active);
+          b.classList.toggle('text-on-surface', active);
+          b.classList.toggle('text-text-secondary', !active);
+        });
+        panels.forEach((p) => p.classList.toggle('hidden', state !== 'live' || p.id !== `panel-${currentTab}`));
+        document.getElementById('state-loading').classList.toggle('hidden', state !== 'loading');
+        document.getElementById('state-empty').classList.toggle('hidden', state !== 'empty');
+        document.getElementById('state-error').classList.toggle('hidden', state !== 'error');
+      };
+      stateBtns.forEach((b) => b.addEventListener('click', () => setViewState(b.getAttribute('data-view-state'))));
+
+      // Confirmation Dialog
+      const confirmModal = document.getElementById('confirm-homologate-modal');
+      const toggleConfirm = (open) => {
+        confirmModal?.classList.toggle('hidden', !open);
+        confirmModal?.classList.toggle('flex', open);
+      };
+      document.getElementById('btn-open-confirm-homologate')?.addEventListener('click', () => toggleConfirm(true));
+      document.getElementById('btn-header-homologate')?.addEventListener('click', () => {
+        activateTab('homologation');
+        toggleConfirm(true);
+      });
+      document.getElementById('confirm-close-btn')?.addEventListener('click', () => toggleConfirm(false));
+      document.getElementById('btn-confirm-cancel')?.addEventListener('click', () => toggleConfirm(false));
+      document.getElementById('btn-confirm-submit')?.addEventListener('click', () => {
+        toggleConfirm(false);
+        showToast('Homologation submitted. Official Standard retained: supplier_validation v2.3.0.');
+      });
+      document.getElementById('btn-reuse-canonical')?.addEventListener('click', () => showToast('Linked workflow to canonical Official Standard v2.3.0.'));
+      document.getElementById('btn-copy-hash-header')?.addEventListener('click', () => showToast('Contract SHA-256 hash copied.'));
+      document.getElementById('btn-test-skill')?.addEventListener('click', () => showToast('Sandbox test dry-run completed (placeholder).'));
+    });
+  </script>
+
+
+</body></html>

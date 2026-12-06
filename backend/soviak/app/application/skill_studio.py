@@ -88,6 +88,7 @@ class SkillStudioService:
     def __init__(self, provider: OpenAICompatibleProvider | None = None) -> None:
         self._sessions: dict[str, SkillStudioSessionResponse] = {}
         self._library: dict[str, SkillLibraryEntry] = {}
+        self._pending_homologation: dict[str, SkillLibraryEntry] = {}
         self._lock = Lock()
         self._provider = provider
 
@@ -175,7 +176,9 @@ class SkillStudioService:
         canonical_skill_id: str,
     ) -> SkillHomologationResponse:
         with self._lock:
-            source = self._library.get(source_skill_id)
+            source = self._library.get(source_skill_id) or self._pending_homologation.get(
+                source_skill_id
+            )
             canonical = self._library.get(canonical_skill_id)
             if source is None or canonical is None:
                 raise SkillHomologationError("las dos skills deben existir en la biblioteca")
@@ -201,6 +204,7 @@ class SkillStudioService:
                 }
             )
             self._library[source_skill_id] = source
+            self._pending_homologation.pop(source_skill_id, None)
             self._library[canonical_root_id] = canonical_root
             return SkillHomologationResponse(
                 message=(
@@ -234,6 +238,24 @@ class SkillStudioService:
             similar = self._find_similar(session.draft, exclude_skill_id=skill_id)
             if similar:
                 entry, score = similar[0]
+                # Preserve the candidate so the UI can resolve the conflict through
+                # the real homologation endpoint instead of losing the draft.
+                contract = session.draft.contract or compile_skill_contract(
+                    session.draft,
+                    session.session_id,
+                )
+                session.draft.contract = contract
+                self._pending_homologation[skill_id] = SkillLibraryEntry(
+                    skill_id=skill_id,
+                    name=session.draft.name,
+                    objective=session.draft.objective,
+                    systems=tuple(session.draft.systems),
+                    version=1,
+                    published_at=datetime.now(UTC),
+                    child_skill_ids=session.draft.child_skill_ids,
+                    contract_hash=contract.contract_hash,
+                    status="pending_homologation",
+                )
                 raise SkillStudioDuplicateSkill(entry, score)
             now = datetime.now(UTC)
             version_number = len(session.published_versions) + 1

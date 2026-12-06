@@ -1,0 +1,554 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Approvals</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Main Workspace Area (Odoo-Inspired Horizontal Application Shell) -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="../launcher/AdminLauncher.html" title="Open Application Launcher" aria-label="Open Application Launcher" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
+            <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+          <a href="../launcher/AdminLauncher.html" class="flex items-center gap-2 shrink-0">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA5MiIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJzb3ZpYWsgaWNvbiI+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC41IDM0LjVWMjQuNWMwLTExIDguOC0xOS41IDE5LjUtMTkuNXMxOS41IDguNSAxOS41IDE5LjV2MTBINjJjNS44IDAgMTAuNSA0LjcgMTAuNSAxMC41djI1YzAgNi42LTUuNCAxMi0xMiAxMmgtNDFjLTYuNiAwLTEyLTUuNC0xMi0xMlY0NWMwLTUuOCA0LjctMTAuNSAxMC41LTEwLjVoMi41Wm05LjUtMTB2MTBoMjB2LTEwYzAtNS41LTQuNS0xMC0xMC0xMHMtMTAgNC41LTEwIDEwWk00MCA0MmMtNC44IDAtOC4yIDEuOC05LjIgNi44TDI5LjUgNTNoMjFsLTEuMy00LjJjLTEtNS00LjQtNi44LTkuMi02LjhaTTIxIDU1aDM4djIuOEgyMVY1NVptNi4yIDUuMmMtMi4yIDAtNCAxLjgtNCA0djEuNWMwIDMuMiAyLjYgNS44IDUuOCA1LjhoMi42YzIuNiAwIDQuOC0xLjcgNS41LTQuMWg1LjhjLjcgMi40IDIuOSA0LjEgNS41IDQuMUg1MWMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=" alt="soviak" class="w-5 h-5 shrink-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">Governance</span>
+          </a>
+          <span class="hidden md:inline-block h-4 w-px bg-border-subtle shrink-0" aria-hidden="true"></span>
+          <nav aria-label="Application contextual navigation" class="hidden md:flex items-center gap-1 overflow-x-auto">
+            <a href="../policy-engine/PolicyEngine.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Policies</span></a>
+            <a href="../approvals/Approvals.html" class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Approvals</span></a>
+            <a href="../activity/Activity.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Activity</span></a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="hidden xl:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface">
+            <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Search...</span>
+            <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
+          </button>
+          <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Meridian Financial</span>
+          </button>
+          <div role="group" aria-label="Environment selector" class="hidden sm:inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5 shrink-0">
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-on-surface">
+              <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">PROD</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">SANDBOX</span>
+            </button>
+          </div>
+          <a href="../approvals/Approvals.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
+          </a>
+          <a href="../settings/Settings.html" title="Elena Vance — Principal AI SecOps" class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0"><span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">EV</span></a>
+        </div>
+      </header>
+
+      <!-- Main Approvals Content -->
+      <main class="flex-1 px-4 py-5 lg:px-6 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Header -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">Approvals</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-0.5 text-pretty">
+              Human oversight where it matters. Scoped authorization bound to exact contract versions.
+            </p>
+          </div>
+        </section>
+
+        <!-- Operational Summary (5 Compact Metrics) -->
+        <section aria-label="Approval metrics" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3 items-stretch">
+          <article class="rounded-md bg-surface border border-border-subtle p-3.5 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-sm text-review-text">Pending approvals</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">7</span>
+          </article>
+          <article class="rounded-md bg-surface border border-border-subtle p-3.5 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-sm text-allow-text">Approved today</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">42</span>
+          </article>
+          <article class="rounded-md bg-surface border border-border-subtle p-3.5 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-sm text-deny-text">Rejected requests</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">5</span>
+          </article>
+          <article class="rounded-md bg-surface border border-border-subtle p-3.5 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-sm text-text-secondary">Expired requests</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">3</span>
+          </article>
+          <article class="rounded-md bg-surface border border-border-subtle p-3.5 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-sm text-text-secondary">Average response time</span>
+            <span class="font-headline text-headline-md text-accent tabular-nums">11m 24s</span>
+          </article>
+        </section>
+
+        <!-- Sub-Workspace Tabs + State Switcher -->
+        <div class="border-b border-border-subtle flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div role="tablist" aria-label="Approvals sections" class="flex items-center gap-5 overflow-x-auto">
+            <button type="button" role="tab" aria-selected="true" data-tab="queue" class="ap-tab pb-2.5 border-b-2 border-accent font-label text-label-md text-on-surface whitespace-nowrap">Approval Queue</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="channels" class="ap-tab pb-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Communication Channels</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="history" class="ap-tab pb-2.5 border-b-2 border-transparent font-label text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Approval History</button>
+          </div>
+
+          <div role="group" aria-label="Preview state" class="inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5 self-start lg:self-auto mb-2 lg:mb-1 shrink-0">
+            <button type="button" data-astate="live" class="apstate-btn rounded-full bg-surface-elevated border border-border px-2.5 py-0.5 font-mono text-mono-sm text-on-surface">Live</button>
+            <button type="button" data-astate="loading" class="apstate-btn rounded-full px-2.5 py-0.5 font-mono text-mono-sm text-text-secondary">Loading</button>
+            <button type="button" data-astate="empty" class="apstate-btn rounded-full px-2.5 py-0.5 font-mono text-mono-sm text-text-secondary">Empty</button>
+            <button type="button" data-astate="expired" class="apstate-btn rounded-full px-2.5 py-0.5 font-mono text-mono-sm text-text-secondary">Expired</button>
+            <button type="button" data-astate="unauthorized" class="apstate-btn rounded-full px-2.5 py-0.5 font-mono text-mono-sm text-text-secondary">Unauth</button>
+            <button type="button" data-astate="error" class="apstate-btn rounded-full px-2.5 py-0.5 font-mono text-mono-sm text-text-secondary">Error</button>
+          </div>
+        </div>
+
+        <!-- TAB 1: APPROVAL QUEUE (Split-Panel Decision Center) -->
+        <section id="ap-queue" class="ap-panel grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+          <!-- Left Panel: Request Queue (5 cols) -->
+          <div class="lg:col-span-5 rounded-lg bg-surface border border-border-subtle flex flex-col overflow-hidden">
+            <div class="p-3 border-b border-border-subtle flex flex-wrap items-center gap-1.5">
+              <button type="button" data-qfilter="ALL" class="qf-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 font-label text-label-sm text-on-surface whitespace-nowrap">Pending (7)</button>
+              <button type="button" data-qfilter="MINE" class="qf-btn rounded-full px-2.5 py-1 font-label text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Assigned to me</button>
+              <button type="button" data-qfilter="APPROVED" class="qf-btn rounded-full px-2.5 py-1 font-label text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Approved</button>
+              <button type="button" data-qfilter="REJECTED" class="qf-btn rounded-full px-2.5 py-1 font-label text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Rejected</button>
+              <button type="button" data-qfilter="EXPIRED" class="qf-btn rounded-full px-2.5 py-1 font-label text-label-sm text-text-secondary hover:text-on-surface whitespace-nowrap">Expired</button>
+            </div>
+
+            <div class="divide-y divide-border-subtle">
+              <!-- Active Selected Request -->
+              <button type="button" class="w-full text-left p-3.5 bg-surface-elevated border-l-2 border-accent flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-sm text-on-surface truncate">sap.vendor.upsertBankRouting</span>
+                  <span class="rounded-full bg-review-surface border border-review-border px-2 py-0.5 font-mono text-label-sm text-review-text shrink-0">PENDING</span>
+                </div>
+                <p class="font-mono text-label-sm text-text-secondary truncate">procurement.supplier_validation · SAP S/4HANA</p>
+                <div class="flex items-center justify-between text-label-sm text-text-secondary pt-1">
+                  <span>Assigned: Elena Vance</span>
+                  <span class="font-mono text-review-text tabular-nums">Expires 42m</span>
+                </div>
+              </button>
+
+              <!-- Request 2 -->
+              <button type="button" class="w-full text-left p-3.5 hover:bg-surface-elevated/50 flex flex-col gap-1.5 transition-colors">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-sm text-on-surface truncate">slack.channel.inviteExternal</span>
+                  <span class="rounded-full bg-review-surface border border-review-border px-2 py-0.5 font-mono text-label-sm text-review-text shrink-0">PENDING</span>
+                </div>
+                <p class="font-mono text-label-sm text-text-secondary truncate">slack.incident.page_oncall · Slack Grid</p>
+                <div class="flex items-center justify-between text-label-sm text-text-secondary pt-1">
+                  <span>Assigned: Elena Vance</span>
+                  <span class="font-mono text-review-text tabular-nums">Expires 1h 15m</span>
+                </div>
+              </button>
+
+              <!-- Request 3 (Expired Example) -->
+              <button type="button" class="w-full text-left p-3.5 hover:bg-surface-elevated/50 flex flex-col gap-1.5 transition-colors">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-sm text-text-secondary truncate">teams.hr.export_comp_band</span>
+                  <span class="rounded-full bg-surface-elevated border border-border px-2 py-0.5 font-mono text-label-sm text-text-secondary shrink-0">EXPIRED</span>
+                </div>
+                <p class="font-mono text-label-sm text-text-secondary truncate">teams.hr.export_comp_band · MS Teams</p>
+                <div class="flex items-center justify-between text-label-sm text-text-secondary pt-1">
+                  <span>Assigned: Marcus Chen</span>
+                  <span class="font-mono tabular-nums">Expired 2h ago</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Panel: Decision Workspace (7 cols) -->
+          <div class="lg:col-span-7 rounded-lg bg-surface border border-border-subtle p-5 flex flex-col gap-4">
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-border-subtle">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="font-mono text-mono-md text-on-surface">sap.vendor.upsertBankRouting</h2>
+                  <span class="rounded-full bg-review-surface border border-review-border px-2.5 py-0.5 font-mono text-label-sm text-review-text">REVIEW · High Risk</span>
+                </div>
+                <p class="font-body text-body-sm text-text-secondary mt-1">
+                  Update IBAN routing for supplier <span class="font-mono text-on-surface">sup_nordic_441</span> ($12,500 USD settlement).
+                </p>
+              </div>
+              <span class="font-mono text-mono-sm text-accent bg-primary-container border border-accent/30 rounded-sm px-2 py-0.5">v2.3.0 · sha256:7d8e…41a2</span>
+            </div>
+
+            <!-- Metadata & Policy Context -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-md bg-surface-elevated border border-border-subtle p-3">
+                <span class="font-label text-label-sm text-text-secondary uppercase">Triggered Approval Rule</span>
+                <p class="font-mono text-mono-sm text-review-text mt-1">inv_fin_threshold_03 (&gt; $5,000 USD)</p>
+              </div>
+              <div class="rounded-md bg-surface-elevated border border-border-subtle p-3">
+                <span class="font-label text-label-sm text-text-secondary uppercase">Affected Resources</span>
+                <p class="font-mono text-mono-sm text-on-surface mt-1">SAP_VENDOR_MASTER · AP_LEDGER</p>
+              </div>
+            </div>
+
+            <!-- Arguments (Masked) -->
+            <div class="rounded-md bg-background border border-border-subtle p-3">
+              <span class="font-label text-label-sm text-text-secondary uppercase block mb-1.5">Requested Arguments (Masked)</span>
+              <pre class="font-mono text-mono-sm text-text-secondary overflow-x-auto"><code>{ &#34;supplier_id&#34;: &#34;sup_nordic_441&#34;, &#34;iban&#34;: &#34;DE89••••••••4401&#34;, &#34;amount_usd&#34;: 12500 }</code></pre>
+            </div>
+
+            <!-- Safe Alternative & Security Scope Notice -->
+            <div class="rounded-md bg-primary-container/40 border border-accent/40 p-3 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-accent uppercase">Scoped Authorization Boundary</span>
+              <p class="font-body text-body-sm text-on-surface">
+                Approval applies strictly to this single execution of <span class="font-mono text-mono-sm">v2.3.0 (sha256:7d8e…41a2)</span>. It does not grant standing permissions or bypass active Policy Engine invariants.
+              </p>
+            </div>
+
+            <!-- Decision Actions -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-border-subtle">
+              <button id="btn-eval-alt" type="button" class="rounded-full bg-surface-elevated border border-border px-3.5 py-2 text-label-md text-on-surface hover:border-accent whitespace-nowrap">Evaluate Safe Alternative</button>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-req-changes" type="button" class="rounded-full bg-surface-elevated border border-border px-3.5 py-2 text-label-md text-text-secondary hover:text-on-surface whitespace-nowrap">Request Changes</button>
+                <button id="btn-reject-req" type="button" class="rounded-full bg-deny-surface border border-deny-border px-3.5 py-2 text-label-md text-deny-text hover:opacity-90 whitespace-nowrap">Reject Request</button>
+                <button id="btn-approve-exec" type="button" class="rounded-full bg-primary text-on-primary px-4 py-2 text-label-md border border-accent/40 hover:bg-accent hover:text-on-accent whitespace-nowrap">Approve Execution</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: COMMUNICATION CHANNELS -->
+        <section id="ap-channels" class="ap-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 rounded-lg bg-surface border border-border-subtle p-4 flex flex-col gap-3">
+            <h2 class="font-title text-title-sm text-on-surface">Notification &amp; Approval Delivery</h2>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex items-center justify-between">
+              <div>
+                <p class="font-title text-title-sm text-on-surface">Slack Enterprise Grid</p>
+                <p class="font-mono text-label-sm text-text-secondary">#secops-approvals · Primary</p>
+              </div>
+              <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 font-mono text-label-sm text-allow-text">Configured</span>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex items-center justify-between">
+              <div>
+                <p class="font-title text-title-sm text-on-surface">Microsoft Teams</p>
+                <p class="font-mono text-label-sm text-text-secondary">Finance Risk Channel · Primary</p>
+              </div>
+              <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 font-mono text-label-sm text-allow-text">Configured</span>
+            </div>
+            <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex items-center justify-between">
+              <div>
+                <p class="font-title text-title-sm text-on-surface">SOVIAK Dashboard</p>
+                <p class="font-mono text-label-sm text-text-secondary">Control Plane Queue</p>
+              </div>
+              <span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 font-mono text-label-sm text-allow-text">Always On</span>
+            </div>
+            <div class="rounded-md bg-background border border-border-subtle p-3 flex items-center justify-between">
+              <div>
+                <p class="font-title text-title-sm text-text-secondary">WhatsApp Business</p>
+                <p class="font-mono text-label-sm text-text-secondary">Secondary integration · Requires Enterprise Add-on</p>
+              </div>
+              <span class="rounded-full bg-surface-elevated border border-border px-2 py-0.5 font-mono text-label-sm text-text-secondary">Unavailable</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Slack Preview -->
+            <div class="rounded-lg bg-surface border border-border-subtle p-4 flex flex-col gap-3">
+              <span class="font-label text-label-sm text-text-secondary uppercase">Slack Card Preview (Illustrative)</span>
+              <div class="rounded-md bg-background border-l-4 border-review p-3 flex flex-col gap-2">
+                <p class="font-title text-title-sm text-on-surface">SOVIAK Approval Required</p>
+                <p class="font-mono text-mono-sm text-text-secondary">sap.vendor.upsertBankRouting ($12,500)</p>
+                <div class="flex gap-2 pt-1">
+                  <span class="rounded-sm bg-allow-surface border border-allow-border px-2 py-0.5 font-label text-label-sm text-allow-text">Approve</span>
+                  <span class="rounded-sm bg-deny-surface border border-deny-border px-2 py-0.5 font-label text-label-sm text-deny-text">Reject</span>
+                </div>
+              </div>
+            </div>
+            <!-- MS Teams Preview -->
+            <div class="rounded-lg bg-surface border border-border-subtle p-4 flex flex-col gap-3">
+              <span class="font-label text-label-sm text-text-secondary uppercase">MS Teams Adaptive Card (Illustrative)</span>
+              <div class="rounded-md bg-background border border-border p-3 flex flex-col gap-2">
+                <p class="font-title text-title-sm text-on-surface">Human Sign-Off: Finance Risk</p>
+                <p class="font-mono text-mono-sm text-text-secondary">Contract v2.3.0 · sha256:7d8e…41a2</p>
+                <div class="flex gap-2 pt-1">
+                  <span class="rounded-sm bg-primary px-2 py-0.5 font-label text-label-sm text-on-primary">Review in SOVIAK</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: APPROVAL HISTORY -->
+        <section id="ap-history" class="ap-panel hidden rounded-lg bg-surface border border-border-subtle overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-border-subtle bg-surface-elevated/40 whitespace-nowrap">
+                <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Approver</th>
+                <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Decision</th>
+                <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Reason</th>
+                <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Contract</th>
+                <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Exec Ref</th>
+                <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary text-right">Outcome</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border-subtle">
+              <tr>
+                <td class="px-4 py-2.5 font-body text-body-sm text-on-surface">Elena Vance</td>
+                <td class="px-4 py-2.5"><span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 font-mono text-label-sm text-allow-text">APPROVED</span></td>
+                <td class="px-4 py-2.5 font-body text-body-sm text-text-secondary">Verified vendor tax certificate</td>
+                <td class="px-4 py-2.5 font-mono text-mono-sm text-on-surface">v2.3.0</td>
+                <td class="px-4 py-2.5 font-mono text-mono-sm text-accent">exec_99102a</td>
+                <td class="px-4 py-2.5 text-right font-mono text-mono-sm text-allow-text">Succeeded</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5 font-body text-body-sm text-on-surface">Marcus Chen</td>
+                <td class="px-4 py-2.5"><span class="rounded-full bg-deny-surface border border-deny-border px-2 py-0.5 font-mono text-label-sm text-deny-text">REJECTED</span></td>
+                <td class="px-4 py-2.5 font-body text-body-sm text-text-secondary">Unverified external Slack workspace</td>
+                <td class="px-4 py-2.5 font-mono text-mono-sm text-on-surface">v2.4.1</td>
+                <td class="px-4 py-2.5 font-mono text-mono-sm text-accent">exec_99044b</td>
+                <td class="px-4 py-2.5 text-right font-mono text-mono-sm text-deny-text">Blocked</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Preview States -->
+        <section id="ap-state-loading" class="hidden rounded-lg bg-surface border border-border-subtle p-5 animate-pulse h-48"></section>
+        <section id="ap-state-empty" class="hidden rounded-lg bg-surface border border-border-subtle p-10 text-center">
+          <p class="font-title text-title-sm text-on-surface">No pending approvals in queue</p>
+        </section>
+        <section id="ap-state-expired" class="hidden rounded-lg bg-surface border border-border p-6 text-center">
+          <p class="font-title text-title-sm text-on-surface">Approval Window Expired</p>
+          <p class="font-body text-body-sm text-text-secondary mt-1">Expired requests or modified contracts require full Policy Engine re-evaluation.</p>
+        </section>
+        <section id="ap-state-unauthorized" class="hidden rounded-lg bg-deny-surface border border-deny-border p-6 text-center">
+          <p class="font-title text-title-sm text-deny-text">Unauthorized Approver</p>
+          <p class="font-body text-body-sm text-on-surface mt-1">Dual-control policy requires Finance SecOps role for transactions above $5,000.</p>
+        </section>
+        <section id="ap-state-error" class="hidden rounded-lg bg-surface border border-deny-border p-6 text-center">
+          <p class="font-title text-title-sm text-deny-text">Approval service unavailable (illustrative error state)</p>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Decision Confirmation Modal -->
+    <div id="decision-modal" role="dialog" aria-modal="true" aria-labelledby="dec-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-background/80 p-4">
+      <div class="w-full max-w-md rounded-lg bg-surface border border-border shadow-2xl flex flex-col overflow-hidden">
+        <div class="p-4 border-b border-border-subtle flex items-center justify-between">
+          <h2 id="dec-modal-title" class="font-headline text-headline-md text-on-surface">Confirm Authorization</h2>
+          <button id="dec-close-btn" type="button" aria-label="Close" class="text-text-secondary hover:text-on-surface"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div class="p-4 flex flex-col gap-3">
+          <p class="font-mono text-mono-sm text-text-secondary">Scope: sap.vendor.upsertBankRouting @ v2.3.0 (sha256:7d8e…41a2)</p>
+          <div class="flex flex-col gap-1.5">
+            <label for="dec-reason" class="font-label text-label-md text-on-surface">Decision reason (required for audit)</label>
+            <textarea id="dec-reason" rows="2" placeholder="Enter verification notes..." class="rounded-DEFAULT bg-background border border-border-subtle px-3 py-2 text-body-sm text-on-surface focus:border-accent"></textarea>
+          </div>
+        </div>
+        <div class="p-4 border-t border-border-subtle bg-surface-elevated/40 flex justify-end gap-2">
+          <button id="dec-cancel-btn" type="button" class="rounded-full bg-surface-elevated border border-border px-4 py-1.5 text-label-md text-text-secondary">Cancel</button>
+          <button id="dec-submit-btn" type="button" class="rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md">Confirm Decision</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-feedback" role="status" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-full bg-allow-surface border border-allow-border px-4 py-2.5 text-allow-text shadow-lg">
+      <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+      <span id="toast-message" class="font-label text-label-md">Decision recorded.</span>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const toggleSidebar = (open) => {
+        sidebar?.classList.toggle('-translate-x-full', !open);
+        backdrop?.classList.toggle('hidden', !open);
+      };
+      document.getElementById('sidebar-open-btn')?.addEventListener('click', () => toggleSidebar(true));
+      document.getElementById('sidebar-close-btn')?.addEventListener('click', () => toggleSidebar(false));
+      backdrop?.addEventListener('click', () => toggleSidebar(false));
+
+      const toast = document.getElementById('toast-feedback');
+      const toastMsg = document.getElementById('toast-message');
+      const showToast = (msg) => {
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('inline-flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('inline-flex');
+        }, 3000);
+      };
+
+      const tabs = document.querySelectorAll('.ap-tab');
+      const panels = document.querySelectorAll('.ap-panel');
+      let activeTab = 'queue';
+      let activeState = 'live';
+
+      tabs.forEach((t) => {
+        t.addEventListener('click', () => {
+          activeTab = t.getAttribute('data-tab');
+          tabs.forEach((x) => {
+            const active = x.getAttribute('data-tab') === activeTab;
+            x.setAttribute('aria-selected', active ? 'true' : 'false');
+            x.classList.toggle('border-accent', active);
+            x.classList.toggle('text-on-surface', active);
+            x.classList.toggle('border-transparent', !active);
+            x.classList.toggle('text-text-secondary', !active);
+          });
+          if (activeState === 'live') {
+            panels.forEach((p) => p.classList.toggle('hidden', p.id !== `ap-${activeTab}`));
+          }
+        });
+      });
+
+      const sBtns = document.querySelectorAll('.apstate-btn');
+      sBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          activeState = b.getAttribute('data-astate');
+          sBtns.forEach((x) => {
+            const active = x.getAttribute('data-astate') === activeState;
+            x.classList.toggle('bg-surface-elevated', active);
+            x.classList.toggle('border', active);
+            x.classList.toggle('border-border', active);
+            x.classList.toggle('text-on-surface', active);
+            x.classList.toggle('text-text-secondary', !active);
+          });
+          panels.forEach((p) => p.classList.toggle('hidden', activeState !== 'live' || p.id !== `ap-${activeTab}`));
+          ['loading', 'empty', 'expired', 'unauthorized', 'error'].forEach((st) => {
+            document.getElementById(`ap-state-${st}`)?.classList.toggle('hidden', activeState !== st);
+          });
+        });
+      });
+
+      const modal = document.getElementById('decision-modal');
+      const toggleModal = (open) => {
+        modal?.classList.toggle('hidden', !open);
+        modal?.classList.toggle('flex', open);
+      };
+      document.getElementById('btn-approve-exec')?.addEventListener('click', () => toggleModal(true));
+      document.getElementById('btn-reject-req')?.addEventListener('click', () => toggleModal(true));
+      document.getElementById('dec-close-btn')?.addEventListener('click', () => toggleModal(false));
+      document.getElementById('dec-cancel-btn')?.addEventListener('click', () => toggleModal(false));
+      document.getElementById('dec-submit-btn')?.addEventListener('click', () => {
+        toggleModal(false);
+        showToast('Scoped authorization decision recorded (illustrative).');
+      });
+      document.getElementById('btn-eval-alt')?.addEventListener('click', () => showToast('Safe alternative sap.vendor.stageBankDraft queued for policy check.'));
+      document.getElementById('btn-req-changes')?.addEventListener('click', () => showToast('Change request sent to skill author.'));
+    });
+  </script>
+
+
+</body></html>

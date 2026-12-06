@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Admin Application Launcher</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col bg-background text-on-background relative overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Subtle Top Ambient Glow -->
+    <div aria-hidden="true" class="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[720px] h-[260px] rounded-full opacity-15" style="background: radial-gradient(circle, #405bff 0%, transparent 70%);"></div>
+
+    <!-- Odoo-Style Compact Top Navigation Bar -->
+    <header class="h-14 border-b border-border-subtle bg-surface/90 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../overview/Overview.html" aria-label="Return to Overview" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-primary-container border border-accent/40 text-accent shrink-0">
+          <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+        </a>
+        <div class="flex items-center gap-2 shrink-0">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMTEwIiBmaWxsPSJub25lIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9InNvdmlhayI+CiAgPCEtLSBzIC0tPgogIDxwYXRoIGQ9Ik00Ni41IDg1LjVjLTE1LjIgMC0yNC44LTcuNC0yNi4yLTE4LjhoMTMuNWMxLjEgNS4yIDUuNCA4LjIgMTIuOCA4LjIgNy4xIDAgMTEuMi0yLjcgMTEuMi02LjggMC00LjEtMy40LTUuOS0xMS41LTcuNGwtNy41LTEuNGMtMTEuOC0yLjItMTcuNi03LjYtMTcuNi0xNi43IDAtMTAuNyA5LjQtMTcuOSAyMy42LTE3LjkgMTQuMSAwIDIzLjEgNi44IDI0LjQgMTcuNkg1NmMtMS4xLTQuNi00LjktNy4yLTExLjItNy4yLTYuNCAwLTEwLjEgMi41LTEwLjEgNi4zIDAgMy43IDMuMSA1LjQgMTAuNiA2LjhsNy42IDEuNGMxMi43IDIuMyAxOC42IDcuNyAxOC42IDE3LjEgMCAxMS41LTkuNiAxOS0yNSAxOVoiIGZpbGw9IiNmZmZmZmYiLz4KICA8IS0tIG86IHBhZGxvY2sgd2l0aCBpbmNvZ25pdG8gaGF0ICYgZ2xhc3NlcyAtLT4KICA8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTg4IDM4VjI4YzAtMTEgOC44LTE5LjUgMTkuNS0xOS41UzEyNyAxNyAxMjcgMjh2MTBoMi41YzUuOCAwIDEwLjUgNC43IDEwLjUgMTAuNXYyNWMwIDYuNi01LjQgMTItMTIgMTJIODdjLTYuNiAwLTEyLTUuNC0xMi0xMnYtMjVDNzUgNDIuNyA3OS43IDM4IDg1LjUgMzhIODhabTkuNS0xMHYxMGgyMFYyOGMwLTUuNS00LjUtMTAtMTAtMTBzLTEwIDQuNS0xMCAxMFptMTAgMTcuNWMtNC44IDAtOC4yIDEuOC05LjIgNi44bC0xLjMgNC4yaDIxbC0xLjMtNC4yYy0xLTUtNC40LTYuOC05LjItNi44Wk04OC41IDU4LjVoMzh2Mi44aC0zOHYtMi44Wm02LjIgNS4yYy0yLjIgMC00IDEuOC00IDR2MS41YzAgMy4yIDIuNiA1LjggNS44IDUuOGgyLjZjMi42IDAgNC44LTEuNyA1LjUtNC4xaDUuOGMuNyAyLjQgMi45IDQuMSA1LjUgNC4xaDIuNmMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSB2IC0tPgogIDxwYXRoIGQ9Ik0xNDQuNSAyNi41aDE1LjJsMTMuOCA0MS44TDE4Ny4zIDI2LjVoMTQuOGwtMjEuMiA1Ny41aC0xNS4ybC0yMS4yLTU3LjVaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSBpOiB2ZXJ0aWNhbCBrZXkgLS0+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMTkuNSAxNmMtNi45IDAtMTIuNSA1LjYtMTIuNSAxMi41IDAgNS41IDMuNiAxMC4yIDguNSAxMS44Vjc5YzAgMi44IDIuMiA1IDUgNXM1LTIuMiA1LTV2LTQuNWg2LjVjMS45IDAgMy41LTEuNiAzLjUtMy41cy0xLjYtMy41LTMuNS0zLjVoLTYuNXYtNS41aDYuNWMxLjkgMCAzLjUtMS42IDMuNS0zLjVzLTEuNi0zLjUtMy41LTMuNWgtNi41VjQwLjNjNC45LTEuNiA4LjUtNi4zIDguNS0xMS44IDAtNi45LTUuNi0xMi41LTEyLjUtMTIuNVptMCA3LjVhNSA1IDAgMSAwIDAgMTAgNSA1IDAgMCAwIDAtMTBaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSBhIC0tPgogIDxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjYxLjIgODUuNWMtMTIgMC0yMC4yLTYuOC0yMC4yLTE3LjIgMC0xMC42IDguNS0xNi40IDIyLjgtMTcuMmwxMS43LS43di0yLjJjMC01LjgtMy43LTktMTAuNS05LTYgMC05LjcgMi40LTEwLjcgNi44aC0xMy4yYzEuMi0xMS4xIDEwLjItMTggMjQuNC0xOCAxNS4xIDAgMjMuOCA3LjUgMjMuOCAyMC41Vjg0aC0xMy40di03LjVjLTMuMyA1LjUtOC40IDktMTQuNyA5Wm00LjEtMTAuOGM2LjIgMCAxMC4yLTQuMiAxMC4yLTEwLjR2LTQuMmwtOS41LjZjLTYuOS40LTEwLjYgMi44LTEwLjYgNy4xIDAgNC4zIDMuNyA2LjkgOS45IDYuOVoiIGZpbGw9IiNmZmZmZmYiLz4KICA8IS0tIGsgLS0+CiAgPHBhdGggZD0iTTI5OSAxMmgxNHY0MS4ybDIyLjgtMjYuN2gxNi41bC0yMi40IDI1LjRMMzU0IDg0aC0xNi42bC0xOC4xLTIzLjUtNi4zIDdWODRoLTE0VjEyWiIgZmlsbD0iI2ZmZmZmZiIvPgo8L3N2Zz4K" alt="soviak" class="h-6 w-auto shrink-0">
+          <span data-design-text-token="mono-sm" class="hidden sm:inline font-mono text-mono-sm text-on-primary-container bg-primary-container border border-accent/30 px-1.5 py-0.5 rounded-sm">ADMIN</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" class="hidden md:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1.5 text-text-secondary hover:text-on-surface">
+          <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Global search...</span>
+          <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
+        </button>
+        <button type="button" class="inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1.5 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Meridian Financial</span>
+        </button>
+        <div role="group" aria-label="Environment selector" class="hidden sm:inline-flex items-center rounded-full bg-background border border-border-subtle p-0.5">
+          <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-on-surface">
+            <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">PROD</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">SANDBOX</span>
+          </button>
+        </div>
+        <a href="../approvals/Approvals.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
+        </a>
+        <a href="../settings/Settings.html" title="Elena Vance — Principal AI SecOps" class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">EV</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Full-Screen Application Launcher -->
+    <main class="flex-1 px-4 py-10 lg:px-8 max-w-4xl w-full mx-auto flex flex-col gap-8 relative z-10">
+
+      <!-- Global Application Search -->
+      <div class="flex flex-col items-center text-center gap-4">
+        <div class="flex items-center gap-2">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-primary-container border border-accent/30 text-on-primary-container px-2.5 py-0.5 rounded-full">ADMIN CONSOLE · VERIFIED RBAC</span>
+        </div>
+        <div class="w-full max-w-md relative">
+          <i data-lucide="search" class="w-4 h-4 text-text-secondary absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+          <input id="app-search" type="search" placeholder="Search applications..." aria-label="Search applications" class="w-full bg-surface border border-border rounded-full pl-10 pr-4 py-2.5 text-body-md text-on-surface placeholder:text-text-secondary focus:border-accent focus:ring-0">
+        </div>
+      </div>
+
+      <!-- Recently Used & Favorites Strip -->
+      <section aria-label="Quick access applications" class="flex flex-wrap items-center justify-center gap-2">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider mr-1">Recent &amp; Favorites:</span>
+        <a href="../approvals/Approvals.html" class="inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-accent px-3 py-1 text-label-sm text-on-surface transition-colors duration-state-change">
+          <i data-lucide="star" class="w-3 h-3 text-accent" aria-hidden="true"></i>
+          <span>Approvals (7)</span>
+        </a>
+        <a href="../policy-engine/PolicyEngine.html" class="inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-accent px-3 py-1 text-label-sm text-on-surface transition-colors duration-state-change">
+          <i data-lucide="shield-check" class="w-3 h-3 text-accent" aria-hidden="true"></i>
+          <span>Policies</span>
+        </a>
+        <a href="../playground/Playground.html" class="inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-accent px-3 py-1 text-label-sm text-on-surface transition-colors duration-state-change">
+          <i data-lucide="terminal" class="w-3 h-3 text-text-secondary" aria-hidden="true"></i>
+          <span>Playground</span>
+        </a>
+      </section>
+
+      <!-- Odoo-Inspired Application Grid -->
+      <section aria-label="Authorized admin applications" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 pt-2">
+
+        <a href="../overview/Overview.html" data-app="overview" class="app-tile group flex flex-col items-center gap-2.5 p-3 rounded-lg hover:bg-surface/70 transition-colors duration-state-change">
+          <span class="w-16 h-16 rounded-lg bg-surface border border-border-subtle group-hover:border-accent group-hover:-translate-y-0.5 flex items-center justify-center transition-all duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-7 h-7 text-accent" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface text-center">Overview</span>
+        </a>
+
+        <a href="../skills-library/SkillsLibrary.html" data-app="skills" class="app-tile group flex flex-col items-center gap-2.5 p-3 rounded-lg hover:bg-surface/70 transition-colors duration-state-change">
+          <span class="w-16 h-16 rounded-lg bg-surface border border-border-subtle group-hover:border-accent group-hover:-translate-y-0.5 flex items-center justify-center transition-all duration-state-change">
+            <i data-lucide="blocks" class="w-7 h-7 text-on-surface group-hover:text-accent" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface text-center">Skills</span>
+        </a>
+
+        <a href="../skill-studio/SkillStudio.html" data-app="skill studio" class="app-tile group flex flex-col items-center gap-2.5 p-3 rounded-lg hover:bg-surface/70 transition-colors duration-state-change">
+          <span class="w-16 h-16 rounded-lg bg-surface border border-border-subtle group-hover:border-accent group-hover:-translate-y-0.5 flex items-center justify-center transition-all duration-state-change">
+            <i data-lucide="code-2" class="w-7 h-7 text-on-surface group-hover:text-accent" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface text-center">Skill Studio</span>
+        </a>
+
+        <a href="../workflows/WorkflowsLibrary.html" data-app="workflows" class="app-tile group flex flex-col items-center gap-2.5 p-3 rounded-lg hover:bg-surface/70 transition-colors duration-state-change">
+          <span class="w-16 h-16 rounded-lg bg-surface border border-border-subtle group-hover:border-accent group-hover:-translate-y-0.5 flex items-center justify-center transition-all duration-state-change">
+            <i data-lucide="git-branch" class="w-7 h-7 text-on-surface group-hover:text-accent" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface text-center">Workflows</span>
+        </a>
+
+        <a href="../policy-engine/PolicyEngine.html" data-app="policies" class="app-tile group flex flex-col items-center gap-2.5 p-3 rounded-lg hover:bg-surface/70 transition-colors duration-state-change">
+          <span class="w-16 h-16 rounded-lg bg-surface border border-border-subtle group-hover:border-accent group-hover:-translate-y-0.5 flex items-center justify-center transition-all duration-state-change">
+            <i data-lucide="shield-check" class="w-7 h-7 text-accent" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface text-center">Policies</span>
+        </a>
+
+        <a href="../approvals/Approvals.html" data-app="approvals" class="app-tile group flex flex-col items-center gap-2.5 p-3 rounded-lg hover:bg-surface/70 transition-colors duration-state-change relative">
+          <span class="w-16 h-16 rounded-lg bg-surface border border-border-subtle group-hover:border-accent group-hover:-translate-y-0.5 flex items-center justify-center transition-all duration-state-change relative">
+            <i data-lucide="check-square" class="w-7 h-7 text-review-text" aria-hidden="true"></i>
+            <span class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-mono text-label-sm flex items-center justify-center tabular-nums">7</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface text-center">Approvals</span>
+        </a>
+
+        <a href="../activity/Activity.html" data-app="activity" class="app-tile group flex flex-col items-center gap-2.5 p-3 rounded-lg hover:bg-surface/70 transition-colors duration-state-change">
+          <span class="w-16 h-16 rounded-lg bg-surface border border-border-subtle group-hover:border-accent group-hover:-translate-y-0.5 flex items-center justify-center transition-all duration-state-change">
+            <i data-lucide="activity" class="w-7 h-7 text-on-surface group-hover:text-accent" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface text-center">Activity</span>
+        </a>
+
+        <a href="../connections/Connections.html" data-app="connections" class="app-tile group flex flex-col items-center gap-2.5 p-3 rounded-lg hover:bg-surface/70 transition-colors duration-state-change">
+          <span class="w-16 h-16 rounded-lg bg-surface border border-border-subtle group-hover:border-accent group-hover:-translate-y-0.5 flex items-center justify-center transition-all duration-state-change">
+            <i data-lucide="plug-zap" class="w-7 h-7 text-on-surface group-hover:text-accent" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface text-center">Connections</span>
+        </a>
+
+        <a href="../playground/Playground.html" data-app="playground" class="app-tile group flex flex-col items-center gap-2.5 p-3 rounded-lg hover:bg-surface/70 transition-colors duration-state-change">
+          <span class="w-16 h-16 rounded-lg bg-surface border border-border-subtle group-hover:border-accent group-hover:-translate-y-0.5 flex items-center justify-center transition-all duration-state-change">
+            <i data-lucide="terminal" class="w-7 h-7 text-on-surface group-hover:text-accent" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface text-center">Playground</span>
+        </a>
+
+        <a href="../settings/Settings.html" data-app="settings" class="app-tile group flex flex-col items-center gap-2.5 p-3 rounded-lg hover:bg-surface/70 transition-colors duration-state-change">
+          <span class="w-16 h-16 rounded-lg bg-surface border border-border-subtle group-hover:border-accent group-hover:-translate-y-0.5 flex items-center justify-center transition-all duration-state-change">
+            <i data-lucide="settings" class="w-7 h-7 text-text-secondary group-hover:text-accent" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface text-center">Settings</span>
+        </a>
+
+      </section>
+
+      <footer class="pt-6 border-t border-border-subtle flex flex-wrap items-center justify-between gap-2 text-label-sm text-text-secondary">
+        <span>Showing 10 applications authorized for Principal AI SecOps (backend-enforced).</span>
+        <a href="../login/Login.html" class="text-accent hover:underline">Switch role / Sign out</a>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+    const searchInput = document.getElementById('app-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('.app-tile').forEach((tile) => {
+          tile.classList.toggle('hidden', q && !tile.dataset.app.includes(q));
+        });
+      });
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Activity &amp; Audit Trail</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Main Workspace Area (Odoo-Inspired Horizontal Application Shell) -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="../launcher/AdminLauncher.html" title="Open Application Launcher" aria-label="Open Application Launcher" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
+            <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+          <a href="../launcher/AdminLauncher.html" class="flex items-center gap-2 shrink-0">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA5MiIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJzb3ZpYWsgaWNvbiI+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC41IDM0LjVWMjQuNWMwLTExIDguOC0xOS41IDE5LjUtMTkuNXMxOS41IDguNSAxOS41IDE5LjV2MTBINjJjNS44IDAgMTAuNSA0LjcgMTAuNSAxMC41djI1YzAgNi42LTUuNCAxMi0xMiAxMmgtNDFjLTYuNiAwLTEyLTUuNC0xMi0xMlY0NWMwLTUuOCA0LjctMTAuNSAxMC41LTEwLjVoMi41Wm05LjUtMTB2MTBoMjB2LTEwYzAtNS41LTQuNS0xMC0xMC0xMHMtMTAgNC41LTEwIDEwWk00MCA0MmMtNC44IDAtOC4yIDEuOC05LjIgNi44TDI5LjUgNTNoMjFsLTEuMy00LjJjLTEtNS00LjQtNi44LTkuMi02LjhaTTIxIDU1aDM4djIuOEgyMVY1NVptNi4yIDUuMmMtMi4yIDAtNCAxLjgtNCA0djEuNWMwIDMuMiAyLjYgNS44IDUuOCA1LjhoMi42YzIuNiAwIDQuOC0xLjcgNS41LTQuMWg1LjhjLjcgMi40IDIuOSA0LjEgNS41IDQuMUg1MWMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=" alt="soviak" class="w-5 h-5 shrink-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">Governance</span>
+          </a>
+          <span class="hidden md:inline-block h-4 w-px bg-border-subtle shrink-0" aria-hidden="true"></span>
+          <nav aria-label="Application contextual navigation" class="hidden md:flex items-center gap-1 overflow-x-auto">
+            <a href="../policy-engine/PolicyEngine.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Policies</span></a>
+            <a href="../approvals/Approvals.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Approvals</span></a>
+            <a href="../activity/Activity.html" class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Activity</span></a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="hidden xl:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface">
+            <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Search...</span>
+            <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
+          </button>
+          <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Meridian Financial</span>
+          </button>
+          <div role="group" aria-label="Environment selector" class="hidden sm:inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5 shrink-0">
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-on-surface">
+              <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">PROD</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">SANDBOX</span>
+            </button>
+          </div>
+          <a href="../approvals/Approvals.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
+          </a>
+          <a href="../settings/Settings.html" title="Elena Vance — Principal AI SecOps" class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0"><span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">EV</span></a>
+        </div>
+      </header>
+
+      <!-- Main Activity Content -->
+      <main class="flex-1 px-4 py-5 lg:px-6 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Header -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">Activity</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-0.5 text-pretty">
+              Every action. Every decision. Full visibility.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
+            <button id="btn-live-toggle" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-allow-surface border border-allow-border px-3 py-1.5 font-mono text-mono-sm text-allow-text whitespace-nowrap">
+              <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+              <span>Live Feed: ON</span>
+            </button>
+            <select aria-label="Date range" class="rounded-full bg-surface border border-border-subtle px-3 py-1.5 font-label text-label-md text-on-surface">
+              <option>Last 24h</option>
+              <option>Last 7d</option>
+              <option>Last 30d</option>
+            </select>
+            <button id="btn-export-audit" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-3.5 py-1.5 font-label text-label-md text-on-surface hover:border-accent whitespace-nowrap">
+              <i data-lucide="file-text" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Export Audit Logs</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Operational Summary Strip (6 Compact Metrics) -->
+        <section aria-label="Operational summary" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 items-stretch">
+          <article class="rounded-md bg-surface border border-border-subtle p-3.5 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-sm text-text-secondary">Total executions</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">148,920</span>
+          </article>
+          <article class="rounded-md bg-surface border border-border-subtle p-3.5 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-sm text-allow-text">Allowed actions</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">140,282</span>
+          </article>
+          <article class="rounded-md bg-surface border border-border-subtle p-3.5 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-sm text-review-text">Pending approvals</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">7</span>
+          </article>
+          <article class="rounded-md bg-surface border border-border-subtle p-3.5 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-sm text-deny-text">Blocked actions</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">314</span>
+          </article>
+          <article class="rounded-md bg-surface border border-border-subtle p-3.5 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-sm text-text-secondary">Execution failures</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">18</span>
+          </article>
+          <article class="rounded-md bg-surface border border-border-subtle p-3.5 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-sm text-text-secondary">Avg eval latency</span>
+            <span class="font-headline text-headline-md text-accent tabular-nums">4.2ms</span>
+          </article>
+        </section>
+
+        <!-- Execution Activity Chart -->
+        <section aria-label="Execution activity chart" class="rounded-lg bg-surface border border-border-subtle p-4 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <h2 class="font-title text-title-sm text-on-surface">Decision Telemetry</h2>
+              <div class="flex items-center gap-3 font-mono text-label-sm">
+                <span class="inline-flex items-center gap-1 text-allow-text"><span class="w-2 h-2 rounded-full bg-allow"></span>ALLOW</span>
+                <span class="inline-flex items-center gap-1 text-review-text"><span class="w-2 h-2 rounded-full bg-review"></span>REVIEW</span>
+                <span class="inline-flex items-center gap-1 text-deny-text"><span class="w-2 h-2 rounded-full bg-deny"></span>DENY</span>
+              </div>
+            </div>
+            <div class="inline-flex items-center rounded-full bg-background border border-border-subtle p-0.5">
+              <button type="button" class="rounded-full px-2.5 py-0.5 font-mono text-label-sm text-text-secondary">1h</button>
+              <button type="button" class="rounded-full bg-surface-elevated border border-border px-2.5 py-0.5 font-mono text-label-sm text-on-surface">24h</button>
+              <button type="button" class="rounded-full px-2.5 py-0.5 font-mono text-label-sm text-text-secondary">7d</button>
+            </div>
+          </div>
+
+          <!-- Clean Observability Bar Chart SVG -->
+          <div class="w-full h-28 flex items-end gap-1.5 pt-2 border-t border-border-subtle">
+            <div class="flex-1 bg-allow/70 rounded-t-sm h-[62%]"></div>
+            <div class="flex-1 bg-allow/70 rounded-t-sm h-[74%]"></div>
+            <div class="flex-1 bg-allow/70 rounded-t-sm h-[68%]"></div>
+            <div class="flex-1 bg-allow/70 rounded-t-sm h-[85%]"></div>
+            <div class="flex-1 bg-review/80 rounded-t-sm h-[42%]"></div>
+            <div class="flex-1 bg-allow/70 rounded-t-sm h-[90%]"></div>
+            <div class="flex-1 bg-allow/70 rounded-t-sm h-[78%]"></div>
+            <div class="flex-1 bg-deny/80 rounded-t-sm h-[30%]"></div>
+            <div class="flex-1 bg-allow/70 rounded-t-sm h-[82%]"></div>
+            <div class="flex-1 bg-allow/70 rounded-t-sm h-[94%]"></div>
+            <div class="flex-1 bg-allow/70 rounded-t-sm h-[70%]"></div>
+            <div class="flex-1 bg-allow/70 rounded-t-sm h-[88%]"></div>
+          </div>
+        </section>
+
+        <!-- Activity Table & Filters -->
+        <section aria-label="Audit trail table" class="rounded-lg bg-surface border border-border-subtle flex flex-col">
+          <div class="p-4 border-b border-border-subtle flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
+              <div class="relative flex-1 min-w-[200px] max-w-xs">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                <input id="act-search" type="search" placeholder="Search execution ID, skill, policy..." aria-label="Search activity" class="w-full rounded-full bg-background border border-border-subtle pl-8 pr-3 py-1.5 text-body-sm text-on-surface placeholder:text-text-secondary focus:border-accent focus:ring-1 focus:ring-accent">
+              </div>
+
+              <div role="group" aria-label="Decision filter" class="inline-flex items-center rounded-full bg-background border border-border-subtle p-0.5 shrink-0">
+                <button type="button" data-dec="ALL" class="dec-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 font-label text-label-md text-on-surface">All</button>
+                <button type="button" data-dec="ALLOW" class="dec-btn rounded-full px-2.5 py-1 font-mono text-mono-sm text-text-secondary hover:text-on-surface">ALLOW</button>
+                <button type="button" data-dec="REVIEW" class="dec-btn rounded-full px-2.5 py-1 font-mono text-mono-sm text-text-secondary hover:text-on-surface">REVIEW</button>
+                <button type="button" data-dec="DENY" class="dec-btn rounded-full px-2.5 py-1 font-mono text-mono-sm text-text-secondary hover:text-on-surface">DENY</button>
+              </div>
+
+              <select aria-label="Filter by system" class="rounded-full bg-background border border-border-subtle px-3 py-1.5 text-label-md text-on-surface">
+                <option>System: All</option>
+                <option>Slack Grid</option>
+                <option>MS Teams</option>
+                <option>SAP S/4HANA</option>
+                <option>Okta</option>
+              </select>
+            </div>
+
+            <!-- State Preview Switcher -->
+            <div role="group" aria-label="Feed state preview" class="inline-flex items-center rounded-full bg-background border border-border-subtle p-0.5 self-start xl:self-auto shrink-0">
+              <button type="button" data-astate="live" class="astate-btn rounded-full bg-surface-elevated border border-border px-2.5 py-0.5 font-mono text-mono-sm text-on-surface">Live</button>
+              <button type="button" data-astate="paused" class="astate-btn rounded-full px-2.5 py-0.5 font-mono text-mono-sm text-text-secondary">Paused</button>
+              <button type="button" data-astate="loading" class="astate-btn rounded-full px-2.5 py-0.5 font-mono text-mono-sm text-text-secondary">Loading</button>
+              <button type="button" data-astate="empty" class="astate-btn rounded-full px-2.5 py-0.5 font-mono text-mono-sm text-text-secondary">Empty</button>
+              <button type="button" data-astate="error" class="astate-btn rounded-full px-2.5 py-0.5 font-mono text-mono-sm text-text-secondary">Error</button>
+            </div>
+          </div>
+
+          <div id="act-live" class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border-subtle bg-surface-elevated/40 whitespace-nowrap">
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Timestamp</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Execution ID</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Skill / Agent</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Operation</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">System</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Decision</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary">Outcome</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary text-right">Latency</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-md text-text-secondary text-right">Details</th>
+                </tr>
+              </thead>
+              <tbody id="act-tbody" class="divide-y divide-border-subtle">
+                <tr data-dec="ALLOW" class="act-row cursor-pointer hover:bg-surface-elevated/50 transition-colors">
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-text-secondary tabular-nums whitespace-nowrap">02:44:12.104</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-on-surface">exec_99201a</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-on-surface">slack.incident.page_oncall</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-text-secondary">chat.postMessage</td>
+                  <td class="px-4 py-2.5 font-body text-body-sm text-text-secondary whitespace-nowrap">Slack Grid</td>
+                  <td class="px-4 py-2.5"><span class="rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 font-mono text-mono-sm text-allow-text">ALLOW</span></td>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-on-surface">Succeeded</td>
+                  <td class="px-4 py-2.5 text-right font-mono text-mono-sm text-text-secondary tabular-nums">3.8ms</td>
+                  <td class="px-4 py-2.5 text-right"><button type="button" class="inspect-ev-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-md text-on-surface hover:border-accent">Inspect</button></td>
+                </tr>
+
+                <tr data-dec="REVIEW" class="act-row cursor-pointer bg-review-surface/15 hover:bg-review-surface/30 transition-colors">
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-text-secondary tabular-nums whitespace-nowrap">02:41:08.442</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-on-surface">exec_99184c</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-on-surface">procurement.supplier_val</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-text-secondary">sap.upsertBankRouting</td>
+                  <td class="px-4 py-2.5 font-body text-body-sm text-text-secondary whitespace-nowrap">SAP S/4HANA</td>
+                  <td class="px-4 py-2.5"><span class="rounded-full bg-review-surface border border-review-border px-2.5 py-0.5 font-mono text-mono-sm text-review-text">REVIEW</span></td>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-review-text">Deferred (Conflict)</td>
+                  <td class="px-4 py-2.5 text-right font-mono text-mono-sm text-text-secondary tabular-nums">5.1ms</td>
+                  <td class="px-4 py-2.5 text-right"><button type="button" class="inspect-ev-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-md text-on-surface hover:border-accent">Inspect</button></td>
+                </tr>
+
+                <tr data-dec="DENY" class="act-row cursor-pointer hover:bg-surface-elevated/50 transition-colors">
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-text-secondary tabular-nums whitespace-nowrap">02:38:55.019</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-on-surface">exec_99162f</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-on-surface">okta.access.grant_admin</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-text-secondary">iam.assignRole</td>
+                  <td class="px-4 py-2.5 font-body text-body-sm text-text-secondary whitespace-nowrap">Okta</td>
+                  <td class="px-4 py-2.5"><span class="rounded-full bg-deny-surface border border-deny-border px-2.5 py-0.5 font-mono text-mono-sm text-deny-text">DENY</span></td>
+                  <td class="px-4 py-2.5 font-mono text-mono-sm text-deny-text">Blocked pre-exec</td>
+                  <td class="px-4 py-2.5 text-right font-mono text-mono-sm text-text-secondary tabular-nums">2.9ms</td>
+                  <td class="px-4 py-2.5 text-right"><button type="button" class="inspect-ev-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-label-md text-on-surface hover:border-accent">Inspect</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="act-paused" class="hidden p-4 bg-review-surface/30 border-t border-review-border flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-review-text">Live feed paused by operator. 14 new events buffered.</span>
+            <button id="btn-resume-feed" type="button" class="rounded-full bg-primary text-on-primary px-3 py-1 text-label-sm">Resume</button>
+          </div>
+          <div id="act-loading" class="hidden p-4 flex flex-col gap-2" aria-busy="true">
+            <div class="h-10 rounded-DEFAULT bg-surface-elevated animate-pulse"></div>
+            <div class="h-10 rounded-DEFAULT bg-surface-elevated/70 animate-pulse"></div>
+          </div>
+          <div id="act-empty" class="hidden p-10 text-center">
+            <p class="font-title text-title-sm text-on-surface">No execution events match your filter</p>
+          </div>
+          <div id="act-error" class="hidden p-10 text-center">
+            <p class="font-title text-title-sm text-deny-text">Telemetry stream disconnected (illustrative error state)</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Right-Side Execution Inspector Drawer -->
+    <aside id="exec-inspector" aria-label="Execution Inspector" class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-surface border-l border-border shadow-2xl flex flex-col transform translate-x-full transition-transform duration-surface-enter">
+      <div class="p-4 border-b border-border-subtle flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="insp-id" class="font-mono text-mono-md text-on-surface">exec_99184c</span>
+            <span id="insp-badge" class="rounded-full bg-review-surface border border-review-border px-2 py-0.5 font-mono text-label-sm text-review-text">REVIEW</span>
+          </div>
+          <p class="font-mono text-mono-sm text-text-secondary mt-0.5 truncate">corr_id: tr_01948a2f · contract: sha256:7d8e…41a2</p>
+        </div>
+        <button id="insp-close-btn" type="button" aria-label="Close inspector" class="w-8 h-8 rounded-full bg-surface-elevated border border-border-subtle flex items-center justify-center text-text-secondary hover:text-on-surface">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
+        <!-- Operational Conflict Expandable Summary -->
+        <div class="rounded-md bg-review-surface/30 border border-review-border p-3.5 flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-review-text uppercase">Operational Conflict Detected</span>
+          <p class="font-body text-body-sm text-on-surface">Concurrent write to <span class="font-mono text-accent">SAP_LEDGER_WRITE_POOL</span> triggered invariant <span class="font-mono text-on-surface">inv_shared_lock_04</span>.</p>
+          <p class="font-mono text-mono-sm text-text-secondary">Action deferred → Proposed safe sequence: Slot 2 after exec_99180b.</p>
+        </div>
+
+        <!-- Masked Payload Viewer -->
+        <div class="rounded-md bg-background border border-border-subtle overflow-hidden">
+          <div class="px-3 py-2 border-b border-border-subtle bg-surface-elevated/40 flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-on-surface">Payload (PII Masked)</span>
+            <button id="btn-copy-payload" type="button" class="font-label text-label-sm text-accent hover:underline">Copy JSON</button>
+          </div>
+          <pre class="p-3 font-mono text-mono-sm text-text-secondary overflow-x-auto"><code>{
+  <span class="text-accent">&#34;tool&#34;</span>: <span class="text-allow-text">&#34;sap.vendor.upsertBankRouting&#34;</span>,
+  <span class="text-accent">&#34;iban&#34;</span>: <span class="text-review-text">&#34;DE89••••••••4401&#34;</span>,
+  <span class="text-accent">&#34;policy&#34;</span>: <span class="text-allow-text">&#34;pol_sap_ledger_lock@v1.3.0&#34;</span>,
+  <span class="text-accent">&#34;safe_alt&#34;</span>: <span class="text-allow-text">&#34;sap.vendor.stageBankDraft&#34;</span>
+}</code></pre>
+        </div>
+
+        <!-- Vertical Execution Timeline (9 Steps) -->
+        <div class="rounded-md bg-surface-elevated border border-border-subtle p-3.5 flex flex-col gap-2.5">
+          <span class="font-label text-label-sm text-text-secondary uppercase">Execution Timeline</span>
+          <ol class="flex flex-col gap-2 border-l border-border pl-3 ml-1 font-mono text-mono-sm">
+            <li class="flex justify-between"><span class="text-on-surface">1. Action requested</span><span class="text-text-secondary">0.0ms</span></li>
+            <li class="flex justify-between"><span class="text-on-surface">2. Contract identified</span><span class="text-text-secondary">0.4ms</span></li>
+            <li class="flex justify-between"><span class="text-on-surface">3. Policy evaluated</span><span class="text-text-secondary">2.1ms</span></li>
+            <li class="flex justify-between"><span class="text-on-surface">4. Context checked</span><span class="text-text-secondary">3.2ms</span></li>
+            <li class="flex justify-between"><span class="text-review-text">5. Decision issued (REVIEW)</span><span class="text-text-secondary">3.8ms</span></li>
+            <li class="flex justify-between"><span class="text-on-surface">6. Safe alternative proposed</span><span class="text-text-secondary">4.3ms</span></li>
+            <li class="flex justify-between"><span class="text-text-secondary">7. Execution deferred</span><span class="text-text-secondary">—</span></li>
+            <li class="flex justify-between"><span class="text-on-surface">8. Result recorded</span><span class="text-text-secondary">4.8ms</span></li>
+            <li class="flex justify-between"><span class="text-allow-text">9. Audit evidence generated</span><span class="text-text-secondary">5.1ms</span></li>
+          </ol>
+        </div>
+
+        <!-- Audit Integrity -->
+        <div class="rounded-md bg-surface-elevated border border-border-subtle p-3 flex items-center justify-between">
+          <span class="font-label text-label-sm text-text-secondary">Evidence status (illustrative)</span>
+          <span class="font-mono text-mono-sm text-allow-text">Recorded · aud_90e8b</span>
+        </div>
+      </div>
+    </aside>
+
+    <div id="toast-feedback" role="status" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-full bg-allow-surface border border-allow-border px-4 py-2.5 text-allow-text shadow-lg">
+      <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+      <span id="toast-message" class="font-label text-label-md">Action completed.</span>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const toggleSidebar = (open) => {
+        sidebar?.classList.toggle('-translate-x-full', !open);
+        backdrop?.classList.toggle('hidden', !open);
+      };
+      document.getElementById('sidebar-open-btn')?.addEventListener('click', () => toggleSidebar(true));
+      document.getElementById('sidebar-close-btn')?.addEventListener('click', () => toggleSidebar(false));
+      backdrop?.addEventListener('click', () => toggleSidebar(false));
+
+      const toast = document.getElementById('toast-feedback');
+      const toastMsg = document.getElementById('toast-message');
+      const showToast = (msg) => {
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('inline-flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('inline-flex');
+        }, 3000);
+      };
+
+      // Decision filter
+      const decBtns = document.querySelectorAll('.dec-btn');
+      const rows = document.querySelectorAll('.act-row');
+      decBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          const target = b.getAttribute('data-dec');
+          decBtns.forEach((x) => {
+            const active = x.getAttribute('data-dec') === target;
+            x.classList.toggle('bg-surface-elevated', active);
+            x.classList.toggle('border', active);
+            x.classList.toggle('border-border', active);
+            x.classList.toggle('text-on-surface', active);
+            x.classList.toggle('text-text-secondary', !active);
+          });
+          rows.forEach((r) => r.classList.toggle('hidden', target !== 'ALL' && r.getAttribute('data-dec') !== target));
+        });
+      });
+
+      // State switcher
+      const aBtns = document.querySelectorAll('.astate-btn');
+      const setState = (s) => {
+        aBtns.forEach((x) => {
+          const active = x.getAttribute('data-astate') === s;
+          x.classList.toggle('bg-surface-elevated', active);
+          x.classList.toggle('border', active);
+          x.classList.toggle('border-border', active);
+          x.classList.toggle('text-on-surface', active);
+          x.classList.toggle('text-text-secondary', !active);
+        });
+        document.getElementById('act-live').classList.toggle('hidden', s !== 'live' && s !== 'paused');
+        document.getElementById('act-paused').classList.toggle('hidden', s !== 'paused');
+        document.getElementById('act-loading').classList.toggle('hidden', s !== 'loading');
+        document.getElementById('act-empty').classList.toggle('hidden', s !== 'empty');
+        document.getElementById('act-error').classList.toggle('hidden', s !== 'error');
+      };
+      aBtns.forEach((b) => b.addEventListener('click', () => setState(b.getAttribute('data-astate'))));
+      document.getElementById('btn-resume-feed')?.addEventListener('click', () => setState('live'));
+      document.getElementById('btn-live-toggle')?.addEventListener('click', () => setState('paused'));
+
+      // Inspector drawer
+      const inspector = document.getElementById('exec-inspector');
+      document.querySelectorAll('.inspect-ev-btn').forEach((b) => {
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          inspector?.classList.remove('translate-x-full');
+        });
+      });
+      rows.forEach((r) => r.addEventListener('click', () => inspector?.classList.remove('translate-x-full')));
+      document.getElementById('insp-close-btn')?.addEventListener('click', () => inspector?.classList.add('translate-x-full'));
+      document.getElementById('btn-copy-payload')?.addEventListener('click', () => showToast('Masked JSON payload copied.'));
+      document.getElementById('btn-export-audit')?.addEventListener('click', () => showToast('Use the Stitch canvas Export toolbar for project artifacts.'));
+    });
+  </script>
+
+
+</body></html>

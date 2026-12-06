@@ -1,0 +1,602 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVIAK — Settings &amp; Organization</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0e0e0e',
+        'on-background': '#ffffff',
+        'surface': '#191919',
+        'on-surface': '#ffffff',
+        'surface-elevated': '#242424',
+        'on-surface-elevated': '#ffffff',
+        'surface-hover': '#2c2c2e',
+        'border': '#414042',
+        'border-subtle': '#29292b',
+        'text-secondary': '#a7a9ac',
+        'text-muted': '#7c7e82',
+        'primary': '#405bff',
+        'on-primary': '#ffffff',
+        'primary-container': '#161d42',
+        'on-primary-container': '#bbc3ff',
+        'accent': '#7084ff',
+        'on-accent': '#0e0e0e',
+        'allow': '#22c55e',
+        'on-allow': '#052e16',
+        'allow-surface': '#0d2618',
+        'allow-text': '#4ade80',
+        'allow-border': '#166534',
+        'review': '#f59e0b',
+        'on-review': '#451a03',
+        'review-surface': '#291c07',
+        'review-text': '#fbbf24',
+        'review-border': '#854d0e',
+        'deny': '#ef4444',
+        'on-deny': '#3C0909',
+        'deny-surface': '#2b1011',
+        'deny-text': '#f87171',
+        'deny-border': '#991b1b',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex bg-background text-on-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Main Workspace Area (Odoo-Inspired Horizontal Application Shell) -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="../launcher/AdminLauncher.html" title="Open Application Launcher" aria-label="Open Application Launcher" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
+            <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+          <a href="../launcher/AdminLauncher.html" class="flex items-center gap-2 shrink-0">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA5MiIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJzb3ZpYWsgaWNvbiI+CiAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMC41IDM0LjVWMjQuNWMwLTExIDguOC0xOS41IDE5LjUtMTkuNXMxOS41IDguNSAxOS41IDE5LjV2MTBINjJjNS44IDAgMTAuNSA0LjcgMTAuNSAxMC41djI1YzAgNi42LTUuNCAxMi0xMiAxMmgtNDFjLTYuNiAwLTEyLTUuNC0xMi0xMlY0NWMwLTUuOCA0LjctMTAuNSAxMC41LTEwLjVoMi41Wm05LjUtMTB2MTBoMjB2LTEwYzAtNS41LTQuNS0xMC0xMC0xMHMtMTAgNC41LTEwIDEwWk00MCA0MmMtNC44IDAtOC4yIDEuOC05LjIgNi44TDI5LjUgNTNoMjFsLTEuMy00LjJjLTEtNS00LjQtNi44LTkuMi02LjhaTTIxIDU1aDM4djIuOEgyMVY1NVptNi4yIDUuMmMtMi4yIDAtNCAxLjgtNCA0djEuNWMwIDMuMiAyLjYgNS44IDUuOCA1LjhoMi42YzIuNiAwIDQuOC0xLjcgNS41LTQuMWg1LjhjLjcgMi40IDIuOSA0LjEgNS41IDQuMUg1MWMzLjIgMCA1LjgtMi42IDUuOC01Ljh2LTEuNWMwLTIuMi0xLjgtNC00LTRoLTYuOGMtMS44IDAtMy4zIDEuMS0zLjggMi44aC00LjRjLS41LTEuNy0yLTIuOC0zLjgtMi44aC02LjhaIiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=" alt="soviak" class="w-5 h-5 shrink-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface whitespace-nowrap">Settings</span>
+          </a>
+          <span class="hidden md:inline-block h-4 w-px bg-border-subtle shrink-0" aria-hidden="true"></span>
+          <nav aria-label="Application contextual navigation" class="hidden md:flex items-center gap-1 overflow-x-auto">
+            <a href="../settings/Settings.html" class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface whitespace-nowrap"><span data-design-text-token="label-md" class="font-label text-label-md">Organization</span></a>
+            <a href="../launcher/AdminLauncher.html" class="px-2.5 py-1 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 whitespace-nowrap transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Launcher</span></a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="hidden xl:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 text-text-secondary hover:text-on-surface">
+            <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Search...</span>
+            <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
+          </button>
+          <button type="button" class="hidden lg:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Meridian Financial</span>
+          </button>
+          <div role="group" aria-label="Environment selector" class="hidden sm:inline-flex items-center rounded-full bg-surface border border-border-subtle p-0.5 shrink-0">
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated border border-border px-2 py-0.5 text-on-surface">
+              <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">PROD</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-text-secondary hover:text-on-surface">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">SANDBOX</span>
+            </button>
+          </div>
+          <a href="../approvals/Approvals.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
+          </a>
+          <a href="../settings/Settings.html" title="Elena Vance — Principal AI SecOps" class="w-8 h-8 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center shrink-0"><span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">EV</span></a>
+        </div>
+      </header>
+
+      <!-- Main Settings Content -->
+      <main class="flex-1 px-4 py-5 lg:px-6 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Header -->
+        <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-border-subtle pb-4">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">Settings</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-1">Manage your organization, infrastructure and governance preferences.</p>
+          </div>
+
+          <!-- Operational State Preview Switcher -->
+          <div role="group" aria-label="Settings state preview" class="inline-flex flex-wrap items-center rounded-full bg-surface border border-border-subtle p-0.5 self-start">
+            <button type="button" data-sstate="live" class="sstate-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Live</span></button>
+            <button type="button" data-sstate="unsaved" class="sstate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Unsaved</span></button>
+            <button type="button" data-sstate="loading" class="sstate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Loading</span></button>
+            <button type="button" data-sstate="empty" class="sstate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Empty</span></button>
+            <button type="button" data-sstate="perm_denied" class="sstate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Perm Denied</span></button>
+            <button type="button" data-sstate="config_error" class="sstate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Config Error</span></button>
+          </div>
+        </section>
+
+        <!-- Unsaved Changes Banner (Hidden unless unsaved state) -->
+        <div id="unsaved-banner" class="hidden rounded-md bg-review-surface border border-review-border px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-review-text shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">You have unsaved configuration changes in General preferences.</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="setSettingsState(&#39;live&#39;)" class="rounded-full bg-surface border border-border px-3 py-1 text-label-sm text-on-surface">Discard</button>
+            <button type="button" onclick="setSettingsState(&#39;live&#39;)" class="rounded-full bg-primary text-on-primary px-3 py-1 text-label-sm">Save Changes</button>
+          </div>
+        </div>
+
+        <!-- Secondary Sidebar + Active Settings Panel -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+          <!-- Secondary Settings Navigation (3 cols) -->
+          <nav aria-label="Settings sections" class="lg:col-span-3 bg-surface border border-border-subtle rounded-md p-2 flex flex-row lg:flex-col gap-1 overflow-x-auto">
+            <button type="button" data-stab="general" class="stab-btn flex items-center gap-2.5 px-3 py-2 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface text-left whitespace-nowrap">
+              <i data-lucide="sliders" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">General</span>
+            </button>
+            <button type="button" data-stab="organization" class="stab-btn flex items-center gap-2.5 px-3 py-2 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 text-left whitespace-nowrap">
+              <i data-lucide="building-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Organization</span>
+            </button>
+            <button type="button" data-stab="members" class="stab-btn flex items-center gap-2.5 px-3 py-2 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 text-left whitespace-nowrap">
+              <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Members &amp; Roles</span>
+            </button>
+            <button type="button" data-stab="security" class="stab-btn flex items-center gap-2.5 px-3 py-2 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 text-left whitespace-nowrap">
+              <i data-lucide="lock" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Security</span>
+            </button>
+            <button type="button" data-stab="environments" class="stab-btn flex items-center gap-2.5 px-3 py-2 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 text-left whitespace-nowrap">
+              <i data-lucide="layers" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Environments</span>
+            </button>
+            <button type="button" data-stab="apikeys" class="stab-btn flex items-center gap-2.5 px-3 py-2 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 text-left whitespace-nowrap">
+              <i data-lucide="key-round" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">API Keys</span>
+            </button>
+            <button type="button" data-stab="notifications" class="stab-btn flex items-center gap-2.5 px-3 py-2 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 text-left whitespace-nowrap">
+              <i data-lucide="bell" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Notifications</span>
+            </button>
+            <button type="button" data-stab="privacy" class="stab-btn flex items-center gap-2.5 px-3 py-2 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 text-left whitespace-nowrap">
+              <i data-lucide="database" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Data &amp; Privacy</span>
+            </button>
+            <button type="button" data-stab="deployment" class="stab-btn flex items-center gap-2.5 px-3 py-2 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 text-left whitespace-nowrap">
+              <i data-lucide="server" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Deployment</span>
+            </button>
+            <button type="button" data-stab="usage" class="stab-btn flex items-center gap-2.5 px-3 py-2 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 text-left whitespace-nowrap">
+              <i data-lucide="gauge" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Usage &amp; Billing</span>
+            </button>
+          </nav>
+
+          <!-- Main Settings Panels (9 cols) -->
+          <div class="lg:col-span-9 flex flex-col gap-4 min-w-0">
+
+            <!-- 1. GENERAL -->
+            <section id="spanel-general" class="spanel bg-surface border border-border-subtle rounded-md p-5 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">General</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Workspace identity, regional defaults, and operator preferences.</p>
+                </div>
+                <button type="button" class="rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md hover:bg-accent hover:text-on-accent">Save Preferences</button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="org-name" data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Organization Name</label>
+                  <input id="org-name" type="text" value="Meridian Financial" class="bg-surface-elevated border border-border-subtle rounded-DEFAULT px-3 py-2 text-body-sm text-on-surface focus:border-accent focus:ring-0">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="ws-id" data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Workspace Identifier</label>
+                  <input id="ws-id" type="text" value="org_meridian" readonly class="bg-background border border-border-subtle rounded-DEFAULT px-3 py-2 font-mono text-mono-sm text-text-secondary">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="def-lang" data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Default Language</label>
+                  <select id="def-lang" class="bg-surface-elevated border border-border-subtle rounded-DEFAULT px-3 py-2 text-body-sm text-on-surface focus:border-accent focus:ring-0">
+                    <option>English (US)</option>
+                    <option>English (UK)</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="def-tz" data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Time Zone</label>
+                  <select id="def-tz" class="bg-surface-elevated border border-border-subtle rounded-DEFAULT px-3 py-2 text-body-sm text-on-surface focus:border-accent focus:ring-0">
+                    <option>UTC (Coordinated Universal Time)</option>
+                    <option>America/New_York (EST)</option>
+                    <option>Europe/Berlin (CET)</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="def-env" data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Default Environment</label>
+                  <select id="def-env" class="bg-surface-elevated border border-border-subtle rounded-DEFAULT px-3 py-2 font-mono text-mono-sm text-on-surface focus:border-accent focus:ring-0">
+                    <option>SANDBOX (Safe Default)</option>
+                    <option>STAGING</option>
+                    <option>PROD</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Personal Preferences</span>
+                  <label class="inline-flex items-center justify-between bg-surface-elevated border border-border-subtle rounded-DEFAULT px-3 py-2 cursor-pointer">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Compact JSON inspector by default</span>
+                    <input type="checkbox" checked class="rounded-sm bg-background border-border text-primary focus:ring-0">
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. ORGANIZATION -->
+            <section id="spanel-organization" class="spanel hidden bg-surface border border-border-subtle rounded-md p-5 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Organization Management</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Departments, ownership, and baseline governance policies.</p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container bg-primary-container border border-accent/30 px-2.5 py-1 rounded-full">Owner: Elena Vance</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-3.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Departments</span>
+                  <div class="flex flex-wrap gap-1.5 mt-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-background border border-border-subtle px-2 py-1 rounded-sm text-on-surface">Procurement</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-background border border-border-subtle px-2 py-1 rounded-sm text-on-surface">AI SecOps</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-background border border-border-subtle px-2 py-1 rounded-sm text-on-surface">Finance Ops</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-background border border-border-subtle px-2 py-1 rounded-sm text-on-surface">Platform Eng</span>
+                  </div>
+                </div>
+                <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-3.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Default Governance Policies</span>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface mt-2">pol_org_baseline_v4 · pol_fail_closed_strict</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary mt-1">Inherited by all new skills &amp; workflows.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 3. MEMBERS & ROLES -->
+            <section id="spanel-members" class="spanel hidden bg-surface border border-border-subtle rounded-md p-5 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Members &amp; Roles</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Proposed RBAC model: Owner, Administrator, Engineer, Approver, Viewer.</p>
+                </div>
+                <button type="button" class="rounded-full bg-primary text-on-primary px-3.5 py-1.5 text-label-md">Invite Member</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-border-subtle bg-surface-elevated/50 whitespace-nowrap">
+                      <th class="px-3 py-2"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase">Member</span></th>
+                      <th class="px-3 py-2"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase">Department</span></th>
+                      <th class="px-3 py-2"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase">Role (Proposed)</span></th>
+                      <th class="px-3 py-2"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase">Status</span></th>
+                      <th class="px-3 py-2"><span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase">Last Activity</span></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-border-subtle">
+                    <tr>
+                      <td class="px-3 py-2.5"><div class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-primary-container border border-accent/40 flex items-center justify-center text-label-sm text-on-primary-container">EV</span><div><p class="text-label-md text-on-surface">Elena Vance</p><p class="text-mono-sm font-mono text-text-secondary">elena@meridian.fin</p></div></div></td>
+                      <td class="px-3 py-2.5 text-body-sm text-text-secondary">AI SecOps</td>
+                      <td class="px-3 py-2.5 font-mono text-mono-sm text-on-primary-container">Owner</td>
+                      <td class="px-3 py-2.5"><span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 font-mono text-mono-sm text-allow-text">ACTIVE</span></td>
+                      <td class="px-3 py-2.5 font-mono text-mono-sm text-text-secondary tabular-nums">2m ago</td>
+                    </tr>
+                    <tr>
+                      <td class="px-3 py-2.5"><div class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-surface-elevated border border-border flex items-center justify-center text-label-sm text-on-surface">MC</span><div><p class="text-label-md text-on-surface">Marcus Chen</p><p class="text-mono-sm font-mono text-text-secondary">m.chen@meridian.fin</p></div></div></td>
+                      <td class="px-3 py-2.5 text-body-sm text-text-secondary">Procurement</td>
+                      <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface">Approver</td>
+                      <td class="px-3 py-2.5"><span class="rounded-full bg-allow-surface border border-allow-border px-2 py-0.5 font-mono text-mono-sm text-allow-text">ACTIVE</span></td>
+                      <td class="px-3 py-2.5 font-mono text-mono-sm text-text-secondary tabular-nums">19m ago</td>
+                    </tr>
+                    <tr>
+                      <td class="px-3 py-2.5"><div class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-surface-elevated border border-border flex items-center justify-center text-label-sm text-on-surface">SR</span><div><p class="text-label-md text-on-surface">Sofia Reyes</p><p class="text-mono-sm font-mono text-text-secondary">s.reyes@meridian.fin</p></div></div></td>
+                      <td class="px-3 py-2.5 text-body-sm text-text-secondary">Platform Eng</td>
+                      <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface">Engineer</td>
+                      <td class="px-3 py-2.5"><span class="rounded-full bg-review-surface border border-review-border px-2 py-0.5 font-mono text-mono-sm text-review-text">INVITED</span></td>
+                      <td class="px-3 py-2.5 font-mono text-mono-sm text-text-secondary">Pending</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 4. SECURITY -->
+            <section id="spanel-security" class="spanel hidden bg-surface border border-border-subtle rounded-md p-5 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Security</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Authentication provider, active sessions, and sensitive change approvals.</p>
+                </div>
+                <span class="rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 font-mono text-mono-sm text-allow-text">Firebase Google SSO</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-3.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase">Identity Provider (Implemented)</span>
+                  <p class="text-body-sm text-on-surface mt-1">Google Workspace SSO via Firebase Auth</p>
+                  <p class="font-mono text-mono-sm text-text-secondary mt-1">Domain lock: @meridian.fin</p>
+                </div>
+                <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-3.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary uppercase">Sensitive Config Approvals (Proposed)</span>
+                  <p class="text-body-sm text-on-surface mt-1">Require dual SecOps sign-off for PROD policy edits</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 5. ENVIRONMENTS -->
+            <section id="spanel-environments" class="spanel hidden bg-surface border border-border-subtle rounded-md p-5 flex flex-col gap-4">
+              <div class="border-b border-border-subtle pb-3">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Environments</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Sandbox testing is strictly isolated from Production execution.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-3.5"><p class="font-mono text-mono-md text-on-surface">Development</p><p class="text-body-sm text-text-secondary mt-1">Local &amp; ephemeral mock contracts. Auto-deploy allowed.</p></div>
+                <div class="rounded-DEFAULT bg-surface-elevated border border-review-border p-3.5"><p class="font-mono text-mono-md text-review-text">Sandbox</p><p class="text-body-sm text-text-secondary mt-1">Isolated dry-run execution. No production ledger writes.</p></div>
+                <div class="rounded-DEFAULT bg-surface-elevated border border-border-subtle p-3.5"><p class="font-mono text-mono-md text-on-surface">Staging</p><p class="text-body-sm text-text-secondary mt-1">Pre-homologation integration testing with mirror data.</p></div>
+                <div class="rounded-DEFAULT bg-surface-elevated border border-allow-border p-3.5"><p class="font-mono text-mono-md text-allow-text">Production</p><p class="text-body-sm text-text-secondary mt-1">Homologated contracts only. Dual approval &amp; fail-closed.</p></div>
+              </div>
+            </section>
+
+            <!-- 6. API KEYS -->
+            <section id="spanel-apikeys" class="spanel hidden bg-surface border border-border-subtle rounded-md p-5 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">API Keys</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Scoped programmatic access. Complete credentials are never displayed after creation.</p>
+                </div>
+                <button type="button" class="rounded-full bg-primary text-on-primary px-3.5 py-1.5 text-label-md">Create API Key</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-border-subtle bg-surface-elevated/50 whitespace-nowrap">
+                      <th class="px-3 py-2 text-label-sm text-text-secondary uppercase">Key Name</th>
+                      <th class="px-3 py-2 text-label-sm text-text-secondary uppercase">Prefix</th>
+                      <th class="px-3 py-2 text-label-sm text-text-secondary uppercase">Scopes</th>
+                      <th class="px-3 py-2 text-label-sm text-text-secondary uppercase">Env</th>
+                      <th class="px-3 py-2 text-label-sm text-text-secondary uppercase">Expires</th>
+                      <th class="px-3 py-2 text-right text-label-sm text-text-secondary uppercase">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-border-subtle">
+                    <tr>
+                      <td class="px-3 py-2.5 text-label-md text-on-surface">ci-homologation-runner</td>
+                      <td class="px-3 py-2.5 font-mono text-mono-sm text-text-secondary">svk_live_••••9a12</td>
+                      <td class="px-3 py-2.5 font-mono text-mono-sm text-on-surface">skills:verify</td>
+                      <td class="px-3 py-2.5 font-mono text-mono-sm text-allow-text">PROD</td>
+                      <td class="px-3 py-2.5 font-mono text-mono-sm text-text-secondary">90d</td>
+                      <td class="px-3 py-2.5 text-right"><button type="button" onclick="openRevokeModal(&#39;ci-homologation-runner&#39;)" class="rounded-full bg-deny-surface border border-deny-border px-2.5 py-0.5 text-label-sm text-deny-text">Revoke</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 7. NOTIFICATIONS -->
+            <section id="spanel-notifications" class="spanel hidden bg-surface border border-border-subtle rounded-md p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between border-b border-border-subtle pb-3">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Notifications</h2>
+                <span class="font-mono text-mono-sm text-text-secondary">Proposed Channel Routing</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-body-sm">
+                <label class="flex items-center justify-between bg-surface-elevated border border-border-subtle rounded-DEFAULT p-3"><span>Pending approvals (Slack, Teams)</span><input type="checkbox" checked class="rounded-sm bg-background border-border text-primary"></label>
+                <label class="flex items-center justify-between bg-surface-elevated border border-border-subtle rounded-DEFAULT p-3"><span>Blocked operations &amp; policy violations</span><input type="checkbox" checked class="rounded-sm bg-background border-border text-primary"></label>
+                <label class="flex items-center justify-between bg-surface-elevated border border-border-subtle rounded-DEFAULT p-3"><span>Execution &amp; integration failures</span><input type="checkbox" checked class="rounded-sm bg-background border-border text-primary"></label>
+                <label class="flex items-center justify-between bg-surface-elevated border border-border-subtle rounded-DEFAULT p-3"><span>Skill homologation &amp; conflicts</span><input type="checkbox" checked class="rounded-sm bg-background border-border text-primary"></label>
+              </div>
+            </section>
+
+            <!-- 8. DATA & PRIVACY -->
+            <section id="spanel-privacy" class="spanel hidden bg-surface border border-border-subtle rounded-md p-5 flex flex-col gap-3">
+              <div class="border-b border-border-subtle pb-3">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Data &amp; Privacy</h2>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-sm">
+                <div class="bg-surface-elevated border border-border-subtle rounded-DEFAULT p-3"><p class="text-text-secondary text-label-sm uppercase">Audit Retention</p><p class="font-mono text-mono-sm text-on-surface mt-1">365 days (Immutable)</p></div>
+                <div class="bg-surface-elevated border border-border-subtle rounded-DEFAULT p-3"><p class="text-text-secondary text-label-sm uppercase">Data Residency</p><p class="font-mono text-mono-sm text-on-surface mt-1">EU-Central / US-East Pinning</p></div>
+                <div class="bg-surface-elevated border border-border-subtle rounded-DEFAULT p-3"><p class="text-text-secondary text-label-sm uppercase">Sensitive Data Masking</p><p class="font-mono text-mono-sm text-allow-text mt-1">IBAN, SSN, API Keys Redacted</p></div>
+                <div class="bg-surface-elevated border border-border-subtle rounded-DEFAULT p-3"><p class="text-text-secondary text-label-sm uppercase">Local-Only AI Processing</p><p class="font-mono text-mono-sm text-on-surface mt-1">Enforced for Restricted Tags</p></div>
+              </div>
+            </section>
+
+            <!-- 9. DEPLOYMENT -->
+            <section id="spanel-deployment" class="spanel hidden bg-surface border border-border-subtle rounded-md p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between border-b border-border-subtle pb-3">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Deployment</h2>
+                <button type="button" class="rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface">Export Config</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-mono-sm">
+                <div class="bg-surface-elevated border border-border-subtle rounded-DEFAULT p-3"><p class="text-text-secondary">Topology</p><p class="text-on-surface mt-1">Hybrid (Cloud Control + Self-Hosted Runner)</p></div>
+                <div class="bg-surface-elevated border border-border-subtle rounded-DEFAULT p-3"><p class="text-text-secondary">MCP Gateway</p><p class="text-on-surface mt-1">wss://mcp.internal.meridian:8443</p></div>
+              </div>
+            </section>
+
+            <!-- 10. USAGE & BILLING -->
+            <section id="spanel-usage" class="spanel hidden bg-surface border border-border-subtle rounded-md p-5 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Usage &amp; Billing</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Current plan: Enterprise Governance Preview (illustrative limits).</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div class="bg-surface-elevated border border-border-subtle rounded-DEFAULT p-3"><span class="text-label-sm text-text-secondary">Governed Executions</span><p class="font-mono text-mono-md text-on-surface tabular-nums mt-1">48,210 / 100k</p></div>
+                <div class="bg-surface-elevated border border-border-subtle rounded-DEFAULT p-3"><span class="text-label-sm text-text-secondary">Published Skills</span><p class="font-mono text-mono-md text-on-surface tabular-nums mt-1">34 / 100</p></div>
+                <div class="bg-surface-elevated border border-border-subtle rounded-DEFAULT p-3"><span class="text-label-sm text-text-secondary">Connected Systems</span><p class="font-mono text-mono-md text-on-surface tabular-nums mt-1">8 / 25</p></div>
+                <div class="bg-surface-elevated border border-border-subtle rounded-DEFAULT p-3"><span class="text-label-sm text-text-secondary">Active Members</span><p class="font-mono text-mono-md text-on-surface tabular-nums mt-1">18 / 50</p></div>
+              </div>
+            </section>
+
+            <!-- Edge State Preview Panel (Loading / Empty / Perm Denied / Config Error) -->
+            <section id="sstate-preview" class="hidden bg-surface border border-border-subtle rounded-md p-8 flex flex-col items-center justify-center text-center gap-3 min-h-[280px]">
+              <h2 id="sstate-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Loading settings...</h2>
+              <p id="sstate-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary max-w-md">Fetching organization configuration and governance defaults.</p>
+              <button type="button" onclick="setSettingsState(&#39;live&#39;)" class="rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md">Return to Live View</button>
+            </section>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog for Revoking API Key -->
+  <div id="revoke-modal" class="fixed inset-0 z-50 hidden bg-background/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="revoke-title">
+    <div class="bg-surface border border-border rounded-md max-w-md w-full p-5 flex flex-col gap-4">
+      <div>
+        <h3 id="revoke-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Revoke API Key</h3>
+        <p id="revoke-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary mt-1">This immediately invalidates all workloads using this key.</p>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeRevokeModal()" class="rounded-full bg-surface-elevated border border-border px-3.5 py-1.5 text-label-md text-on-surface">Cancel</button>
+        <button type="button" onclick="closeRevokeModal()" class="rounded-full bg-deny text-on-deny px-3.5 py-1.5 text-label-md font-semibold">Confirm Revoke</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('sidebar-open-btn');
+      const closeBtn = document.getElementById('sidebar-close-btn');
+      if (openBtn) openBtn.addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      if (closeBtn) closeBtn.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+      if (backdrop) backdrop.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+
+      let activeTab = 'general';
+      const statePreview = document.getElementById('sstate-preview');
+      const unsavedBanner = document.getElementById('unsaved-banner');
+
+      function showTab(tabKey) {
+        activeTab = tabKey;
+        statePreview.classList.add('hidden');
+        document.querySelectorAll('.stab-btn').forEach((b) => {
+          const on = b.dataset.stab === tabKey;
+          b.className = on
+            ? 'stab-btn flex items-center gap-2.5 px-3 py-2 rounded-DEFAULT bg-surface-elevated border border-border text-on-surface text-left whitespace-nowrap'
+            : 'stab-btn flex items-center gap-2.5 px-3 py-2 rounded-DEFAULT text-text-secondary hover:text-on-surface hover:bg-surface-elevated/60 text-left whitespace-nowrap';
+        });
+        document.querySelectorAll('.spanel').forEach((p) => {
+          p.classList.toggle('hidden', p.id !== 'spanel-' + tabKey);
+        });
+      }
+
+      document.querySelectorAll('.stab-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          window.setSettingsState('live');
+          showTab(b.dataset.stab);
+        });
+      });
+
+      const sstateMeta = {
+        loading: { title: 'Loading organization settings...', desc: 'Retrieving workspace policies, environment locks, and member roles.' },
+        empty: { title: 'No API Keys Provisioned', desc: 'Create a scoped API key to authenticate CI/CD homologation pipelines or external runners.' },
+        perm_denied: { title: 'Permission Denied (403 Forbidden)', desc: 'Only Organization Owners and Administrators can modify Security and Production Environment settings.' },
+        config_error: { title: 'Configuration Validation Error', desc: 'Data residency pinning conflicts with selected cloud provider region. Review Data & Privacy settings.' }
+      };
+
+      window.setSettingsState = function (st) {
+        document.querySelectorAll('.sstate-btn').forEach((b) => {
+          const on = b.dataset.sstate === st;
+          b.className = on
+            ? 'sstate-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-on-surface whitespace-nowrap'
+            : 'sstate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap';
+        });
+        unsavedBanner.classList.toggle('hidden', st !== 'unsaved');
+        if (st === 'live' || st === 'unsaved') {
+          statePreview.classList.add('hidden');
+          showTab(activeTab);
+        } else {
+          document.querySelectorAll('.spanel').forEach((p) => p.classList.add('hidden'));
+          statePreview.classList.remove('hidden');
+          document.getElementById('sstate-title').textContent = sstateMeta[st].title;
+          document.getElementById('sstate-desc').textContent = sstateMeta[st].desc;
+        }
+      };
+
+      document.querySelectorAll('.sstate-btn').forEach((b) => {
+        b.addEventListener('click', () => window.setSettingsState(b.dataset.sstate));
+      });
+
+      window.openRevokeModal = function (name) {
+        document.getElementById('revoke-desc').textContent = 'Revoking "' + name + '" immediately invalidates all workloads using this key.';
+        document.getElementById('revoke-modal').classList.remove('hidden');
+      };
+      window.closeRevokeModal = function () {
+        document.getElementById('revoke-modal').classList.add('hidden');
+      };
+    })();
+  </script>
+
+
+</body></html>
