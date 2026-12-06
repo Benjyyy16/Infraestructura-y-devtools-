@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en" class="dark"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SOVIAK — Employee Home</title>
+  <title>SOVIAK — Inicio del trabajador</title>
   <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
@@ -116,7 +116,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Odoo-Inspired Top Navigation Bar (No Permanent Left Sidebar) -->
     <header class="h-14 border-b border-border-subtle bg-surface/95 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
       <div class="flex items-center gap-3 min-w-0">
-        <a href="../launcher/EmployeeLauncher.html" title="Open Application Launcher" aria-label="Open Application Launcher" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
+        <a href="../launcher/EmployeeLauncher.html" title="Abrir lanzador de aplicaciones" aria-label="Abrir lanzador de aplicaciones" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-border-subtle hover:border-accent text-on-surface hover:text-accent transition-colors duration-state-change shrink-0">
           <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
         </a>
         <a href="../launcher/EmployeeLauncher.html" class="flex items-center gap-2 shrink-0">
@@ -130,11 +130,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="flex items-center gap-2 shrink-0">
         <button id="global-search-btn" type="button" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-background border border-border-subtle hover:border-border px-3 py-1.5 text-text-secondary hover:text-on-surface">
           <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
-          <span data-design-text-token="body-sm" class="font-body text-body-sm">Search skills or tasks...</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Buscar skills o tareas...</span>
           <kbd class="font-mono text-label-sm text-text-secondary bg-surface-elevated border border-border-subtle px-1.5 py-0.5 rounded-sm">⌘K</kbd>
         </button>
 
-        <a href="#notifications" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
+        <a href="#notifications" aria-label="Notificaciones" class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-background border border-border-subtle hover:border-border text-text-secondary hover:text-on-surface shrink-0">
           <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
           <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-accent"></span>
         </a>
@@ -152,29 +152,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="inline-flex items-center gap-1.5 rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 text-allow-text">
           <span class="w-1.5 h-1.5 rounded-full bg-allow"></span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm">Employee Workspace</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Espacio de trabajo</span>
         </span>
-        <div role="group" aria-label="Employee view state preview" class="inline-flex flex-wrap items-center rounded-full bg-surface border border-border-subtle p-0.5">
-          <button type="button" data-estate="live" class="estate-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Live</span></button>
-          <button type="button" data-estate="first" class="estate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">First-Time</span></button>
-          <button type="button" data-estate="empty" class="estate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Empty</span></button>
-          <button type="button" data-estate="loading" class="estate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Loading</span></button>
-          <button type="button" data-estate="unavailable" class="estate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Unavailable</span></button>
+        <div role="group" aria-label="Vista previa de estados del trabajador" class="inline-flex flex-wrap items-center rounded-full bg-surface border border-border-subtle p-0.5">
+          <button type="button" data-estate="live" class="estate-btn rounded-full bg-surface-elevated border border-border px-2.5 py-1 text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Activo</span></button>
+          <button type="button" data-estate="first" class="estate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Primera vez</span></button>
+          <button type="button" data-estate="empty" class="estate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Vacío</span></button>
+          <button type="button" data-estate="loading" class="estate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">Cargando</span></button>
+          <button type="button" data-estate="unavailable" class="estate-btn rounded-full px-2.5 py-1 text-text-secondary hover:text-on-surface whitespace-nowrap"><span data-design-text-token="label-sm" class="font-label text-label-sm">No disponible</span></button>
         </div>
       </div>
 
       <!-- 1. WELCOME SECTION + PROMINENT AI INPUT -->
       <section class="flex flex-col items-center text-center gap-5 pt-2">
         <div>
-          <h1 data-design-text-token="display-md" class="font-headline text-display-md-mobile sm:text-display-md text-on-background">Good morning, Elena.</h1>
-          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-text-secondary mt-1.5">What would you like to accomplish today?</p>
+          <h1 data-design-text-token="display-md" class="font-headline text-display-md-mobile sm:text-display-md text-on-background">Buenos días, Elena.</h1>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-text-secondary mt-1.5">¿Qué te gustaría lograr hoy?</p>
         </div>
 
         <form id="emp-ai-form" class="w-full max-w-2xl bg-surface border border-border rounded-lg p-2.5 flex flex-col gap-2 focus-within:border-accent transition-colors duration-state-change">
           <div class="flex items-center gap-2">
             <i data-lucide="sparkles" class="w-4 h-4 text-accent ml-2 shrink-0" aria-hidden="true"></i>
-            <input id="emp-ai-input" type="text" placeholder="Describe what you need to do..." aria-label="Describe what you need to do" class="flex-1 min-w-0 bg-transparent border-0 text-body-md text-on-surface placeholder:text-text-secondary focus:ring-0">
-            <button type="submit" class="rounded-full bg-primary text-on-primary px-4 py-2 text-label-md hover:bg-accent hover:text-on-accent shrink-0">Start</button>
+            <input id="emp-ai-input" type="text" placeholder="Describe lo que necesitas hacer..." aria-label="Describe lo que necesitas hacer" class="flex-1 min-w-0 bg-transparent border-0 text-body-md text-on-surface placeholder:text-text-secondary focus:ring-0">
+            <button type="submit" class="rounded-full bg-primary text-on-primary px-4 py-2 text-label-md hover:bg-accent hover:text-on-accent shrink-0">Iniciar</button>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-1 border-t border-border-subtle">
             <div class="flex items-center gap-2">
@@ -182,71 +182,71 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <i data-lucide="paperclip" class="w-3.5 h-3.5" aria-hidden="true"></i>
                 <span>Adjuntar archivo (PDF, CSV)</span>
               </button>
-              <button type="button" title="Voice input coming soon" class="inline-flex items-center gap-1.5 rounded-full bg-background border border-border-subtle px-2.5 py-1 text-label-sm text-text-secondary">
+              <button type="button" title="Entrada de voz próximamente" class="inline-flex items-center gap-1.5 rounded-full bg-background border border-border-subtle px-2.5 py-1 text-label-sm text-text-secondary">
                 <i data-lucide="mic" class="w-3.5 h-3.5" aria-hidden="true"></i>
-                <span>Voice (Soon)</span>
+                <span>Voz (próximamente)</span>
               </button>
             </div>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Company-approved tools only</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Solo herramientas aprobadas por la empresa</span>
           </div>
         </form>
 
         <!-- 2. QUICK ACTIONS (Raycast-style compact pills) -->
-        <div aria-label="Quick actions" class="flex flex-wrap items-center justify-center gap-2 max-w-2xl">
+        <div aria-label="Acciones rápidas" class="flex flex-wrap items-center justify-center gap-2 max-w-2xl">
           <button type="button" class="quick-btn inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-accent px-3 py-1.5 text-label-sm text-on-surface transition-colors duration-state-change">
             <i data-lucide="package-search" class="w-3.5 h-3.5 text-accent" aria-hidden="true"></i>
-            <span>Check inventory</span>
+            <span>Revisar inventario</span>
           </button>
           <button type="button" class="quick-btn inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-accent px-3 py-1.5 text-label-sm text-on-surface transition-colors duration-state-change">
             <i data-lucide="file-search" class="w-3.5 h-3.5 text-accent" aria-hidden="true"></i>
-            <span>Analyze a document</span>
+            <span>Analizar un documento</span>
           </button>
           <button type="button" class="quick-btn inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-accent px-3 py-1.5 text-label-sm text-on-surface transition-colors duration-state-change">
             <i data-lucide="building-2" class="w-3.5 h-3.5 text-accent" aria-hidden="true"></i>
-            <span>Validate a supplier</span>
+            <span>Validar proveedor</span>
           </button>
           <button type="button" class="quick-btn inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-accent px-3 py-1.5 text-label-sm text-on-surface transition-colors duration-state-change">
             <i data-lucide="file-bar-chart" class="w-3.5 h-3.5 text-accent" aria-hidden="true"></i>
-            <span>Generate a report</span>
+            <span>Generar informe</span>
           </button>
           <button type="button" class="quick-btn inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-accent px-3 py-1.5 text-label-sm text-on-surface transition-colors duration-state-change">
             <i data-lucide="book-open" class="w-3.5 h-3.5 text-accent" aria-hidden="true"></i>
-            <span>Search company information</span>
+            <span>Buscar información de la empresa</span>
           </button>
           <button type="button" class="quick-btn inline-flex items-center gap-1.5 rounded-full bg-surface border border-border-subtle hover:border-accent px-3 py-1.5 text-label-sm text-text-secondary hover:text-on-surface transition-colors duration-state-change">
             <i data-lucide="plus-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
-            <span>Request a new capability</span>
+            <span>Solicitar nueva capacidad</span>
           </button>
         </div>
       </section>
 
       <!-- 3. ODOO-INSPIRED APPLICATION LAUNCHER GRID -->
-      <section aria-label="Employee applications" class="flex flex-col gap-3">
-        <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-text-secondary">Applications</h2>
+      <section aria-label="Aplicaciones del trabajador" class="flex flex-col gap-3">
+        <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-text-secondary">Aplicaciones</h2>
         <div class="grid grid-cols-3 sm:grid-cols-6 gap-3">
-          <a href="#assistant" class="group flex flex-col items-center gap-2 p-3 rounded-md bg-surface border border-border-subtle hover:border-accent transition-colors duration-state-change">
+          <a href="#assistant" aria-label="Abrir asistente IA" class="group flex flex-col items-center gap-2 p-3 rounded-md bg-surface border border-border-subtle hover:border-accent transition-colors duration-state-change">
             <span class="w-11 h-11 rounded-DEFAULT bg-primary-container border border-accent/30 flex items-center justify-center"><i data-lucide="sparkles" class="w-5 h-5 text-accent"></i></span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">AI Assistant</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">Asistente IA</span>
           </a>
-          <a href="#explore" class="group flex flex-col items-center gap-2 p-3 rounded-md bg-surface border border-border-subtle hover:border-accent transition-colors duration-state-change">
+          <a href="#explore" aria-label="Explorar skills" class="group flex flex-col items-center gap-2 p-3 rounded-md bg-surface border border-border-subtle hover:border-accent transition-colors duration-state-change">
             <span class="w-11 h-11 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center"><i data-lucide="compass" class="w-5 h-5 text-on-surface group-hover:text-accent"></i></span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">Explore Skills</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">Explorar skills</span>
           </a>
-          <a href="#tasks" class="group flex flex-col items-center gap-2 p-3 rounded-md bg-surface border border-border-subtle hover:border-accent transition-colors duration-state-change">
+          <a href="#tasks" aria-label="Ver mis tareas" class="group flex flex-col items-center gap-2 p-3 rounded-md bg-surface border border-border-subtle hover:border-accent transition-colors duration-state-change">
             <span class="w-11 h-11 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center"><i data-lucide="check-circle-2" class="w-5 h-5 text-on-surface group-hover:text-accent"></i></span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">My Tasks</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">Mis tareas</span>
           </a>
-          <a href="#activity" class="group flex flex-col items-center gap-2 p-3 rounded-md bg-surface border border-border-subtle hover:border-accent transition-colors duration-state-change">
+          <a href="#activity" aria-label="Ver mi actividad" class="group flex flex-col items-center gap-2 p-3 rounded-md bg-surface border border-border-subtle hover:border-accent transition-colors duration-state-change">
             <span class="w-11 h-11 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center"><i data-lucide="clock" class="w-5 h-5 text-on-surface group-hover:text-accent"></i></span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">My Activity</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">Mi actividad</span>
           </a>
-          <a href="#favorites" class="group flex flex-col items-center gap-2 p-3 rounded-md bg-surface border border-border-subtle hover:border-accent transition-colors duration-state-change">
+          <a href="#favorites" aria-label="Ver favoritos" class="group flex flex-col items-center gap-2 p-3 rounded-md bg-surface border border-border-subtle hover:border-accent transition-colors duration-state-change">
             <span class="w-11 h-11 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center"><i data-lucide="star" class="w-5 h-5 text-on-surface group-hover:text-accent"></i></span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">Favorites</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">Favoritos</span>
           </a>
-          <a href="#help" class="group flex flex-col items-center gap-2 p-3 rounded-md bg-surface border border-border-subtle hover:border-accent transition-colors duration-state-change">
+          <a href="#help" aria-label="Abrir ayuda y soporte" class="group flex flex-col items-center gap-2 p-3 rounded-md bg-surface border border-border-subtle hover:border-accent transition-colors duration-state-change">
             <span class="w-11 h-11 rounded-DEFAULT bg-surface-elevated border border-border flex items-center justify-center"><i data-lucide="life-buoy" class="w-5 h-5 text-text-secondary group-hover:text-accent"></i></span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">Help &amp; Support</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">Ayuda y soporte</span>
           </a>
         </div>
       </section>
@@ -257,60 +257,60 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- 4. RECOMMENDED SKILLS -->
         <section class="flex flex-col gap-3">
           <div class="flex items-center justify-between">
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Recommended for your team</h2>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Procurement &amp; Operations</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Recomendado para tu equipo</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Compras y operaciones</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <article class="bg-surface border border-border-subtle hover:border-border rounded-md p-4 flex flex-col justify-between gap-4">
               <div class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent">Procurement</span>
-                  <button type="button" aria-label="Favorite skill" class="fav-btn text-text-secondary hover:text-review-text"><i data-lucide="star" class="w-4 h-4"></i></button>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent">Compras</span>
+                  <button type="button" aria-label="Añadir skill a favoritos" class="fav-btn text-text-secondary hover:text-review-text"><i data-lucide="star" class="w-4 h-4"></i></button>
                 </div>
-                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Validate a Supplier</h3>
-                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Verify tax registration, compliance standing, and onboarding status before placing an order.</p>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Validar proveedor</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Verifica registro tributario, cumplimiento y estado de incorporación antes de emitir una orden.</p>
                 <div class="flex flex-wrap items-center gap-2 pt-1 text-label-sm text-text-secondary">
                   <span>~30 sec</span>
                   <span>·</span>
-                  <span class="text-allow-text">No approval needed</span>
+                  <span class="text-allow-text">No requiere aprobación</span>
                 </div>
               </div>
-              <button type="button" class="self-start rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md hover:bg-accent hover:text-on-accent">Start</button>
+              <button type="button" class="self-start rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md hover:bg-accent hover:text-on-accent">Iniciar</button>
             </article>
 
             <article class="bg-surface border border-border-subtle hover:border-border rounded-md p-4 flex flex-col justify-between gap-4">
               <div class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent">Operations</span>
-                  <button type="button" aria-label="Favorite skill" class="fav-btn text-text-secondary hover:text-review-text"><i data-lucide="star" class="w-4 h-4"></i></button>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent">Operaciones</span>
+                  <button type="button" aria-label="Añadir skill a favoritos" class="fav-btn text-text-secondary hover:text-review-text"><i data-lucide="star" class="w-4 h-4"></i></button>
                 </div>
-                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Check Warehouse Stock</h3>
-                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">View current inventory levels and reorder thresholds across regional warehouses.</p>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Revisar stock de bodega</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Consulta inventario y umbrales de reposición en las bodegas regionales.</p>
                 <div class="flex flex-wrap items-center gap-2 pt-1 text-label-sm text-text-secondary">
                   <span>~15 sec</span>
                   <span>·</span>
-                  <span class="text-allow-text">No approval needed</span>
+                  <span class="text-allow-text">No requiere aprobación</span>
                 </div>
               </div>
-              <button type="button" class="self-start rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md hover:bg-accent hover:text-on-accent">Start</button>
+              <button type="button" class="self-start rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md hover:bg-accent hover:text-on-accent">Iniciar</button>
             </article>
 
             <article class="bg-surface border border-border-subtle hover:border-border rounded-md p-4 flex flex-col justify-between gap-4">
               <div class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent">Finance Ops</span>
-                  <button type="button" aria-label="Favorite skill" class="fav-btn text-text-secondary hover:text-review-text"><i data-lucide="star" class="w-4 h-4"></i></button>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent">Finanzas</span>
+                  <button type="button" aria-label="Añadir skill a favoritos" class="fav-btn text-text-secondary hover:text-review-text"><i data-lucide="star" class="w-4 h-4"></i></button>
                 </div>
-                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Update Supplier Bank Details</h3>
-                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Submit an IBAN or routing update for an existing supplier account.</p>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Actualizar datos bancarios del proveedor</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Envía una actualización de IBAN o ruta bancaria para una cuenta existente.</p>
                 <div class="flex flex-wrap items-center gap-2 pt-1 text-label-sm text-text-secondary">
                   <span>~2 min</span>
                   <span>·</span>
-                  <span class="text-review-text">Requires manager approval</span>
+                  <span class="text-review-text">Requiere aprobación del responsable</span>
                 </div>
               </div>
-              <button type="button" class="self-start rounded-full bg-surface-elevated border border-border hover:border-accent px-4 py-1.5 text-label-md text-on-surface">Start</button>
+              <button type="button" class="self-start rounded-full bg-surface-elevated border border-border hover:border-accent px-4 py-1.5 text-label-md text-on-surface">Iniciar</button>
             </article>
           </div>
         </section>
@@ -319,42 +319,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <!-- Recent Activity (7 cols) -->
           <div class="lg:col-span-7 bg-surface border border-border-subtle rounded-md p-5 flex flex-col gap-3">
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Recent activity</h2>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Actividad reciente</h2>
             <div class="divide-y divide-border-subtle">
               <div class="py-3 flex items-center justify-between gap-3">
                 <div>
-                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Quarterly Supplier Summary</p>
-                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Drafted from approved vendor records · 18m ago</p>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Resumen trimestral de proveedores</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Creado desde registros aprobados · hace 18 min</p>
                 </div>
-                <span class="rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 text-allow-text text-label-sm whitespace-nowrap">Completed</span>
+                <span class="rounded-full bg-allow-surface border border-allow-border px-2.5 py-0.5 text-allow-text text-label-sm whitespace-nowrap">Completado</span>
               </div>
               <div class="py-3 flex items-center justify-between gap-3">
                 <div>
-                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">EU-02 Inventory Reorder Check</p>
-                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Gathering warehouse stock figures · Just now</p>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Revisión de reposición EU-02</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Recopilando existencias · ahora</p>
                 </div>
-                <span class="rounded-full bg-primary-container border border-accent/30 px-2.5 py-0.5 text-on-primary-container text-label-sm whitespace-nowrap">In progress</span>
+                <span class="rounded-full bg-primary-container border border-accent/30 px-2.5 py-0.5 text-on-primary-container text-label-sm whitespace-nowrap">En progreso</span>
               </div>
               <div class="py-3 flex items-center justify-between gap-3">
                 <div>
-                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Nordic Logistics Bank Update</p>
-                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Sent to Marcus Chen for sign-off · 42m ago</p>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Actualización bancaria de Nordic Logistics</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Enviado a Marcus Chen para aprobación · hace 42 min</p>
                 </div>
-                <span class="rounded-full bg-review-surface border border-review-border px-2.5 py-0.5 text-review-text text-label-sm whitespace-nowrap">Awaiting approval</span>
+                <span class="rounded-full bg-review-surface border border-review-border px-2.5 py-0.5 text-review-text text-label-sm whitespace-nowrap">Esperando aprobación</span>
               </div>
             </div>
           </div>
 
           <!-- Pending Actions (5 cols) -->
           <div class="lg:col-span-5 bg-surface border border-border-subtle rounded-md p-5 flex flex-col gap-3">
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Needs your attention</h2>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Requiere tu atención</h2>
             <div class="rounded-DEFAULT bg-review-surface/60 border border-review-border p-3.5 flex flex-col gap-2">
               <div class="flex items-center justify-between gap-2">
-                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Missing tax certificate</span>
-                <span class="rounded-full bg-review-surface border border-review-border px-2 py-0.5 text-review-text text-label-sm">Action required</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Falta certificado tributario</span>
+                <span class="rounded-full bg-review-surface border border-review-border px-2 py-0.5 text-review-text text-label-sm">Acción requerida</span>
               </div>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Upload the 2026 W-9 form for Apex Freight to finish vendor onboarding.</p>
-              <button type="button" class="self-start rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent">Upload Document</button>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Adjunta el formulario W-9 de 2026 de Apex Freight para finalizar el alta del proveedor.</p>
+              <button type="button" class="self-start rounded-full bg-surface-elevated border border-border px-3 py-1 text-label-sm text-on-surface hover:border-accent">Adjuntar documento</button>
             </div>
           </div>
         </section>
@@ -363,9 +363,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- EDGE STATES: First-time / Empty / Loading / Unavailable -->
       <section id="emp-state-panel" class="hidden bg-surface border border-border-subtle rounded-md p-10 flex flex-col items-center justify-center text-center gap-3 min-h-[260px]">
-        <h2 id="emp-state-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Welcome to SOVIAK</h2>
-        <p id="emp-state-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary max-w-md">Start by typing what you need above, or pick a quick action to run your first company-approved skill.</p>
-        <button type="button" onclick="setEmpState(&#39;live&#39;)" class="rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md">Show Live Workspace</button>
+        <h2 id="emp-state-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Bienvenido a SOVIAK</h2>
+        <p id="emp-state-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary max-w-md">Describe lo que necesitas arriba o elige una acción rápida para ejecutar tu primera skill aprobada por la empresa.</p>
+        <button type="button" onclick="setEmpState(&#39;live&#39;)" class="rounded-full bg-primary text-on-primary px-4 py-1.5 text-label-md">Mostrar espacio activo</button>
       </section>
 
     </main>
@@ -452,7 +452,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       document.querySelectorAll('button').forEach((btn) => {
-        if (btn.textContent.trim() === 'Upload Document') btn.addEventListener('click', () => fileInput.click());
+        if (btn.textContent.trim() === 'Adjuntar documento') btn.addEventListener('click', () => fileInput.click());
       });
 
       document.querySelectorAll('.fav-btn').forEach((btn) => {
@@ -462,10 +462,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       const estateMeta = {
-        first: { title: 'Welcome to your SOVIAK workspace', desc: 'You have not run any tasks yet. Describe what you need above or choose a quick action to get started.' },
-        empty: { title: 'No recent tasks yet', desc: 'Your completed tasks and pending approvals will appear here once you run a skill.' },
-        loading: { title: 'Loading your approved skills...', desc: 'Fetching personalized recommendations for Procurement & Operations.' },
-        unavailable: { title: 'Skill temporarily unavailable', desc: 'This capability is currently paused by your workspace administrator. Try again later or request assistance.' }
+        first: { title: 'Bienvenido a tu espacio SOVIAK', desc: 'Aún no has ejecutado tareas. Describe lo que necesitas arriba o elige una acción rápida para comenzar.' },
+        empty: { title: 'Aún no hay tareas recientes', desc: 'Tus tareas completadas y aprobaciones pendientes aparecerán aquí cuando ejecutes una skill.' },
+        loading: { title: 'Cargando tus skills aprobadas...', desc: 'Obteniendo recomendaciones personalizadas para compras y operaciones.' },
+        unavailable: { title: 'Skill temporalmente no disponible', desc: 'Esta capacidad está pausada por el administrador del espacio. Intenta más tarde o solicita ayuda.' }
       };
 
       window.setEmpState = function (st) {
