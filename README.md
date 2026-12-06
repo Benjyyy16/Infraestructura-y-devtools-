@@ -35,6 +35,16 @@ flowchart LR
 
 El modelo propone; SOVIAK autoriza, controla y registra cada decisión.
 
+## Producto
+
+<p align="center">
+  <img src="docs/assets/governance-dashboard.png" alt="Dashboard de gobierno y ejecución de SOVIAK" width="100%">
+</p>
+
+El dashboard reúne ejecuciones gobernadas, decisiones `ALLOW`/`REVIEW`/`DENY`,
+aprobaciones pendientes, auditoría y sistemas conectados. Consulta el
+[recorrido visual](docs/product-tour.md) para ver Skill Studio y homologación.
+
 ## Requisitos
 
 - Python 3.12
@@ -107,6 +117,7 @@ uv run python examples/phase04_demo.py
 ## Documentación
 
 - [Guía del repositorio](docs/repository-guide.md)
+- [Recorrido visual del producto](docs/product-tour.md)
 - [Desarrollo y pruebas](docs/development.md)
 - [Arquitectura](docs/architecture.md)
 - [Integraciones](docs/integrations.md)
