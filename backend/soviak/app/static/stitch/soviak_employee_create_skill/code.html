@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOVIAK · Crear skill</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #0e0e0e; color: #fff;
+      font: 14px Inter, system-ui, sans-serif; }
+    .wrap { max-width: 760px; margin: 0 auto; height: 100%; display: flex;
+      flex-direction: column; padding: 24px 20px; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    .sub { color: #a7a9ac; margin: 0 0 20px; font-size: 13px; }
+    .bar { height: 6px; background: #1d1d1d; border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+    .bar > i { display: block; height: 100%; width: 0; background: #6366f1;
+      transition: width .3s; }
+    #msgs { flex: 1; overflow-y: auto; display: flex; flex-direction: column;
+      gap: 10px; padding-right: 4px; }
+    .b { max-width: 80%; padding: 10px 13px; border-radius: 12px; line-height: 1.45;
+      white-space: pre-wrap; }
+    .b.me { align-self: flex-end; background: #312e81; border: 1px solid #4f46e5; }
+    .b.ai { align-self: flex-start; background: #1a1a1a; border: 1px solid #2a2a2a; }
+    .b .who { font-size: 11px; color: #9ca3af; display: block; margin-bottom: 2px; }
+    form { display: flex; gap: 8px; margin-top: 14px; }
+    textarea { flex: 1; resize: none; background: #141414; color: #fff;
+      border: 1px solid #2a2a2a; border-radius: 10px; padding: 10px 12px;
+      font: inherit; }
+    textarea:focus { outline: none; border-color: #6366f1; }
+    button { border: 0; border-radius: 10px; padding: 0 16px; font-weight: 600;
+      cursor: pointer; }
+    #send { background: #6366f1; color: #fff; }
+    #publish { margin-top: 10px; width: 100%; padding: 12px; background: #4f46e5;
+      color: #fff; opacity: .5; }
+    #publish:enabled { opacity: 1; }
+    button:disabled { cursor: not-allowed; }
+    .state { font-size: 12px; color: #a7a9ac; min-height: 16px; margin-top: 6px; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #1f2937; border: 1px solid #374151; padding: 10px 16px;
+      border-radius: 10px; font-size: 13px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Crear una skill</h1>
+    <p class="sub">Explica con tus palabras qué tarea quieres automatizar. SOVIAK te hace unas preguntas y arma la skill. Sin tecnicismos.</p>
+    <div class="bar"><i id="bar"></i></div>
+    <div id="msgs"></div>
+    <form id="composer" autocomplete="off">
+      <textarea id="input" rows="2" placeholder="Ej: Cuando llega una factura de proveedor, valida el RUT y pide la orden de compra antes de aprobar el pago…"></textarea>
+      <button id="send" type="submit">Enviar</button>
+    </form>
+    <button id="publish" type="button" disabled>Crear skill</button>
+    <div class="state" id="state"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>
+    const msgs = document.getElementById('msgs');
+    const input = document.getElementById('input');
+    const sendBtn = document.getElementById('send');
+    const publishBtn = document.getElementById('publish');
+    const stateEl = document.getElementById('state');
+    const bar = document.getElementById('bar');
+    const toastEl = document.getElementById('toast');
+    let session = null;
+    let busy = false;
+
+    const toast = (m) => {
+      toastEl.textContent = m; toastEl.style.display = 'block';
+      setTimeout(() => { toastEl.style.display = 'none'; }, 3000);
+    };
+    const api = async (path, options = {}) => {
+      const r = await fetch(path, { ...options,
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) } });
+      const p = await r.json().catch(() => ({}));
+      if (!r.ok) { const e = new Error(p.detail?.message || p.detail || 'No se pudo completar.'); e.status = r.status; e.payload = p; throw e; }
+      return p;
+    };
+    const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const render = (s) => {
+      session = s;
+      msgs.innerHTML = (s.messages || []).map((m) => {
+        const me = m.role === 'user';
+        return `<div class="b ${me ? 'me' : 'ai'}"><span class="who">${me ? 'Tú' : 'SOVIAK'}</span>${esc(m.content)}</div>`;
+      }).join('');
+      msgs.scrollTop = msgs.scrollHeight;
+      const draft = s.draft || {};
+      const ready = !!draft.ready;
+      bar.style.width = Math.max(0, Math.min(100, draft.readiness || 0)) + '%';
+      publishBtn.disabled = !ready || busy;
+      stateEl.textContent = ready ? 'Lista. Pulsa “Crear skill”.' : 'Sigue respondiendo las preguntas.';
+    };
+    const setBusy = (b) => { busy = b; sendBtn.disabled = b; input.disabled = b; publishBtn.disabled = b || !(session?.draft?.ready); };
+
+    const ensure = async () => {
+      if (session) return session;
+      const list = await api('/api/skill-studio/sessions');
+      const resume = list.sessions?.find((x) => x.status !== 'published');
+      const s = resume || await api('/api/skill-studio/sessions', { method: 'POST', body: JSON.stringify({ channel: 'web' }) });
+      render(s); return s;
+    };
+    const send = async (content) => {
+      if (busy || !content.trim()) return;
+      setBusy(true);
+      try {
+        await ensure();
+        render(await api(`/api/skill-studio/sessions/${session.session_id}/messages`, { method: 'POST', body: JSON.stringify({ content: content.trim() }) }));
+        input.value = '';
+      } catch (e) { toast(e.message); }
+      finally { setBusy(false); }
+    };
+    document.getElementById('composer').addEventListener('submit', (e) => { e.preventDefault(); send(input.value); });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(input.value); } });
+    publishBtn.addEventListener('click', async () => {
+      if (!session) return;
+      setBusy(true);
+      try {
+        const pub = await api(`/api/skill-studio/sessions/${session.session_id}/publish`, { method: 'POST' });
+        render(pub);
+        toast('¡Skill creada! Queda registrada en la empresa.');
+      } catch (e) {
+        if (e.status === 409 && e.payload?.detail?.code === 'skill_exists') {
+          toast('Ya existe una skill similar: ' + (e.payload.detail.recommended_skill?.name || '') + '. Reutilízala.');
+        } else toast(e.message);
+      } finally { setBusy(false); }
+    });
+    ensure().catch((e) => toast(e.message));
+  </script>
+</body>
+</html>

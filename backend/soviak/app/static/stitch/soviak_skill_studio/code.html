@@ -771,19 +771,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (sessionState) sessionState.textContent = 'Error del backend; revisa el mensaje e inténtalo de nuevo.';
       };
 
+      const ensureSession = async () => {
+        if (studioSession) return studioSession;
+        const existing = await api('/api/skill-studio/sessions');
+        const resumable = existing.sessions?.find((item) => item.status !== 'published');
+        const next = resumable || await api('/api/skill-studio/sessions', { method: 'POST', body: JSON.stringify({ channel: 'web' }) });
+        renderSession(next);
+        return next;
+      };
+
       const loadSession = async () => {
         try {
-          const existing = await api('/api/skill-studio/sessions');
-          const resumable = existing.sessions?.find((item) => item.status !== 'published');
-          renderSession(resumable || await api('/api/skill-studio/sessions', { method: 'POST', body: JSON.stringify({ channel: 'web' }) }));
+          await ensureSession();
         } catch (error) {
           showApiError(error);
         }
       };
 
       const sendMessage = async (content) => {
-        if (!studioSession || requestInFlight || !content.trim()) return;
+        if (requestInFlight || !content.trim()) return;
         setBusy(true);
+        try {
+          await ensureSession();
+        } catch (error) {
+          showApiError(error);
+          setBusy(false);
+          return;
+        }
+        if (!studioSession) { setBusy(false); return; }
         try {
           renderSession(await api(`/api/skill-studio/sessions/${studioSession.session_id}/messages`, {
             method: 'POST',

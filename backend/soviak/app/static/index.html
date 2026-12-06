@@ -34,6 +34,7 @@
       connections: 'soviak_connections_integrations',
       'developer-docs': 'soviak_developer_documentation',
       'employee-assistant': 'soviak_employee_ai_assistant',
+      'employee-create': 'soviak_employee_create_skill',
       'employee-execution': 'soviak_employee_skill_execution',
       'employee-home': 'soviak_employee_workspace',
       'employee-launcher': 'soviak_employee_application_launcher',
@@ -410,7 +411,9 @@
       const nodes = [];
       while (walker.nextNode()) nodes.push(walker.currentNode);
       nodes.forEach((node) => {
-        if (!node.nodeValue.trim() || /^(SCRIPT|STYLE|CODE|PRE)$/.test(node.parentElement?.tagName)) return;
+        const parent = node.parentElement;
+        if (!node.nodeValue.trim() || /^(SCRIPT|STYLE|CODE|PRE|TEXTAREA|INPUT)$/.test(parent?.tagName)) return;
+        if (parent?.closest('[contenteditable=""],[contenteditable="true"],input,textarea')) return;
         const original = node.nodeValue;
         const trimmed = original.trim();
         let value = translations[trimmed] || original;
@@ -446,9 +449,23 @@
     frame.addEventListener('load', () => {
       loading.hidden = true;
       try {
-        localizeDocument(frame.contentDocument);
-        const observer = new MutationObserver(() => localizeDocument(frame.contentDocument));
-        observer.observe(frame.contentDocument.body, { childList: true, subtree: true, characterData: true });
+        let localizing = false;
+        let pending = null;
+        const observeOpts = { childList: true, subtree: true, characterData: true };
+        const runLocalize = () => {
+          if (localizing) return;
+          localizing = true;
+          observer.disconnect();
+          try { localizeDocument(frame.contentDocument); } catch (_) {}
+          observer.observe(frame.contentDocument.body, observeOpts);
+          localizing = false;
+        };
+        const observer = new MutationObserver(() => {
+          if (localizing) return;
+          if (pending) return;
+          pending = setTimeout(() => { pending = null; runLocalize(); }, 300);
+        });
+        runLocalize();
         frame.contentDocument.addEventListener('click', (event) => {
           const anchor = event.target.closest('a');
           if (!anchor) return;
